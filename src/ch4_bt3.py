@@ -4,6 +4,7 @@ import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib as mpl
+import vn_format  # dau phay thap phan tren truc so (ban 3.1)
 import statsmodels.api as sm
 from scipy import stats
 RED,DRED,BLUE,CYAN,GREEN,YELLOW="#CC0000","#90112C","#004774","#0093DD","#008448","#FDC300"

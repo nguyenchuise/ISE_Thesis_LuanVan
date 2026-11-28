@@ -3,6 +3,7 @@ import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib as mpl
+import vn_format  # dau phay thap phan tren truc so (ban 3.1)
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 RED,DRED,BLUE,NAVY,CYAN,GREEN,GOLD,YELLOW="#CC0000","#90112C","#004774","#1F3864","#0093DD","#008448","#C8960C","#FDC300"
 INK,BODY,MUTE,BORDER,LIGHT="#262626","#4D4D4D","#737373","#BFBFBF","#F7F7F7"
@@ -16,7 +17,7 @@ S=json.load(open("ch1_stats.json"))
 fig,ax=plt.subplots(1,2,figsize=(11,4.1))
 t=h["Turnaround time"]; ax[0].hist(t,bins=40,color=BLUE,alpha=.75,edgecolor="white")
 ax[0].axvline(7,color=RED,lw=2,ls="--"); ax[0].text(7.2,ax[0].get_ylim()[1]*.92,"SLA 7 ngày",color=RED,fontsize=9.5,fontweight="bold")
-ax[0].axvline(t.median(),color=INK,lw=1.2,ls=":"); ax[0].text(t.median()-.3,ax[0].get_ylim()[1]*.92,f"trung vị {t.median():.2f}".replace(".",","),color=INK,fontsize=8.5,ha="right")
+ax[0].axvline(t.median(),color=INK,lw=1.2,ls=":"); ax[0].text(7.35,ax[0].get_ylim()[1]*.86,f"trung vị {t.median():.2f} (đường chấm)".replace(".",",",1),color=INK,fontsize=8.5,ha="left",va="top",zorder=7)
 ax[0].set_xlabel("Thời gian xử lý (ngày)"); ax[0].set_ylabel("Số hồ sơ")
 ax[0].set_title(f"(A) {int((t>7).sum())}/{len(t):,} hồ sơ ({(t>7).mean()*100:.1f}%) vượt cam kết".replace(",",".").replace(f"{(t>7).mean()*100:.1f}",f"{(t>7).mean()*100:.1f}".replace(".",",")))
 ST=["Sales_Days","WBS_Days","SC_Days","Pricing_Days"]; SN=["Sales","WBS","SC","Pricing"]

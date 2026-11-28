@@ -94,6 +94,7 @@ const dm=B3.dai_markup;
 k.push(p(`Markup đề xuất được kẹp trong dải lịch sử [${f(dm.P5,4)}; ${f(dm.P95,4)}]. Lý do: mô hình logistic chỉ được học trong vùng giá đã quan sát; ra ngoài vùng đó là ngoại suy, không đáng tin. CBPO Realistic: ${fp(cb.uplift_pct,2)}, xác suất thắng ${f(POL["Thực tế (thực nhận)"].Pwin,3)} → ${f(cb.Pwin,3)}; ${pct(cb.clip,1)} dòng có nghiệm tự do nằm ngoài dải (bị kẹp). Bản không kẹp: ${fp(POL["CBPO Optimistic (không kẹp)"].uplift_pct,2)} — không dùng làm khuyến nghị.`));
 k.push(YN());
 k.push(p(`Hai mốc so sánh phải nói được: (1) Cost-Plus chỉ chênh ${fp(POL["Cost-Plus (markup trung vị)"].uplift_pct,2)} so với thực tế — chính sách hiện hành thực chất là cost-plus; (2) tại giá lịch sử, mô hình dự báo lợi nhuận cao hơn thực nhận ${fp(B3.hieu_chuan_tong_hop.lech_pct,2)} — mọi uplift có độ lạc quan nhẹ tương tự.`));
+k.push(p(`Khoảng tin cậy 95% (bootstrap theo hồ sơ, 2.000 lần): CBPO [${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][0],2)}; ${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][1],2)}]%; thêm bất định hệ số BT2: [${f(D.CI.CI95_ket_hop_beta_va_ho_so["uplift.CBPO"][0],2)}; ${f(D.CI.CI95_ket_hop_beta_va_ho_so["uplift.CBPO"][1],2)}]%. So với kỳ vọng của chính mô hình tại giá lịch sử (thay vì thực nhận): ${fp(D.CI.point["uplift_vs_model.CBPO"],2)}. Tối ưu và đánh giá bằng cùng mô hình chỉ thổi phồng ${f(Math.abs(D.CI.toi_uu_cung_mo_hinh.chenh_pp),2)} điểm (Smith & Winkler, 2006).`));
 
 k.push(h2("IV.4. Lý thuyết đấu giá: giá trị riêng độc lập và cân bằng Bayesian Nash"));
 k.push(LT());
@@ -145,7 +146,7 @@ k.push(LT());
 k.push(p("Một chính sách phức tạp tốt hơn hiện trạng có thể vì cơ chế của nó, hoặc chỉ vì nó nâng mặt bằng giá. Giả dược (placebo) thay thành phần phụ thuộc trạng thái (λ(Q)) bằng hằng số có cùng trung bình (λ̄), giữ nguyên mọi thứ khác. Chênh lệch giữa hai nhánh = đóng góp riêng của cơ chế điều tiết. Đây là logic của nhóm đối chứng trong y học áp dụng vào đánh giá chính sách."));
 const pl=B3.placebo;
 k.push(AD());
-k.push(p(`CBPO + λ(Q): ${fp(pl.cap_uplift,2)} — nhìn qua tưởng hơn CBPO ${f(pl.cap_uplift-cb.uplift_pct,2)} điểm. Giả dược λ̄: ${fp(pl.placebo_uplift,2)}. Chênh lệch ${fs_(pl.dong_gop_dieu_tiet_pp,2)} điểm (bản λ·U: ${fs_(pl.dong_gop_dieu_tiet_U_pp,2)}). Toàn bộ “lợi ích” là nâng giá đồng loạt.`));
+k.push(p(`CBPO + λ(Q): ${fp(pl.cap_uplift,2)} — nhìn qua tưởng hơn CBPO ${f(pl.cap_uplift-cb.uplift_pct,2)} điểm. Giả dược λ̄: ${fp(pl.placebo_uplift,2)}. Chênh lệch ${fs_(pl.dong_gop_dieu_tiet_pp,2)} điểm (bản λ·U: ${fs_(pl.dong_gop_dieu_tiet_U_pp,2)}). Toàn bộ “lợi ích” là nâng giá đồng loạt. Khoảng tin cậy 95% của chênh lệch: [${f(D.CI.CI95_bootstrap_ho_so.lam_minus_placebo_pp[0],2)}; ${f(D.CI.CI95_bootstrap_ho_so.lam_minus_placebo_pp[1],2)}] điểm – nằm hoàn toàn dưới 0.`));
 k.push(YN());
 k.push(p(`Không có giả dược, luận văn sẽ kết luận sai rằng thành phần năng lực tạo thêm lợi nhuận. Thêm nữa: trong đánh giá tĩnh, tỷ lệ vi phạm trên tập kiểm tra là ${pct(B3.static_breach.breach_rate_test,2)} dưới MỌI chính sách giá — vì giá quyết định SAU khi việc đã phát sinh. Đó là lý do cần mô phỏng liên kỳ.`));
 k.push(Q("Tại sao kết quả dương duy nhất bền vững là CBPO?",
@@ -156,5 +157,10 @@ k.push(Q("Vì sao không dùng đấu giá chấm điểm (Che, 1993)?",
   "Về lý thuyết đó là khung đúng cho cạnh tranh đa chiều, nhưng cần hàm điểm của khách hàng — không quan sát được trong ERP; ước lượng nó là một đề tài riêng. Luận văn đã khai báo loại trừ từ Mục 2.2.5 và đưa vào Hướng 1 của Chương 6. Đặc tả C có thể xem là một bước gần tinh thần đó, vì cận trên đến từ phía cầu."));
 k.push(Q("Tỷ lệ thắng 75% ở tầng cạnh tranh thấp nói lên điều gì?",
   "Trong cân bằng đối xứng, xác suất thắng là 1/N — tối đa 50% với N = 2. Tỷ lệ thắng quan sát vượt hẳn giới hạn đó, nên thị trường không đối xứng thuần giá: doanh nghiệp có lợi thế phi giá. Đây là bước 1 của Cổng ba bước."));
+k.push(h2("IV.9. Bổ sung bản 3.1: độ bất định, trọng số số lượng và giả định giá mục tiêu"));
+{const CI=D.CI,K=CI.CI95_bootstrap_ho_so,KQ=CI.trong_so_so_luong;
+k.push(p(`Bootstrap theo hồ sơ lấy mẫu lại 295 hồ sơ kiểm tra có hoàn lại, giữ nguyên các dòng hàng của mỗi hồ sơ (vì dòng hàng cùng hồ sơ tương quan). Kết quả: Nash C [${f(K["uplift.NashC_kep"][0],2)}; ${f(K["uplift.NashC_kep"][1],2)}]%; Nash C − CBPO ${fs_(CI.point.NashC_minus_CBPO_pp,2)} điểm [${f(K.NashC_minus_CBPO_pp[0],2)}; ${f(K.NashC_minus_CBPO_pp[1],2)}] – phần lợi nhuận của H1 bị bác bỏ có ý nghĩa thống kê.`));
+k.push(p(`Trọng số số lượng: giá tối ưu từng dòng không đổi vì hàm mục tiêu tách rời theo dòng; chỉ tổng thay đổi. Uplift có trọng số ${fp(KQ.uplift_CBPO,2)}, khoảng tin cậy [${f(KQ.CI95_CBPO[0],2)}; ${f(KQ.CI95_CBPO[1],2)}]% (số lượng rất lệch: trung vị ${n0(KQ.q_median)}, phân vị 90 bằng ${n0(KQ.q_p90)}); so với kỳ vọng mô hình ${fp(KQ.uplift_vs_model_CBPO,2)}.`));
+k.push(warn("Giả định cần xác nhận",["Biến giá T/p dùng giá mục tiêu của khách. Luận văn giả định giá này có trước khi chào giá (§1.6). Nếu chỉ ghi nhận sau, BT2 và BT3 phải ước lượng lại."]));}
 return k;
 };

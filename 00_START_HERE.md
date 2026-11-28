@@ -3,6 +3,8 @@
 *Cập nhật 15-10-2026 (v3.0 — bộ dữ liệu v3 có trường CRM/Sourcing và nhãn đã đối soát). Đọc file này trước, sau đó đọc `docs/BanGiao_v3.0_DuLieuV3.md` và `docs/SoT_v3_SoLieuChuan.md`.*
 
 
+> **Bản 3.1 (28-11-2026):** `ChuThaiNguyen_LuanVan_v3.1.docx` là bản mới nhất – sửa theo rà soát (Tóm tắt dễ hiểu, khoảng tin cậy BT3, diễn giải lại Sales–Pricing, §2.5 tổng quan mới, hình thức). Từ bản này, văn bản được sửa trực tiếp trong Word; bộ dựng JS ở `src/` tương ứng bản 3.0. Các sửa đổi tự động ghi trong `src/apply_v31_edits.py`. Tài liệu bảo vệ cập nhật: `HuongDan_BaoVe/HuongDan_HieuSau_BaoVe_LuanVan.docx` (Phần A).
+
 > **Mã nguồn Python độc lập (28-11-2026):** thư mục `MaNguon_Python/` chứa hai tệp dữ liệu gốc, 13 script, `run_all.py` (một lệnh chạy hết, xuất hình + bảng CSV/Excel + SoT) và notebook `Colab_ChayLuanVan.ipynb`. Xem `MaNguon_Python/README.md`.
 
 ---

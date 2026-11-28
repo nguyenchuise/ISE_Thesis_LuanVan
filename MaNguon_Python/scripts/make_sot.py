@@ -21,6 +21,9 @@ t=B1M["tong_vs_congdon"]
 a(f"- CV Sales {f(B1['eda'][0]['CV'],3)}; hiệp phương sai {f(B1['phan_ra_phuong_sai']['hiep_phuong_sai_%'],1)}%; r(Sales,Pricing) = {f(B1M['tuong_quan']['Sales_Days']['Pricing_Days'],3)}")
 a(f"- BP p thang gốc {f(B1M['dac_ta'][0]['BP_p'],3)}; log MAE xấu đi {f((B1M['dac_ta'][1]['MAE_ngay']/B1M['dac_ta'][0]['MAE_ngay']-1)*100,1)}%")
 a(f"- MAE trực tiếp {f(t['MAE_du_bao_tong'])} vs cộng dồn {f(t['MAE_cong_don_4_khau'])} — chênh {f(t['Cai_thien_%'],2)}%; TAT_pred OOF MAE {f(B12['bt1_oof']['MAE'])}, R² {f(B12['bt1_oof']['R2_oof'])}\n")
+SD=J("bt1_stage_decomp.json"); sp=SD["cap"]["Sales-Pricing"]; tv=SD["tat_vs_tong4"]
+a(f"- Sales–Pricing: r biên {f(sp['r_bien'],3)}; phần dự báo {f(sp['r_phan_du_bao'],3)}; phần dư {f(sp['r_phan_du'],3)} (n = {SD['n']})")
+a(f"- Var tổng 4 khâu {f(tv['var_tong4'],2)} vs Var TAT {f(tv['var_TAT'],2)}; {tv['n_lech_tren_1_ngay']} hồ sơ TAT lệch tổng 4 khâu > 1 ngày (tối đa {f(tv['lech_max'],2)})\n")
 a("## 3. BT2\n")
 m=B12["bt2_metrics"]
 a(f"- AUC test {f(m['AUC_test'])} [{f(m['AUC_test_CI'][0])}; {f(m['AUC_test_CI'][1])}], Brier {f(m['Brier_test'])}; XGB {f(B12['bt2_xgb']['AUC_test'])}; hiệu chuẩn +{f(B12['bt2_calib']['deviation_pct'],2)}%")
@@ -37,6 +40,14 @@ a(f"- Giả dược tĩnh: λ(Q) {f(B3['placebo']['dong_gop_dieu_tiet_pp'],2)} p
 for k,lab in [("lich_su_lnMarkup","H1 lịch sử ln Markup"),("lich_su_lnMargin","H1 lịch sử ln(Markup−1)"),("FOC_lnMargin","H1 FOC"),("NashC_lnMargin","H1 Nash C (đồng nhất thức)")]:
     r=HE[k]; a(f"- {lab}: b = {f(r['slope'])} (SE {f(r['SE_cluster'])}), p(b=0) = {r['p_vs_0']:.3g}, p(b=−1) = {r['p_vs_minus1']:.3g}")
 a(f"- H1 gốc (N lai): b = {f(B3['H1_test']['slope'])}, p(b=0) = {f(B3['H1_test']['p_vs_0'],3)}\n")
+CI=J("ch4_bt3_ci.json"); K=CI["CI95_bootstrap_ho_so"]; KQ=CI["trong_so_so_luong"]
+ci_=lambda k: f"[{f(K[k][0],2)}; {f(K[k][1],2)}]"
+a("\n## 4b. Độ bất định BT3 (ch4_bt3_ci.py, bootstrap theo hồ sơ B = 2000)\n")
+a(f"- CBPO {f(CI['point']['uplift.CBPO'],2)}% KTC {ci_('uplift.CBPO')}; so với kỳ vọng mô hình tại giá lịch sử {f(CI['point']['uplift_vs_model.CBPO'],2)}% KTC {ci_('uplift_vs_model.CBPO')}")
+a(f"- Nash C (kẹp) {f(CI['point']['uplift.NashC_kep'],2)}% KTC {ci_('uplift.NashC_kep')}; Nash C − CBPO {f(CI['point']['NashC_minus_CBPO_pp'],2)} pp KTC {ci_('NashC_minus_CBPO_pp')}")
+a(f"- λ(Q) − giả dược {f(CI['point']['lam_minus_placebo_pp'],2)} pp KTC {ci_('lam_minus_placebo_pp')}; λ(Q)·U − giả dược {f(CI['point']['lamU_minus_placeboU_pp'],2)} pp KTC {ci_('lamU_minus_placeboU_pp')}")
+a(f"- Tối ưu và đánh giá cùng mô hình: uplift CBPO trung bình khi rút lại β {f(CI['toi_uu_cung_mo_hinh']['uplift_CBPO_trung_binh_khi_rut_beta'],2)}% (chênh {f(CI['toi_uu_cung_mo_hinh']['chenh_pp'],2)} pp)")
+a(f"- Trọng số số lượng: CBPO {f(KQ['uplift_CBPO'],2)}% KTC [{f(KQ['CI95_CBPO'][0],2)}; {f(KQ['CI95_CBPO'][1],2)}]; so với kỳ vọng mô hình {f(KQ['uplift_vs_model_CBPO'],2)}%")
 a("## 5. Mô phỏng Mục 4.4 (π_SLA = 1)\n")
 for cn in ["C1","C2"]:
     M=SIM["main"][cn]["1.0"]; cal=SIM["calibration"][cn]

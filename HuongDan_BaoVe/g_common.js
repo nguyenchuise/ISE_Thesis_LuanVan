@@ -5,7 +5,8 @@ const L=require(path.join(SRC,"thesis_lib.js"));
 const {C,run,Paragraph,TextRun,AlignmentType}=L;
 const J=f=>JSON.parse(fs.readFileSync(path.join(SRC,f),"utf8"));
 const D={B1:J("bt1_pertask.json"),B1M:J("bt1_models.json"),B12:J("ch4_bt12.json"),B3:J("ch4_bt3.json"),SIM:J("ch4_sim.json"),
-  TR:J("ch5_triage.json"),AX:J("ch4_icc_appx.json"),S1:J("ch1_stats.json"),MC:J("metric_compare.json"),FOC:J("bt3_form.json"),EX:J("ch4_sim_extra.json")};
+  TR:J("ch5_triage.json"),AX:J("ch4_icc_appx.json"),S1:J("ch1_stats.json"),MC:J("metric_compare.json"),FOC:J("bt3_form.json"),EX:J("ch4_sim_extra.json"),
+  CI:J("ch4_bt3_ci.json"),SD:J("bt1_stage_decomp.json")};
 const f=(x,d=2)=>Number(x).toFixed(d).replace(".",",").replace(/^-/,"−");
 const fs_=(x,d=2)=>(x>=0?"+":"")+f(x,d);
 const fp=(x,d=2)=>fs_(x,d)+"%";

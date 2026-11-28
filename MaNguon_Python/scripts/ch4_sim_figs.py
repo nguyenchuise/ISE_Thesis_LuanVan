@@ -3,6 +3,7 @@
 import numpy as np, pandas as pd, json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib as mpl
+import vn_format  # dau phay thap phan tren truc so (ban 3.1)
 RED,DRED,BLUE,CYAN,GREEN,YELLOW="#CC0000","#90112C","#004774","#0093DD","#008448","#FDC300"
 INK,BODY,MUTE,BORDER="#262626","#4D4D4D","#737373","#BFBFBF"
 mpl.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"axes.titleweight":"bold","axes.titlesize":11,

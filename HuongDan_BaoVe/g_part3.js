@@ -103,13 +103,21 @@ k.push(warn("2. Dữ liệu đã chuẩn hóa/ẩn danh; giá chào = giá vốn
 k.push(warn("3. Các trường liên kết có quan hệ chặt với trường cũ",[
   "Effective_Competitors_N trùng Competitor_Intensity ở tầng thấp và trung bình (2, 3); chỉ tầng cao tách 4/5.",
   "Urgency_SLA_Sensitivity là chỉ số thiết kế từ Is_Strategic và số cấp phê duyệt — không mang thông tin độc lập; được dùng làm TRỌNG SỐ chi phí vi phạm, không làm biến giải thích.",
-  "Market_Reserve_Bound ≈ 1,99 × giá vốn (biến thiên nhỏ) — vì vậy đặc tả C về cấu trúc là đặc tả tỷ lệ; đã nói rõ ở Mục 5.2.3."]));
+  "Market_Reserve_Bound ≈ 1,99 × giá vốn (biến thiên nhỏ, gần như không đổi giữa nhóm vật liệu) — vì vậy đặc tả C về cấu trúc là đặc tả tỷ lệ; đã nói rõ ở Mục 5.2.3.",
+  "Bản 3.1 đã ghi rõ cấu trúc này ở Lời cam đoan, §1.6, §3.1.3, §5.5.1. Cần doanh nghiệp xác nhận nguồn gốc hai trường từ CRM/Sourcing."]));
+k.push(warn("3b. Tương quan Sales–Pricing gần 0 không có nghĩa là độc lập",[
+  `Phần được giải thích bởi năm biến tiếp nhận tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du_bao,3)}; phần dư tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du,2)}.`,
+  "Bản 3.0 viết “Pricing độc lập với đầu chuỗi” – đã sửa ở bản 3.1 (§4.1.4–4.1.5, Bảng 5.1, 5.2, §5.6, §6.1).",
+  "Cơ sở cho hàng đợi Pricing riêng trong mô phỏng: Pricing là nút thắt và có hàng chờ riêng được đo."]));
+k.push(warn("3c. Giá mục tiêu và trọng số số lượng",[
+  "Biến giá T/p giả định giá mục tiêu có trước khi chào giá (§1.6) – cần doanh nghiệp xác nhận.",
+  `Uplift tính theo dòng hàng; khi nhân số lượng còn ${fp(D.CI.trong_so_so_luong.uplift_CBPO,2)} với khoảng tin cậy chứa 0 (§4.3.4).`]));
 k.push(warn("4. N không được nhận dạng; mô phỏng là mô hình; một doanh nghiệp",[
   "N: bốn phương pháp phân tán → độ nhạy đầy đủ; CBPO không phụ thuộc N.",
   "Mô phỏng: hai kịch bản C1/C2, đọc như khoảng định hướng.",
   "Khái quát hóa: đóng góp chuyển giao được là quy trình chẩn đoán (Cổng 3 bước), không phải con số."]));
 k.push(warn("5. Minh bạch về công cụ hỗ trợ trong quá trình làm luận văn",[
-  "Nếu luận văn có dùng công cụ AI hỗ trợ viết mã, phân tích hoặc soạn thảo, hãy tra quy định hiện hành của trường/khoa về sử dụng AI và khai báo theo đúng quy định (ví dụ một mục trong Lời cam đoan hoặc Phụ lục C).",
+  "Bản 3.1 đã thêm đoạn khai báo dùng công cụ AI vào Lời cam đoan; anh cần đọc lại và chỉnh theo quy định hiện hành của trường/khoa (ví dụ một mục trong Lời cam đoan hoặc Phụ lục C).",
   "Khi được hỏi, trả lời trung thực về cách anh đã dùng công cụ, và chứng tỏ anh hiểu, kiểm chứng và chịu trách nhiệm với từng bước — đó chính là mục đích của tài liệu này.",
   "Tránh mọi câu trả lời mâu thuẫn với Lời cam đoan; nếu Lời cam đoan hiện chưa phản ánh đúng thực tế, nên điều chỉnh với GVHD trước khi nộp."]));
 
@@ -174,7 +182,9 @@ k.push(mkTable(["Nội dung","Giá trị"],
   ["BT2",`AUC ${f(B12.bt2_metrics.AUC_test,4)}; Brier ${f(B12.bt2_metrics.Brier_test,4)}; β giá ${fs_(coef("Price_Competitiveness").beta_z,3)}; β hàng đợi ${fs_(gQ.beta_z,3)}; β TAT ${fs_(gT.beta_z,3)}; AUC không giá ${f(B12.bt2_ablation[0].AUC_test,3)}`],
   ["BT3 chính sách",`CBPO ${fp(cb.uplift_pct,2)} (kẹp ${pct(cb.clip,0)}); Nash A/B kẹp ${pct(POL["Nash A — miền tuyệt đối (kẹp)"].clip,0)}/${pct(POL["Nash B — miền tỷ lệ (kẹp)"].clip,0)}; Nash C kẹp ${pct(nC.clip,0)}, ${fp(nC.uplift_pct,2)}`],
   ["H1",`Lịch sử b = ${fs_(B3.H1_EffN.lich_su_lnMarkup.slope,4)}; FOC b = ${fs_(B3.H1_EffN.FOC_lnMargin.slope,3)}; Nash C b = ${fs_(B3.H1_EffN.NashC_lnMargin.slope,3)} (đồng nhất thức)`],
-  ["H2 tĩnh (giả dược)",`λ(Q) ${fs_(B3.placebo.dong_gop_dieu_tiet_pp,2)} điểm; λ(Q)·U ${fs_(B3.placebo.dong_gop_dieu_tiet_U_pp,2)} điểm`],
+  ["H2 tĩnh (giả dược)",`λ(Q) ${fs_(B3.placebo.dong_gop_dieu_tiet_pp,2)} điểm [${f(D.CI.CI95_bootstrap_ho_so.lam_minus_placebo_pp[0],2)}; ${f(D.CI.CI95_bootstrap_ho_so.lam_minus_placebo_pp[1],2)}]; λ(Q)·U ${fs_(B3.placebo.dong_gop_dieu_tiet_U_pp,2)} điểm`],
+  ["Khoảng tin cậy CBPO (bản 3.1)",`[${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][0],2)}; ${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][1],2)}]%; so với kỳ vọng mô hình ${fp(D.CI.point["uplift_vs_model.CBPO"],2)}; Nash C − CBPO ${fs_(D.CI.point.NashC_minus_CBPO_pp,2)} điểm`],
+  ["Sales–Pricing (bản 3.1)",`phần chung ${f(D.SD.cap["Sales-Pricing"].r_phan_du_bao,3)}; phần dư ${f(D.SD.cap["Sales-Pricing"].r_phan_du,2)}`],
   ["Mô phỏng (π = 1)",`P4 − P3: ${fs_(M1.compare.P4_vs_P3.mean_pp,2)} (C1) / ${fs_(M2.compare.P4_vs_P3.mean_pp,2)} (C2) điểm; vi phạm ${pct(M1.policies[POLS[3]].breach,1)} / ${pct(M2.policies[POLS[3]].breach,1)}`],
   ["A/B",`ICC ${f(A.ICC,3)}, DEFF ${f(A.DEFF,2)}; 3 nhánh: ${n0(Math.round(A3.uplift_14pct.n_proj_per_arm))} hồ sơ/nhánh, ${f(A3.uplift_14pct.months,1)} tháng`]],[2600,6400]));
 k.push(cap("Bảng 0.7: Bảng tra số liệu then chốt"));
@@ -194,11 +204,11 @@ k.push(cap("Bảng 0.8: Thuật ngữ"));
 k.push(h2("X.3. Bản đồ mã nguồn → mục luận văn"));
 k.push(mkTable(["Tập lệnh","Làm gì","Mục"],
  [["ch1_stats.py","Thống kê nền, mô tả dữ liệu","1.2, 3.1, B.3"],["bt1_pertask.py","EDA khâu, kiểm định đồng nhất, bootstrap CV, phân rã phương sai, chẩn đoán phần dư","4.1"],
-  ["bt1_models.py","4 đặc tả, hai đường tính, hồi quy từng khâu","4.1.2–4.1.4"],["metric_compare.py","Thí nghiệm biến nhiễu R² / pseudo R²","A.2, B.1"],
+  ["bt1_models.py","4 đặc tả, hai đường tính, hồi quy từng khâu","4.1.2–4.1.4"],["bt1_stage_decomp.py","Tách tương quan giữa khâu: phần chung và phần dư (bản 3.1)","4.1.4"],["metric_compare.py","Thí nghiệm biến nhiễu R² / pseudo R²","A.2, B.1"],
   ["bt3_form2.py","Kiểm chứng FOC bằng dò lưới và Brent","4.3.1"],["ch4_bt12.py","TAT_pred OOF, logistic, hiệu chuẩn, ablation, XGBoost, kiểm tra độ vững","4.2"],
-  ["ch4_bt3.py","Chính sách giá, Nash A/B/C, λ, giả dược, H1, độ nhạy, A/B","4.3, 4.6"],["ch4_sim.py, ch4_sim_figs.py","Mô phỏng hàng đợi, 7 cơ chế, mặt phẳng chuyển pha","4.4"],
-  ["ch5_triage.py","Độ lớn giá bóng, ngưỡng hòa vốn","5.3.4"],["ch4_icc_appx.py","ICC, hệ số Phụ lục A","A.1, B.2, 4.6"],["figs_ch1_ch3.py","Hình 1.1, 1.2, 3.1","1, 3"]],[2600,4700,1700]));
+  ["ch4_bt3.py","Chính sách giá, Nash A/B/C, λ, giả dược, H1, độ nhạy, A/B","4.3, 4.6"],["ch4_bt3_ci.py","Khoảng tin cậy bootstrap, bất định tham số, trọng số số lượng (bản 3.1)","4.3.4–4.3.6"],["ch4_sim.py, ch4_sim_figs.py","Mô phỏng hàng đợi, 7 cơ chế, mặt phẳng chuyển pha","4.4"],
+  ["ch5_triage.py","Độ lớn giá bóng, ngưỡng hòa vốn","5.3.4"],["ch4_icc_appx.py","ICC, hệ số Phụ lục A","A.1, B.2, 4.6"],["figs_ch1_ch3.py","Hình 1.1, 1.2 (Hình 3.1 vẽ bằng Archify)","1, 3"],["run_all.py, export_tables.py","Chạy toàn bộ; xuất bảng CSV/Excel (thư mục MaNguon_Python)","Phụ lục C"]],[2600,4700,1700]));
 k.push(cap("Bảng 0.9: Mã nguồn và mục tương ứng"));
-k.push(p("Gợi ý luyện tập cuối cùng: mở từng tập lệnh, đọc khối chú thích đầu file, chạy lại bằng bash run_all.sh, rồi đối chiếu một con số trong JSON với một câu trong luận văn. Làm được điều này cho 10 con số quan trọng nhất ở Bảng 0.7 là đủ tự tin trả lời câu hỏi “anh tính con số này thế nào?”."));
+k.push(p("Gợi ý luyện tập cuối cùng: mở từng tập lệnh, đọc khối chú thích đầu file, chạy lại bằng python run_all.py trong thư mục MaNguon_Python (hoặc notebook Colab), rồi đối chiếu một con số trong JSON với một câu trong luận văn. Làm được điều này cho 10 con số quan trọng nhất ở Bảng 0.7 là đủ tự tin trả lời câu hỏi “anh tính con số này thế nào?”."));
 return k;
 };

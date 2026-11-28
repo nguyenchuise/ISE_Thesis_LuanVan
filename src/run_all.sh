@@ -14,10 +14,12 @@ python3 -m pip install -q --break-system-packages -r requirements.txt 2>/dev/nul
 echo "== 1/12 So lieu Chuong 1";             python3 ch1_stats.py      > /dev/null
 echo "== 2/12 BT1 theo khau";                python3 bt1_pertask.py    > /dev/null
 echo "== 3/12 BT1 dac ta mo hinh";           python3 bt1_models.py     > /dev/null
+echo "== 3b/12 BT1 tach tuong quan";    python3 bt1_stage_decomp.py > /dev/null
 echo "== 4/12 Thien lech R2 / pseudo R2";    python3 metric_compare.py > /dev/null
 echo "== 5/12 BT3 dieu kien bac nhat";       python3 bt3_form2.py      > /dev/null
 echo "== 6/12 BT2 logistic + Hinh 4.1-4.4";  python3 ch4_bt12.py       > /dev/null
 echo "== 7/12 BT3 chinh sach + Hinh 4.5-4.7";python3 ch4_bt3.py        > /dev/null
+echo "== 7b/12 BT3 khoang tin cay";      python3 ch4_bt3_ci.py     > /dev/null
 echo "== 8/12 Mo phong lien ky (Muc 4.4)";   python3 ch4_sim.py        > /dev/null
 echo "== 9/12 Hinh 4.8-4.9";                python3 ch4_sim_figs.py   > /dev/null
 echo "== 10/12 Gia bong / hoa von";          python3 ch5_triage.py     > /dev/null

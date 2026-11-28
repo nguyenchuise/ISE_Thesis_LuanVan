@@ -17,6 +17,9 @@
 - BP p thang gốc 0,609; log MAE xấu đi 8,4%
 - MAE trực tiếp 0,8437 vs cộng dồn 0,8372 — chênh 0,77%; TAT_pred OOF MAE 0,8437, R² 0,7368
 
+- Sales–Pricing: r biên -0,026; phần dự báo 0,994; phần dư -0,577 (n = 1455)
+- Var tổng 4 khâu 6,12 vs Var TAT 7,27; 22 hồ sơ TAT lệch tổng 4 khâu > 1 ngày (tối đa 13,56)
+
 ## 3. BT2
 
 - AUC test 0,7808 [0,7579; 0,8051], Brier 0,1814; XGB 0,7837; hiệu chuẩn +3,16%
@@ -50,6 +53,14 @@
 - H1 Nash C (đồng nhất thức): b = -1,1213 (SE 0,0061), p(b=0) = 0, p(b=−1) = 0
 - H1 gốc (N lai): b = -0,0065, p(b=0) = 0,224
 
+
+## 4b. Độ bất định BT3 (ch4_bt3_ci.py, bootstrap theo hồ sơ B = 2000)
+
+- CBPO 13,91% KTC [9,05; 18,99]; so với kỳ vọng mô hình tại giá lịch sử 11,74% KTC [10,64; 12,97]
+- Nash C (kẹp) 10,45% KTC [5,53; 15,48]; Nash C − CBPO -3,46 pp KTC [-4,30; -2,72]
+- λ(Q) − giả dược -0,18 pp KTC [-0,27; -0,11]; λ(Q)·U − giả dược -0,23 pp KTC [-0,33; -0,14]
+- Tối ưu và đánh giá cùng mô hình: uplift CBPO trung bình khi rút lại β 13,81% (chênh -0,10 pp)
+- Trọng số số lượng: CBPO 8,50% KTC [-5,48; 28,08]; so với kỳ vọng mô hình 12,83%
 ## 5. Mô phỏng Mục 4.4 (π_SLA = 1)
 
 - C1 (m = 11, κ = 0,77, W̄ = 0,411): P4 uplift ròng 19,09%, vi phạm 36,00%; P4−P3 1,91 pp; P5−P2 2,40; P6−P3 -0,41; P7−P3 0,57
