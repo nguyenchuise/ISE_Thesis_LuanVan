@@ -40,18 +40,18 @@ k.push(AD());
 k.push(mkTable(["Cơ chế","C1: lợi nhuận ròng vs P1","C1: vi phạm","C2: lợi nhuận ròng vs P1","C2: vi phạm"],
   POLS.map(nm=>[nm,fp(M1.policies[nm].uplift_net_pct,2),pct(M1.policies[nm].breach,1),fp(M2.policies[nm].uplift_net_pct,2),pct(M2.policies[nm].breach,1)]),
   [3400,1500,1100,1500,1100]));
-k.push(cap("Bảng 0.5: Kết quả mô phỏng tại π_SLA = 1 (Bảng 4.17)"));
+k.push(cap("Bảng 0.5: Kết quả mô phỏng tại π_SLA = 1 (Bảng 5.8)"));
 k.push(YN());
 k.push(p(`P4 − P3 (đồng bộ − giả dược): ${fs_(M1.compare.P4_vs_P3.mean_pp,2)} điểm (C1), ${fs_(M2.compare.P4_vs_P3.mean_pp,2)} điểm (C2). Phân rã: riêng phân luồng P5 − P2 = ${fs_(M1.compare.P5_vs_P2.mean_pp,2)} (C1); riêng λ động trong giá P6 − P3 = ${fs_(M1.compare.P6_vs_P3.mean_pp,2)} → giá trị đến hoàn toàn từ phân luồng. Vi phạm chỉ giảm xuống ${pct(M1.policies[POLS[3]].breach,1)}–${pct(M2.policies[POLS[3]].breach,1)} vì ${pct(EX.C1.share_breach_beyond_W,0)} hồ sơ vi phạm vượt 7 ngày nhiều hơn phần chờ có thể sắp xếp lại (C1) — muốn giảm sâu phải giảm khối lượng việc.`));
 k.push(note("Tại sao biến thể G1 thất bại khi π_SLA cao",[
   "Bid-price gốc là quy tắc TỪ CHỐI: từ chối giải phóng năng lực.",
   "Trong báo giá, doanh nghiệp thường HOÃN chứ không từ chối: hồ sơ bị hoãn vẫn được xử lý và vẫn chịu vi phạm.",
   "Khi giá bóng lớn, G1 hoãn nhiều hồ sơ → tự tạo thêm vi phạm; G2 đưa chi phí vi phạm của chính hồ sơ vào chỉ số nên tránh được.",
-  "Thứ tự xây dựng (G1 trước, G2 sau khi thấy G1 thất bại) đã được khai báo trong Mục 3.4.6 — hãy nói thẳng nếu bị hỏi."]));
+  "Thứ tự xây dựng (G1 trước, G2 sau khi thấy G1 thất bại) đã được khai báo trong Mục 5.3.1 — hãy nói thẳng nếu bị hỏi."]));
 k.push(h2("V.5. Mặt phẳng chuyển pha"));
 k.push(LT());
 k.push(p("“Mặt phẳng chuyển pha” (regime/phase diagram) quét hai tham số không chắc chắn và vẽ dấu/độ lớn của kết quả trên lưới, để thấy kết luận đúng trong vùng nào. Ở đây: k nhân |β_TAT|, |β_Queue| (độ nhạy thời gian của khách) và π_SLA (chi phí một lần vi phạm)."));
-k.push(img("FIG_4_9_Phase.png",576)); k.push(cap("Hình 0.5: Mặt phẳng chuyển pha (Hình 4.9)"));
+k.push(img("FIG_4_9_Phase.png",576)); k.push(cap("Hình 0.5: Mặt phẳng chuyển pha (Hình 5.5)"));
 k.push(YN());
 k.push(p(`G2 dương ở mọi ô (C1 từ ${fs_(Math.min(...SIM.phase.grid.C1.map(r=>r.d_pp)),2)} đến ${fs_(Math.max(...SIM.phase.grid.C1.map(r=>r.d_pp)),2)} điểm), kể cả k = 0 (${fs_(cell("C1",0,1).d_pp,2)} ở π = 1) — tức bền vững về DẤU kể cả khi khách hàng không phạt chậm. G1 có ranh giới đổi dấu thật: dương ở π thấp/k cao, âm ở π cao/k thấp (${SIM.phase.grid.C1.filter(r=>r.d_G1_pp<0).length}/30 ô âm). Đây là cách mô phỏng “trả lời” điểm yếu nội sinh của BT2.`));
 k.push(Q("Mô phỏng có phải bằng chứng không?",
@@ -72,7 +72,7 @@ k.push(fx(["ICC (ANOVA một chiều) = (MSB − MSW) / (MSB + (m̄ − 1)·MSW)
 k.push(AD());
 k.push(p(`Ngẫu nhiên hóa theo HỒ SƠ (không thể chào hai chính sách giá cho các dòng của cùng một báo giá). ICC lợi nhuận = ${f(A.ICC,4)}, m̄ = ${f(A.m_bar,2)} → DEFF = ${f(A.DEFF,3)}: mỗi dòng hàng chỉ mang khoảng ${f(100/A.DEFF,0)}% thông tin. Uplift 14%: hai nhánh cần ${n0(Math.round(A.uplift_14pct.n_proj_per_arm))} hồ sơ/nhánh (${f(A.uplift_14pct.months,1)} tháng); ba nhánh cần ${n0(Math.round(A3.uplift_14pct.n_proj_per_arm))} hồ sơ/nhánh (${f(A3.uplift_14pct.months,1)} tháng). Chỉ tiêu bảo vệ tỷ lệ thắng (biên 5 điểm, ba nhánh): ${f(A3.guard_wr_5pp.months,1)} tháng.`));
 k.push(YN());
-k.push(p("Ba nhánh = đối chứng (hiện trạng) + can thiệp (CBPO có neo C) + giả dược (nâng giá đồng loạt cùng tác động trung bình). Nhánh giả dược đắt về thời gian nhưng bắt buộc — bài học của Mục 4.3.6. Chỉ tiêu bảo vệ (guardrail) là tỷ lệ thắng, với biên không thua kém đăng ký trước."));
+k.push(p("Ba nhánh = đối chứng (hiện trạng) + can thiệp (CBPO có neo C) + giả dược (nâng giá đồng loạt cùng tác động trung bình). Nhánh giả dược đắt về thời gian nhưng bắt buộc — bài học của Mục 5.2.6. Chỉ tiêu bảo vệ (guardrail) là tỷ lệ thắng, với biên không thua kém đăng ký trước."));
 k.push(Q("Vì sao không ngẫu nhiên hóa theo dòng hàng để có nhiều mẫu hơn?",
   "Không khả thi về vận hành (một báo giá gửi đi như một chỉnh thể) và sai về thống kê: dòng hàng cùng hồ sơ tương quan (ICC ≈ 0,2), nên coi chúng độc lập sẽ đánh giá thấp phương sai gần một nửa và cho p-value quá nhỏ."));
 
@@ -95,7 +95,7 @@ k.push(h1("PHẦN VIII. ĐIỂM YẾU CỦA LUẬN VĂN VÀ CÁCH ĐỨNG VỮNG
 k.push(p("Nguyên tắc chung: hội đồng không đánh rớt vì luận văn có hạn chế, mà vì học viên không thấy hoặc che hạn chế. Với mỗi điểm yếu dưới đây, hãy (1) thừa nhận rõ, (2) nói luận văn đã làm gì để kiểm soát, (3) nói cần gì tiếp theo."));
 k.push(warn("1. Kênh thời gian phản hồi (β_Queue, β_TAT) là liên hệ có điều kiện và nhạy với cách chốt kết quả",[
   `Thừa nhận: nội sinh từ độ phức tạp ẩn; trên trạng thái trước đối soát (${f(RB.pct_changed,1)}% dòng đổi, tập trung ở hàng đợi sâu) hai hệ số không còn ý nghĩa.`,
-  "Đã kiểm soát: kiểm tra độ vững được báo cáo (Mục 4.2.1, 5.5.1); mặt phẳng chuyển pha quét k từ 0; G2 vẫn dương khi k = 0.",
+  "Đã kiểm soát: kiểm tra độ vững được báo cáo (Mục 4.3.4, 6.5.1); mặt phẳng chuyển pha quét k từ 0; G2 vẫn dương khi k = 0.",
   "Cần làm: lưu hồ sơ đối soát trạng thái đơn hàng để trình khi được hỏi; thực nghiệm ngẫu nhiên hóa thứ tự xử lý."]));
 k.push(warn("2. Dữ liệu đã chuẩn hóa/ẩn danh; giá chào = giá vốn × markup",[
   "Thừa nhận: markup không mang thông tin thị trường; con số tuyệt đối kém bền hơn kết luận định tính.",
@@ -103,15 +103,15 @@ k.push(warn("2. Dữ liệu đã chuẩn hóa/ẩn danh; giá chào = giá vốn
 k.push(warn("3. Các trường liên kết có quan hệ chặt với trường cũ",[
   "Effective_Competitors_N trùng Competitor_Intensity ở tầng thấp và trung bình (2, 3); chỉ tầng cao tách 4/5.",
   "Urgency_SLA_Sensitivity là chỉ số thiết kế từ Is_Strategic và số cấp phê duyệt — không mang thông tin độc lập; được dùng làm TRỌNG SỐ chi phí vi phạm, không làm biến giải thích.",
-  "Market_Reserve_Bound ≈ 1,99 × giá vốn (biến thiên nhỏ, gần như không đổi giữa nhóm vật liệu) — vì vậy đặc tả C về cấu trúc là đặc tả tỷ lệ; đã nói rõ ở Mục 5.2.3.",
-  "Bản 3.1 đã ghi rõ cấu trúc này ở Lời cam đoan, §1.6, §3.1.3, §5.5.1. Cần doanh nghiệp xác nhận nguồn gốc hai trường từ CRM/Sourcing."]));
+  "Market_Reserve_Bound ≈ 1,99 × giá vốn (biến thiên nhỏ, gần như không đổi giữa nhóm vật liệu) — vì vậy đặc tả C về cấu trúc là đặc tả tỷ lệ; đã nói rõ ở Mục 6.2.3.",
+  "Bản 3.1 đã ghi rõ cấu trúc này ở Lời cam đoan, §1.5, §4.1.2, §6.5.1. Cần doanh nghiệp xác nhận nguồn gốc hai trường từ CRM/Sourcing."]));
 k.push(warn("3b. Tương quan Sales–Pricing gần 0 không có nghĩa là độc lập",[
   `Phần được giải thích bởi năm biến tiếp nhận tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du_bao,3)}; phần dư tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du,2)}.`,
-  "Bản 3.0 viết “Pricing độc lập với đầu chuỗi” – đã sửa ở bản 3.1 (§4.1.4–4.1.5, Bảng 5.1, 5.2, §5.6, §6.1).",
+  "Bản 3.0 viết “Pricing độc lập với đầu chuỗi” – đã sửa ở bản 3.1 (§4.2.7–4.2.8, Bảng 6.1, 6.2, §6.6, §7.1).",
   "Cơ sở cho hàng đợi Pricing riêng trong mô phỏng: Pricing là nút thắt và có hàng chờ riêng được đo."]));
 k.push(warn("3c. Giá mục tiêu và trọng số số lượng",[
-  "Biến giá T/p giả định giá mục tiêu có trước khi chào giá (§1.6) – cần doanh nghiệp xác nhận.",
-  `Uplift tính theo dòng hàng; khi nhân số lượng còn ${fp(D.CI.trong_so_so_luong.uplift_CBPO,2)} với khoảng tin cậy chứa 0 (§4.3.4).`]));
+  "Biến giá T/p giả định giá mục tiêu có trước khi chào giá (§1.5) – cần doanh nghiệp xác nhận.",
+  `Uplift tính theo dòng hàng; khi nhân số lượng còn ${fp(D.CI.trong_so_so_luong.uplift_CBPO,2)} với khoảng tin cậy chứa 0 (§5.2.4).`]));
 k.push(warn("4. N không được nhận dạng; mô phỏng là mô hình; một doanh nghiệp",[
   "N: bốn phương pháp phân tán → độ nhạy đầy đủ; CBPO không phụ thuộc N.",
   "Mô phỏng: hai kịch bản C1/C2, đọc như khoảng định hướng.",
@@ -164,7 +164,7 @@ k.push(h2("IX.4. Câu hỏi về dữ liệu và ứng dụng"));
 k.push(...Q("Bộ dữ liệu được lấy và xử lý thế nào?",
   `Trích từ ERP, liên kết CRM và Sourcing; 11.694 bản ghi thô → ${n0(S1.quy_mo.mat_hang)} hợp lệ sau loại trùng, thiếu khóa, trạng thái không xác định; đã ẩn danh hóa và tiêm nhiễu theo yêu cầu bảo mật; BT2 loại khuyết còn ${n0(B12.bt2_n.items)} dòng. Biến kết quả theo trạng thái đơn hàng cuối kỳ.`));
 k.push(...Q("Doanh nghiệp nên làm gì ngày mai?",
-  "Bốn việc theo Bảng 6.3: chạy A/B ba nhánh cho định giá hiệu chuẩn; thí điểm bộ lọc phân luồng G2 ở chế độ xếp thứ tự tại pha Sales-WBS; xác định chi phí kế toán của một lần trễ hạn và đo độ nhạy thời gian của khách; giảm số lần làm rõ bản vẽ ở khâu tiếp nhận."));
+  "Bốn việc theo Bảng 7.4: chạy A/B ba nhánh cho định giá hiệu chuẩn; thí điểm bộ lọc phân luồng G2 ở chế độ xếp thứ tự tại pha Sales-WBS; xác định chi phí kế toán của một lần trễ hạn và đo độ nhạy thời gian của khách; giảm số lần làm rõ bản vẽ ở khâu tiếp nhận."));
 k.push(...Q("Vì sao bộ lọc đặt ở pha Sales-WBS?",
   "Vì đó là điểm cuối cùng trước khi hồ sơ vào hàng đợi Pricing — sau đó không còn đòn bẩy nào chạm được vào thời gian chờ. Sales cũng là khâu biến động tương đối cao nhất, nơi phân loại hồ sơ theo độ phức tạp có giá trị nhất."));
 k.push(...Q("Mô hình triển khai thế nào trong thực tế?",
@@ -203,11 +203,11 @@ k.push(mkTable(["Thuật ngữ","Nghĩa ngắn gọn"],
 k.push(cap("Bảng 0.8: Thuật ngữ"));
 k.push(h2("X.3. Bản đồ mã nguồn → mục luận văn"));
 k.push(mkTable(["Tập lệnh","Làm gì","Mục"],
- [["ch1_stats.py","Thống kê nền, mô tả dữ liệu","1.2, 3.1, B.3"],["bt1_pertask.py","EDA khâu, kiểm định đồng nhất, bootstrap CV, phân rã phương sai, chẩn đoán phần dư","4.1"],
-  ["bt1_models.py","4 đặc tả, hai đường tính, hồi quy từng khâu","4.1.2–4.1.4"],["bt1_stage_decomp.py","Tách tương quan giữa khâu: phần chung và phần dư (bản 3.1)","4.1.4"],["metric_compare.py","Thí nghiệm biến nhiễu R² / pseudo R²","A.2, B.1"],
-  ["bt3_form2.py","Kiểm chứng FOC bằng dò lưới và Brent","4.3.1"],["ch4_bt12.py","TAT_pred OOF, logistic, hiệu chuẩn, ablation, XGBoost, kiểm tra độ vững","4.2"],
-  ["ch4_bt3.py","Chính sách giá, Nash A/B/C, λ, giả dược, H1, độ nhạy, A/B","4.3, 4.6"],["ch4_bt3_ci.py","Khoảng tin cậy bootstrap, bất định tham số, trọng số số lượng (bản 3.1)","4.3.4–4.3.6"],["ch4_sim.py, ch4_sim_figs.py","Mô phỏng hàng đợi, 7 cơ chế, mặt phẳng chuyển pha","4.4"],
-  ["ch5_triage.py","Độ lớn giá bóng, ngưỡng hòa vốn","5.3.4"],["ch4_icc_appx.py","ICC, hệ số Phụ lục A","A.1, B.2, 4.6"],["figs_ch1_ch3.py","Hình 1.1, 1.2 (Hình 3.1 vẽ bằng Archify)","1, 3"],["run_all.py, export_tables.py","Chạy toàn bộ; xuất bảng CSV/Excel (thư mục MaNguon_Python)","Phụ lục C"]],[2600,4700,1700]));
+ [["ch1_stats.py","Thống kê nền, mô tả dữ liệu","3.1–3.2, B.3"],["bt1_pertask.py","EDA khâu, kiểm định đồng nhất, bootstrap CV, phân rã phương sai, chẩn đoán phần dư","4.2"],
+  ["bt1_models.py","4 đặc tả, hai đường tính, hồi quy từng khâu","4.2.5–4.2.7"],["bt1_stage_decomp.py","Tách tương quan giữa khâu: phần chung và phần dư (bản 3.1)","4.2.7"],["metric_compare.py","Thí nghiệm biến nhiễu R² / pseudo R²","A.2, B.1"],
+  ["bt3_form2.py","Kiểm chứng FOC bằng dò lưới và Brent","5.2.1"],["ch4_bt12.py","TAT_pred OOF, logistic, hiệu chuẩn, ablation, XGBoost, kiểm tra độ vững","4.3"],
+  ["ch4_bt3.py","Chính sách giá, Nash A/B/C, λ, giả dược, H1, độ nhạy, A/B","5.2, 5.5.2"],["ch4_bt3_ci.py","Khoảng tin cậy bootstrap, bất định tham số, trọng số số lượng (bản 3.1)","5.2.4–5.2.6"],["ch4_sim.py, ch4_sim_figs.py","Mô phỏng hàng đợi, 7 cơ chế, mặt phẳng chuyển pha","5.3"],
+  ["ch5_triage.py","Độ lớn giá bóng, ngưỡng hòa vốn","6.3.4"],["ch4_icc_appx.py","ICC, hệ số Phụ lục A","A.1, B.2, 5.5.2"],["figs_ch1_ch3.py","Hình 3.1, 3.2 (Hình 2.1 vẽ bằng Archify)","3, 2"],["run_all.py, export_tables.py","Chạy toàn bộ; xuất bảng CSV/Excel (thư mục MaNguon_Python)","Phụ lục C"]],[2600,4700,1700]));
 k.push(cap("Bảng 0.9: Mã nguồn và mục tương ứng"));
 k.push(p("Gợi ý luyện tập cuối cùng: mở từng tập lệnh, đọc khối chú thích đầu file, chạy lại bằng python run_all.py trong thư mục MaNguon_Python (hoặc notebook Colab), rồi đối chiếu một con số trong JSON với một câu trong luận văn. Làm được điều này cho 10 con số quan trọng nhất ở Bảng 0.7 là đủ tự tin trả lời câu hỏi “anh tính con số này thế nào?”."));
 return k;

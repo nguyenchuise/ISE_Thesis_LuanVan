@@ -25,7 +25,7 @@ k.push(p([run("Bước 2 — BT1 (thời gian). ",{bold:true}),run(`Biến độ
 k.push(p([run("Bước 3 — BT2 (thắng/thua). ",{bold:true}),run(`Logistic dự báo xác suất thắng với AUC ngoài mẫu ${f(B12.bt2_metrics.AUC_test,3)}; giá quan trọng nhất nhưng yếu tố phi giá rất mạnh; hàng đợi và thời gian phản hồi có liên hệ âm với xác suất thắng (có điều kiện, chưa phải nhân quả).`,{})]));
 k.push(p([run("Bước 4 — BT3 (giá). ",{bold:true}),run(`Tối ưu giá theo xác suất thắng (CBPO) cho ${fp(cb.uplift_pct,2)} lợi nhuận kỳ vọng (khoảng tin cậy 95% [${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][0],2)}; ${f(D.CI.CI95_bootstrap_ho_so["uplift.CBPO"][1],2)}]%). Cân bằng Bayesian Nash thuần giá (A, B) thất bại; đặc tả C phục hồi nhưng vẫn thua CBPO. Giá bóng năng lực gắn vào giá không tạo giá trị (giả dược).`,{})]));
 k.push(p([run("Bước 5 — Mô phỏng và kết luận. ",{bold:true}),run(`Cùng giá bóng đó, dùng để XẾP THỨ TỰ xử lý tại pha Sales-WBS, vượt giả dược ${fs_(M1.compare.P4_vs_P3.mean_pp,2)} đến ${fs_(M2.compare.P4_vs_P3.mean_pp,2)} điểm % lợi nhuận ròng trong mô phỏng. Kết luận: giá là đòn bẩy cho biên lợi nhuận; điều phối tiếp nhận là đòn bẩy cho năng lực.`,{})]));
-k.push(img("FIG_3_1_Methodology_CRISPDM.png",576)); k.push(cap("Hình 0.1: Khung phương pháp hai trục – sáu pha CRISP-DM cho BT1, BT2; trục tối ưu giá và đánh giá liên kỳ cho BT3 (Hình 3.1 trong bản nộp)"));
+k.push(img("FIG_3_1_Methodology_CRISPDM.png",576)); k.push(cap("Hình 0.1: Khung phương pháp hai trục – sáu pha CRISP-DM cho BT1, BT2; trục tối ưu giá và đánh giá liên kỳ cho BT3 (Hình 2.1 trong bản nộp)"));
 
 k.push(h2("0.3. Bài trình bày 2 phút (thuộc lòng ý, không thuộc lòng chữ)"));
 k.push(note("Khung 2 phút",[
@@ -49,7 +49,7 @@ k.push(h2("I.2. Hai bất thường làm nên tính cấp thiết"));
 k.push(mkTable(["Cường độ cạnh tranh","Số dòng hàng","Markup trung bình","Tỷ lệ thắng"],
   [["Thấp",n0(pc.Low.n),f(pc.Low.markup,4),pct(pc.Low.win,2)],["Trung bình",n0(pc.Med.n),f(pc.Med.markup,4),pct(pc.Med.win,2)],["Cao",n0(pc.High.n),f(pc.High.markup,4),pct(pc.High.win,2)]],
   [2600,1800,2300,2300]));
-k.push(cap("Bảng 0.1: Markup bất động trong khi tỷ lệ thắng biến thiên mạnh (Bảng 1.2 trong bản nộp)"));
+k.push(cap("Bảng 0.1: Markup bất động trong khi tỷ lệ thắng biến thiên mạnh (Bảng 3.3 trong bản nộp)"));
 k.push(p(`Diễn giải: nếu doanh nghiệp định giá có tính đến cạnh tranh, markup phải thấp hơn khi nhiều đối thủ. Dữ liệu cho thấy markup gần như hằng số — đây là dấu hiệu của định giá cost-plus (giá = giá vốn × hệ số cố định). Hai khả năng mở ra: doanh nghiệp đang để lại biên lợi nhuận ở nhóm ít cạnh tranh, hoặc mất đơn có thể thắng ở nhóm cạnh tranh cao. Phân định hai khả năng đó là lý do của BT3.`));
 k.push(Q("Vì sao bài toán này xứng đáng là đề tài thạc sĩ chứ không chỉ là việc tác nghiệp?",
   `Vì ba lý do: (1) đây là quyết định lặp lại tần suất cao — khoảng ${f(S1.tan_suat.quyet_dinh_gia_moi_ngay_lam_viec,1)} quyết định giá mỗi ngày làm việc — nên cải thiện nhỏ mỗi quyết định nhân lên thành giá trị lớn; (2) có hai bất thường đo được (markup bất động, ${pct(S1.sla.ty_le_vi_pham,1)} vi phạm SLA); (3) hai bài toán thời gian và giá ràng buộc nhau qua cùng một nguồn lực, nên không thể giải riêng — đó là khoảng trống mà tài liệu chưa xử lý trên dữ liệu B2B thực.`));
@@ -92,7 +92,7 @@ k.push(fx(["Var_HC3(β̂) = (X'X)⁻¹ [ Σᵢ eᵢ² / (1 − hᵢᵢ)² · x�
   "hᵢᵢ = đòn bẩy (leverage) của quan sát i — phần tử đường chéo của H = X(X'X)⁻¹X'"]));
 k.push(p("HC3 (MacKinnon & White, 1985) giữ nguyên hệ số OLS, chỉ sửa ma trận phương sai để suy luận đúng khi phương sai không đều hoặc phần dư không chuẩn. Chia cho (1−h)² phạt mạnh các điểm đòn bẩy cao, nên HC3 có tính chất mẫu hữu hạn tốt hơn HC0–HC2. Ba nhóm biện pháp khi giả định bị vi phạm: (1) biến đổi biến phụ thuộc (log, Box–Cox) — đổi thang đo và mô hình; (2) sai số vững — giữ thang đo, sửa suy luận; (3) GLM (ví dụ Gamma–log) — đổi giả định phân phối."));
 k.push(AD());
-k.push(p(`Bốn đặc tả được so sánh (Bảng 4.2): OLS gốc, OLS log, OLS + HC3, GLM Gamma. OLS + HC3 có MAE thấp nhất (${f(dt[2].MAE_ngay,4)}) và thỏa phương sai đều; GLM Gamma có MAE ${f(dt[3].MAE_ngay,4)} và phương sai không đều.`));
+k.push(p(`Bốn đặc tả được so sánh (Bảng 4.4): OLS gốc, OLS log, OLS + HC3, GLM Gamma. OLS + HC3 có MAE thấp nhất (${f(dt[2].MAE_ngay,4)}) và thỏa phương sai đều; GLM Gamma có MAE ${f(dt[3].MAE_ngay,4)} và phương sai không đều.`));
 k.push(YN());
 k.push(p("Hệ quả thực tiễn: dự báo TAT nằm đúng đơn vị “ngày” mà quản lý hiểu được, không cần chuyển ngược từ log (vốn gây chệch khi lấy exp của trung bình log)."));
 k.push(Q("Phần dư không chuẩn (JB bác bỏ) thì kết quả có còn tin được không?",
@@ -105,7 +105,7 @@ k.push(LT());
 k.push(fx(["Z-score:   z = (x − mean) / sd   → trung bình 0, độ lệch chuẩn 1; không bị chặn",
   "Min–Max:   x' = (x − min) / (max − min)  → [0,1]; nhạy với ngoại lai ở hai đầu"]));
 k.push(AD());
-k.push(p(`Luận văn dùng Z-score cho mọi hệ số cần so sánh (BT1 Phụ lục A, BT2 Bảng 4.6). Với BT2, trung bình và độ lệch chuẩn được tính CHỈ trên tập huấn luyện rồi áp cho tập kiểm tra — nếu tính trên toàn bộ dữ liệu sẽ rò rỉ thông tin tập kiểm tra. TAT có giá trị lớn nhất ${f(S1.sla.TAT_max,2)} ngày so với trung vị ${f(S1.sla.TAT_median,2)}; Min–Max sẽ dồn đa số quan sát vào một khoảng hẹp.`));
+k.push(p(`Luận văn dùng Z-score cho mọi hệ số cần so sánh (BT1 Phụ lục A, BT2 Bảng 4.9). Với BT2, trung bình và độ lệch chuẩn được tính CHỈ trên tập huấn luyện rồi áp cho tập kiểm tra — nếu tính trên toàn bộ dữ liệu sẽ rò rỉ thông tin tập kiểm tra. TAT có giá trị lớn nhất ${f(S1.sla.TAT_max,2)} ngày so với trung vị ${f(S1.sla.TAT_median,2)}; Min–Max sẽ dồn đa số quan sát vào một khoảng hẹp.`));
 
 k.push(h2("II.5. R², R² hiệu chỉnh, AIC, BIC và kiểm chứng chéo"));
 k.push(LT());
@@ -140,7 +140,7 @@ k.push(AD());
 const dg=B1.phan_ra_phuong_sai["dong_gop_%"], tq=B1M.tuong_quan;
 k.push(p(`Bốn khâu đóng góp riêng ${f(dg.Pricing,1)}% (Pricing), ${f(dg.WBS,1)}% (WBS), ${f(dg.Sales,1)}% (Sales), ${f(dg.SC,1)}% (SC); phần còn lại ${f(B1.phan_ra_phuong_sai["hiep_phuong_sai_%"],1)}% là hiệp phương sai. Tương quan WBS–SC = ${f(tq.WBS_Days.SC_Days,3)}, nhưng Sales–Pricing = ${f(tq.Sales_Days.Pricing_Days,3)}. Tách mỗi khâu thành phần do năm biến lúc tiếp nhận giải thích và phần dư: phần được giải thích của Sales và Pricing tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du_bao,3)}, phần dư tương quan ${f(D.SD.cap["Sales-Pricing"].r_phan_du,2)}; Pricing cũng âm ở phần dư với WBS (${f(D.SD.cap["WBS-Pricing"].r_phan_du,2)}) và SC (${f(D.SD.cap["SC-Pricing"].r_phan_du,2)}). Phân rã tính trên tổng bốn khâu (phương sai ${f(D.SD.tat_vs_tong4.var_tong4,2)}), không trên TAT (phương sai ${f(D.SD.tat_vs_tong4.var_TAT,2)}) vì TAT còn gồm thời gian chuyển giao.`));
 k.push(YN());
-k.push(p("Gần nửa biến thiên không thuộc khâu nào mà thuộc về “độ phức tạp chung của hồ sơ” — hồ sơ chậm ở khâu này thường chậm ở khâu khác. Hệ quả quản trị: cải tiến cục bộ một khâu chỉ chạm một phần biến động; can thiệp hiệu quả hơn là ở đầu vào (ví dụ giảm số lần làm rõ bản vẽ). Riêng tương quan gần 0 giữa Sales và Pricing KHÔNG có nghĩa hai khâu độc lập: đó là hai lực ngược chiều triệt tiêu nhau – cùng tăng theo độ phức tạp hồ sơ, nhưng sau khi kiểm soát, hồ sơ chậm ở khâu trước thì Pricing làm nhanh hơn (giữ hạn). Cơ sở để mô phỏng Pricing như một hàng đợi riêng ở Mục 4.4 là Pricing là nút thắt và có hàng chờ riêng được đo."));
+k.push(p("Gần nửa biến thiên không thuộc khâu nào mà thuộc về “độ phức tạp chung của hồ sơ” — hồ sơ chậm ở khâu này thường chậm ở khâu khác. Hệ quả quản trị: cải tiến cục bộ một khâu chỉ chạm một phần biến động; can thiệp hiệu quả hơn là ở đầu vào (ví dụ giảm số lần làm rõ bản vẽ). Riêng tương quan gần 0 giữa Sales và Pricing KHÔNG có nghĩa hai khâu độc lập: đó là hai lực ngược chiều triệt tiêu nhau – cùng tăng theo độ phức tạp hồ sơ, nhưng sau khi kiểm soát, hồ sơ chậm ở khâu trước thì Pricing làm nhanh hơn (giữ hạn). Cơ sở để mô phỏng Pricing như một hàng đợi riêng ở Mục 5.3 là Pricing là nút thắt và có hàng chờ riêng được đo."));
 
 k.push(h2("II.8. Hai đường tính TAT và dự báo ngoài lớp (OOF)"));
 k.push(LT());
@@ -154,7 +154,7 @@ k.push(Q("Nếu tách khâu chỉ cải thiện 0,77% thì làm để làm gì?"
   "Mục tiêu của tách khâu là chẩn đoán, không phải dự báo. Nó trả lời câu hỏi mà mô hình tổng không trả lời được: biến động nằm ở đâu (Sales khó đoán nhất), các khâu đồng biến động ra sao (47,4% hiệp phương sai), và quan hệ giữa Pricing với các khâu trước (bù trừ âm sau khi kiểm soát độ phức tạp). Hai đường tính nhất quán cũng là một kiểm tra dạng hàm. Giá trị ứng dụng: chỉ ra đòn bẩy làm rõ bản vẽ (khoảng 0,6 ngày mỗi lần tại Pricing)."));
 k.push(Q("Vì sao TAT_pred phải là dự báo chứ không phải TAT thực tế?",
   "Vì tại thời điểm ra quyết định giá, TAT thực tế của hồ sơ chưa xảy ra. Dùng TAT thực là dùng thông tin tương lai, làm mô hình tốt giả tạo và không triển khai được. Thêm vào đó, TAT_pred phải là OOF để không chứa thông tin từ chính kết quả của hồ sơ đó."));
-k.push(Q("Khung diễn giải xác định trước (Bảng 3.3) có ý nghĩa gì?",
-  "Nó chốt trước cách hiểu từng kịch bản kết quả (biến động đồng đều → vấn đề hệ thống; khác nhau → độ phức tạp không đều; hiệp phương sai lớn → yếu tố chung; không tương quan → độc lập) để tránh diễn giải hậu nghiệm theo hướng có lợi. Đây là tinh thần pre-registration, nhưng không phải đăng ký công khai – nên luận văn gọi là “xác định trước khi xem kết quả”. Lưu ý tình huống thứ tư (không tương quan → độc lập) chỉ đúng ở bề mặt cho cặp Sales–Pricing; luận văn tự chỉ ra điều này ở §4.1.5."));
+k.push(Q("Khung diễn giải xác định trước (Bảng 4.2) có ý nghĩa gì?",
+  "Nó chốt trước cách hiểu từng kịch bản kết quả (biến động đồng đều → vấn đề hệ thống; khác nhau → độ phức tạp không đều; hiệp phương sai lớn → yếu tố chung; không tương quan → độc lập) để tránh diễn giải hậu nghiệm theo hướng có lợi. Đây là tinh thần pre-registration, nhưng không phải đăng ký công khai – nên luận văn gọi là “xác định trước khi xem kết quả”. Lưu ý tình huống thứ tư (không tương quan → độc lập) chỉ đúng ở bề mặt cho cặp Sales–Pricing; luận văn tự chỉ ra điều này ở §4.2.8."));
 return k;
 };

@@ -1,0 +1,332 @@
+[
+{
+"kind": "Bảng",
+"num": "1.1",
+"text": "Bảng 1.1: Ranh giới giữa nền tảng đã có và phần cần mở rộng"
+},
+{
+"kind": "Bảng",
+"num": "1.2",
+"text": "Bảng 1.2: Ba bài toán nghiên cứu và quan hệ phụ thuộc giữa chúng"
+},
+{
+"kind": "Bảng",
+"num": "1.3",
+"text": "Bảng 1.3: Năm mục tiêu nghiên cứu, chỉ tiêu đo lường và tiêu chí đánh giá"
+},
+{
+"kind": "Bảng",
+"num": "2.1",
+"text": "Bảng 2.1: Ba nhóm biện pháp xử lý vi phạm giả định và điều kiện áp dụng"
+},
+{
+"kind": "Bảng",
+"num": "2.2",
+"text": "Bảng 2.2: Ba kiểm định đồng nhất phương sai và điều kiện sử dụng"
+},
+{
+"kind": "Bảng",
+"num": "2.3",
+"text": "Bảng 2.3: Ưu điểm, hạn chế và điểm kế thừa của các hướng nghiên cứu liên quan"
+},
+{
+"kind": "Bảng",
+"num": "2.4",
+"text": "Bảng 2.4: Ma trận định vị nghiên cứu theo hai chiều nội sinh hóa cạnh tranh và ràng buộc năng lực"
+},
+{
+"kind": "Hình",
+"num": "2.1",
+"text": "Hình 2.1: Khung phương pháp – trục 1 gồm sáu pha CRISP-DM cho BT1 và BT2, trục 2 tối ưu giá, kiểm định giả thuyết và đánh giá liên kỳ cho BT3"
+},
+{
+"kind": "Bảng",
+"num": "2.5",
+"text": "Bảng 2.5: Quy trình nghiên cứu – mục tiêu, phương pháp, dữ liệu, kiểm chứng và vị trí trình bày"
+},
+{
+"kind": "Bảng",
+"num": "2.6",
+"text": "Bảng 2.6: Bộ chỉ số đánh giá áp dụng thống nhất cho ba bài toán"
+},
+{
+"kind": "Bảng",
+"num": "2.7",
+"text": "Bảng 2.7: Ba lớp kiểm chứng và cách thực hiện trong luận văn"
+},
+{
+"kind": "Bảng",
+"num": "3.1",
+"text": "Bảng 3.1: Cấu trúc hai cấp của bộ dữ liệu nghiên cứu"
+},
+{
+"kind": "Bảng",
+"num": "3.2",
+"text": "Bảng 3.2: Quy mô và nhịp độ của quyết định định giá trong kỳ quan sát"
+},
+{
+"kind": "Bảng",
+"num": "3.3",
+"text": "Bảng 3.3: Hệ số markup gần như bất động trong khi tỷ lệ thắng biến thiên mạnh theo cạnh tranh"
+},
+{
+"kind": "Hình",
+"num": "3.1",
+"text": "Hình 3.1: Tỷ lệ thắng giảm mạnh theo cạnh tranh trong khi hệ số markup gần như bất động"
+},
+{
+"kind": "Hình",
+"num": "3.2",
+"text": "Hình 3.2: (A) Phân phối thời gian xử lý so với cam kết 7 ngày; (B) trung vị thời gian từng khâu"
+},
+{
+"kind": "Bảng",
+"num": "3.4",
+"text": "Bảng 3.4: Vấn đề, bằng chứng từ dữ liệu và hướng giải pháp đề xuất"
+},
+{
+"kind": "Bảng",
+"num": "4.1",
+"text": "Bảng 4.1: Quy trình năm bước chẩn đoán giả định và chọn đặc tả cho BT1"
+},
+{
+"kind": "Bảng",
+"num": "4.2",
+"text": "Bảng 4.2: Khung diễn giải xác định trước cho phân tích biến động theo khâu"
+},
+{
+"kind": "Bảng",
+"num": "4.3",
+"text": "Bảng 4.3: Thống kê mô tả thời gian xử lý (ngày) của bốn khâu, n = 1.500 hồ sơ"
+},
+{
+"kind": "Hình",
+"num": "4.1",
+"text": "Hình 4.1: (A) Phân phối thời gian xử lý từng khâu; (B) hệ số biến thiên – Sales cao nhất"
+},
+{
+"kind": "Bảng",
+"num": "4.4",
+"text": "Bảng 4.4: So sánh bốn đặc tả mô hình thời gian tổng – thang đo gốc thỏa giả định phương sai đều"
+},
+{
+"kind": "Hình",
+"num": "4.2",
+"text": "Hình 4.2: Phần dư theo giá trị dự báo – (A) thang đo gốc không có dạng phễu; (B) sau log-transform xuất hiện dạng phễu"
+},
+{
+"kind": "Bảng",
+"num": "4.5",
+"text": "Bảng 4.5: Hồi quy riêng từng khâu – cả bốn khâu đều có phương sai thay đổi dù thời gian tổng thì không"
+},
+{
+"kind": "Bảng",
+"num": "4.6",
+"text": "Bảng 4.6: Ba kiểm định đồng nhất cùng bác bỏ giả thuyết bốn khâu có mức biến động như nhau"
+},
+{
+"kind": "Bảng",
+"num": "4.7",
+"text": "Bảng 4.7: So sánh hệ số biến thiên từng cặp khâu, 2.000 lần bootstrap"
+},
+{
+"kind": "Hình",
+"num": "4.3",
+"text": "Hình 4.3: (A) Ma trận tương quan giữa các khâu; (B) phân rã phương sai tổng thời gian bốn khâu"
+},
+{
+"kind": "Bảng",
+"num": "4.8",
+"text": "Bảng 4.8: Sáu nhóm biến trong mô hình xác suất thắng, cơ chế tác động và dấu kỳ vọng"
+},
+{
+"kind": "Bảng",
+"num": "4.9",
+"text": "Bảng 4.9: Hệ số hồi quy logistic trên biến chuẩn hóa; các dòng tô màu có ý nghĩa ở mức 5%"
+},
+{
+"kind": "Bảng",
+"num": "4.10",
+"text": "Bảng 4.10: Chỉ số đánh giá mô hình BT2; khoảng tin cậy AUC từ 1.000 lần bootstrap"
+},
+{
+"kind": "Hình",
+"num": "4.4",
+"text": "Hình 4.4: (A) Đường cong hiệu chuẩn trên tập kiểm tra; (B) đường cong ROC ngoài mẫu"
+},
+{
+"kind": "Bảng",
+"num": "4.11",
+"text": "Bảng 4.11: Ablation theo nhóm biến – mức giảm AUC khi loại từng nhóm khỏi mô hình"
+},
+{
+"kind": "Bảng",
+"num": "4.12",
+"text": "Bảng 4.12: Hai ứng viên biến giá – chỉ chỉ số cạnh tranh giá mang thông tin"
+},
+{
+"kind": "Bảng",
+"num": "5.1",
+"text": "Bảng 5.1: Nghiệm từ điều kiện bậc nhất khớp với dò lưới trên sáu dòng hàng đầu tiên"
+},
+{
+"kind": "Bảng",
+"num": "5.2",
+"text": "Bảng 5.2: Số đối thủ hiệu dụng theo năm nguồn – bốn phương pháp hiệu chỉnh và số đối thủ thực tế từ CRM"
+},
+{
+"kind": "Bảng",
+"num": "5.3",
+"text": "Bảng 5.3: Giá bóng của năng lực xử lý theo độ sâu hàng đợi, tại π_SLA bằng 0,50 lần biên lợi nhuận"
+},
+{
+"kind": "Bảng",
+"num": "5.4",
+"text": "Bảng 5.4: Lợi nhuận kỳ vọng của các chính sách giá trên cùng tập kiểm tra – ba đặc tả cân bằng A, B, C"
+},
+{
+"kind": "Hình",
+"num": "5.1",
+"text": "Hình 5.1: (A) Uplift và tỷ lệ kẹp biên theo chính sách; (B) xác suất thắng trung bình"
+},
+{
+"kind": "Bảng",
+"num": "5.5",
+"text": "Bảng 5.5: Kiểm định H1 hai mặt – độ dốc log–log của biên giá theo số đối thủ, n = 7.519 dòng hàng, sai số chuẩn cụm theo hồ sơ"
+},
+{
+"kind": "Hình",
+"num": "5.2",
+"text": "Hình 5.2: (A) Kiểm định H1 hai mặt trên thang log – giá lịch sử phẳng, giá tối ưu dốc xuống, đặc tả C ∝ 1/N theo định nghĩa; (B) kiểm chứng giả dược tĩnh"
+},
+{
+"kind": "Bảng",
+"num": "5.6",
+"text": "Bảng 5.6: Tổng hợp phân tích độ nhạy của các chính sách giá trên dữ liệu tĩnh"
+},
+{
+"kind": "Hình",
+"num": "5.3",
+"text": "Hình 5.3: (A) Uplift của đặc tả A và C theo hệ số nhân N; (B) uplift theo π_SLA – chính sách động không vượt giả dược trên dữ liệu tĩnh"
+},
+{
+"kind": "Bảng",
+"num": "5.7",
+"text": "Bảng 5.7: Hiệu chỉnh mô hình hàng đợi Pricing cho hai kịch bản C1 và C2"
+},
+{
+"kind": "Bảng",
+"num": "5.8",
+"text": "Bảng 5.8: Kết quả mô phỏng tại π_SLA = 1,0 × biên lợi nhuận mỗi dòng hàng, trung bình 200 lần lặp có bất định tham số"
+},
+{
+"kind": "Bảng",
+"num": "5.9",
+"text": "Bảng 5.9: So sánh cặp lợi nhuận ròng sau chi phí SLA, tính bằng điểm % của lợi nhuận ròng hiện trạng, π_SLA = 1,0"
+},
+{
+"kind": "Bảng",
+"num": "5.10",
+"text": "Bảng 5.10: Phân bổ lại thời gian chờ dưới quy tắc phân luồng G2, π_SLA = 1,0"
+},
+{
+"kind": "Hình",
+"num": "5.4",
+"text": "Hình 5.4: Kết quả mô phỏng – (A) lợi nhuận ròng sau chi phí SLA; (B) tỷ lệ vi phạm cam kết theo cơ chế và kịch bản hiệu chỉnh"
+},
+{
+"kind": "Bảng",
+"num": "5.11",
+"text": "Bảng 5.11: Mặt phẳng chuyển pha, kịch bản C1 – chênh lệch lợi nhuận ròng so với giả dược P3 của quy tắc G2 (trước dấu /) và biến thể G1 (sau dấu /), điểm % lợi nhuận gộp kỳ vọng hiện trạng, 30 lần lặp mỗi ô; * p < 0,05 cho G2"
+},
+{
+"kind": "Hình",
+"num": "5.5",
+"text": "Hình 5.5: Mặt phẳng chuyển pha theo độ nhạy thời gian (k) và chi phí vi phạm π_SLA – (A), (B) quy tắc G2 ở hai kịch bản; (C) biến thể G1 với ranh giới đổi dấu"
+},
+{
+"kind": "Bảng",
+"num": "5.12",
+"text": "Bảng 5.12: Tổng hợp kết quả và trạng thái của ba bài toán và nghiên cứu mô phỏng"
+},
+{
+"kind": "Bảng",
+"num": "5.13",
+"text": "Bảng 5.13: Cỡ mẫu và thời gian chạy yêu cầu, α = 0,05 (Bonferroni α/2 cho ba nhánh), công suất 0,80"
+},
+{
+"kind": "Bảng",
+"num": "6.1",
+"text": "Bảng 6.1: Ba trụ cột biện luận cho các kết quả của Chương 4 và Chương 5"
+},
+{
+"kind": "Bảng",
+"num": "6.2",
+"text": "Bảng 6.2: Bốn bằng chứng hội tụ – giá chào không phải đòn bẩy cho năng lực, phân luồng tiếp nhận mới là đòn bẩy"
+},
+{
+"kind": "Bảng",
+"num": "6.3",
+"text": "Bảng 6.3: Độ lớn của giá bóng – đủ để xếp thứ tự, chưa đủ để từ chối"
+},
+{
+"kind": "Bảng",
+"num": "6.4",
+"text": "Bảng 6.4: Ba đặc tả miền chi phí – hai dạng thất bại đối xứng và một dạng phục hồi"
+},
+{
+"kind": "Bảng",
+"num": "7.1",
+"text": "Bảng 7.1: Mức độ đạt của năm mục tiêu nghiên cứu"
+},
+{
+"kind": "Bảng",
+"num": "7.2",
+"text": "Bảng 7.2: Cổng ba bước kiểm tra và hiệu chỉnh mô hình cân bằng – A, B không đạt bước 3; C đạt ngưỡng nội suy"
+},
+{
+"kind": "Bảng",
+"num": "7.3",
+"text": "Bảng 7.3: Thuộc tính làm nên tính an toàn của khung định giá xác suất thắng hiệu chuẩn có neo cân bằng"
+},
+{
+"kind": "Bảng",
+"num": "7.4",
+"text": "Bảng 7.4: Khuyến nghị triển khai đồng bộ theo thứ tự ưu tiên"
+},
+{
+"kind": "Bảng",
+"num": "7.5",
+"text": "Bảng 7.5: Kế hoạch thực hiện theo giai đoạn"
+},
+{
+"kind": "Bảng",
+"num": "A.1",
+"text": "Bảng A.1: Hệ số hồi quy chuẩn hóa từng khâu và thời gian tổng, sai số chuẩn HC3 trong ngoặc"
+},
+{
+"kind": "Bảng",
+"num": "A.2",
+"text": "Bảng A.2: R² và R tăng theo biến nhiễu; R² hiệu chỉnh, BIC và kiểm chứng chéo phản ứng đúng"
+},
+{
+"kind": "Bảng",
+"num": "B.1",
+"text": "Bảng B.1: McFadden thô và Nagelkerke tăng theo biến nhiễu; chỉ McFadden hiệu chỉnh và BIC phản ứng đúng"
+},
+{
+"kind": "Bảng",
+"num": "B.2",
+"text": "Bảng B.2: Tương quan nội cụm và hiệu ứng thiết kế theo đại lượng"
+},
+{
+"kind": "Bảng",
+"num": "B.3",
+"text": "Bảng B.3: Mô tả 13 biến độc lập của mô hình xác suất thắng, ba trường liên kết CRM/Sourcing và biến kết quả"
+},
+{
+"kind": "Bảng",
+"num": "C.1",
+"text": "Bảng C.1: Các tập lệnh tái lập kết quả (thư mục MaNguon_Python)"
+}
+]

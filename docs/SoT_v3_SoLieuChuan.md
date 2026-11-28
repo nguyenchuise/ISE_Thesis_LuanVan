@@ -7,7 +7,7 @@
 - HeadView 1500×31, ItemView 8249×23; BT2 dùng 7519 dòng / 1475 hồ sơ; chia 80/20 theo dự án: 6153 / 1366 dòng (295 hồ sơ)
 - Kiểm tra độ vững (trạng thái trước đối soát cuối kỳ): 172 dòng đổi (2,29%), Q trung bình 15,8 vs 9,7
 
-## 1. Chương 1
+## 1. Chương 3 – số liệu vấn đề
 
 - Vi phạm SLA 565/1500 = 37,67%; win rate Low/Med/High = 74,94 / 62,84 / 52,84% (chênh 22,10 pp); markup chênh 0,35 pp
 
@@ -61,7 +61,7 @@
 - λ(Q) − giả dược -0,18 pp KTC [-0,27; -0,11]; λ(Q)·U − giả dược -0,23 pp KTC [-0,33; -0,14]
 - Tối ưu và đánh giá cùng mô hình: uplift CBPO trung bình khi rút lại β 13,81% (chênh -0,10 pp)
 - Trọng số số lượng: CBPO 8,50% KTC [-5,48; 28,08]; so với kỳ vọng mô hình 12,83%
-## 5. Mô phỏng Mục 4.4 (π_SLA = 1)
+## 5. Mô phỏng Mục 5.3 (π_SLA = 1)
 
 - C1 (m = 11, κ = 0,77, W̄ = 0,411): P4 uplift ròng 19,09%, vi phạm 36,00%; P4−P3 1,91 pp; P5−P2 2,40; P6−P3 -0,41; P7−P3 0,57
 - C2 (m = 9, κ = 0,69, W̄ = 1,145): P4 uplift ròng 23,73%, vi phạm 32,21%; P4−P3 6,56 pp; P5−P2 7,10; P6−P3 -0,41; P7−P3 2,03

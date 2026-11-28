@@ -13,7 +13,7 @@ DL=S1["du_lieu"]; R=B12["bt2_robust_status"]
 a("## 0. Dữ liệu\n")
 a(f"- HeadView {DL['head_shape'][0]}×{DL['head_shape'][1]}, ItemView {DL['item_shape'][0]}×{DL['item_shape'][1]}; BT2 dùng {B12['bt2_n']['items']} dòng / {B12['bt2_n']['projects']} hồ sơ; chia 80/20 theo dự án: {B12['bt2_split']['train_items']} / {B12['bt2_split']['test_items']} dòng ({B12['bt2_split']['test_projects']} hồ sơ)")
 a(f"- Kiểm tra độ vững (trạng thái trước đối soát cuối kỳ): {R['n_changed']} dòng đổi ({f(R['pct_changed'],2)}%), Q trung bình {f(R['Q_mean_changed'],1)} vs {f(R['Q_mean_unchanged'],1)}\n")
-a("## 1. Chương 1\n")
+a("## 1. Chương 3 – số liệu vấn đề\n")
 pc=S1["phan_ung_canh_tranh"]
 a(f"- Vi phạm SLA {S1['sla']['so_vi_pham']}/1500 = {f(S1['sla']['ty_le_vi_pham']*100,2)}%; win rate Low/Med/High = {f(pc['Low']['win']*100,2)} / {f(pc['Med']['win']*100,2)} / {f(pc['High']['win']*100,2)}% (chênh {f((pc['Low']['win']-pc['High']['win'])*100,2)} pp); markup chênh {f(S1['bien_do_markup_giua_3_muc']*100,2)} pp\n")
 a("## 2. BT1\n")
@@ -48,7 +48,7 @@ a(f"- Nash C (kẹp) {f(CI['point']['uplift.NashC_kep'],2)}% KTC {ci_('uplift.Na
 a(f"- λ(Q) − giả dược {f(CI['point']['lam_minus_placebo_pp'],2)} pp KTC {ci_('lam_minus_placebo_pp')}; λ(Q)·U − giả dược {f(CI['point']['lamU_minus_placeboU_pp'],2)} pp KTC {ci_('lamU_minus_placeboU_pp')}")
 a(f"- Tối ưu và đánh giá cùng mô hình: uplift CBPO trung bình khi rút lại β {f(CI['toi_uu_cung_mo_hinh']['uplift_CBPO_trung_binh_khi_rut_beta'],2)}% (chênh {f(CI['toi_uu_cung_mo_hinh']['chenh_pp'],2)} pp)")
 a(f"- Trọng số số lượng: CBPO {f(KQ['uplift_CBPO'],2)}% KTC [{f(KQ['CI95_CBPO'][0],2)}; {f(KQ['CI95_CBPO'][1],2)}]; so với kỳ vọng mô hình {f(KQ['uplift_vs_model_CBPO'],2)}%")
-a("## 5. Mô phỏng Mục 4.4 (π_SLA = 1)\n")
+a("## 5. Mô phỏng Mục 5.3 (π_SLA = 1)\n")
 for cn in ["C1","C2"]:
     M=SIM["main"][cn]["1.0"]; cal=SIM["calibration"][cn]
     a(f"- {cn} (m = {cal['m']}, κ = {f(cal['kappa'],2)}, W̄ = {f(cal['W_mean'],3)}): P4 uplift ròng {f(M['policies'][POL[3]]['uplift_net_pct'],2)}%, vi phạm {f(M['policies'][POL[3]]['breach']*100,2)}%; "

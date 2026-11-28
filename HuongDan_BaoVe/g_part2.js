@@ -18,7 +18,7 @@ k.push(fx(["η = β₀ + Σ βₖ xₖ        ln[p/(1−p)] = η        p = 1/(1
   "Hiệu ứng biên lên xác suất: ∂p/∂x = β · p(1−p) — lớn nhất khi p = 0,5"]));
 k.push(p("Cách đọc đúng: OR là phép NHÂN lên odds, không phải lên xác suất. OR = 2,31 nghĩa là odds thắng gấp 2,31 lần, chứ không phải xác suất gấp 2,31 lần. Khi biến đã Z-score, OR là “mỗi một độ lệch chuẩn”."));
 k.push(AD());
-k.push(p(`Mẫu ${n0(B12.bt2_n.items)} dòng hàng hợp lệ (loại khuyết theo danh sách), ${n0(sp.train_items)} huấn luyện / ${n0(sp.test_items)} kiểm tra (${sp.test_projects} hồ sơ). 13 biến trong 6 nhóm có cơ chế kinh tế và dấu kỳ vọng đăng ký trước (Bảng 3.4). Kết quả chính: chỉ số cạnh tranh giá β = ${fs_(gPC.beta_z,3)} (OR ${f(gPC.OR_z,2)}); điểm chất lượng NCC ${fs_(gSQE.beta_z,3)}; cường độ cạnh tranh ${fs_(gCI.beta_z,3)}; hàng đợi ${fs_(gQ.beta_z,3)}; TAT dự báo ${fs_(gT.beta_z,3)} (p = ${f(gT.p,4)}).`));
+k.push(p(`Mẫu ${n0(B12.bt2_n.items)} dòng hàng hợp lệ (loại khuyết theo danh sách), ${n0(sp.train_items)} huấn luyện / ${n0(sp.test_items)} kiểm tra (${sp.test_projects} hồ sơ). 13 biến trong 6 nhóm có cơ chế kinh tế và dấu kỳ vọng đăng ký trước (Bảng 4.8). Kết quả chính: chỉ số cạnh tranh giá β = ${fs_(gPC.beta_z,3)} (OR ${f(gPC.OR_z,2)}); điểm chất lượng NCC ${fs_(gSQE.beta_z,3)}; cường độ cạnh tranh ${fs_(gCI.beta_z,3)}; hàng đợi ${fs_(gQ.beta_z,3)}; TAT dự báo ${fs_(gT.beta_z,3)} (p = ${f(gT.p,4)}).`));
 k.push(YN());
 k.push(p("Mọi hệ số có ý nghĩa đều đúng dấu kỳ vọng — đây là một dạng kiểm tra tính hợp lệ của mô hình (face validity). Giá là yếu tố mạnh nhất, nhưng bốn biến năng lực nhà cung cấp cộng lại cũng rất mạnh: thị trường không cạnh tranh thuần giá."));
 
@@ -52,16 +52,16 @@ k.push(p("Ba lớp chống rò rỉ trong luận văn: (1) tách tập kiểm tr
 k.push(h2("III.5. Ablation và chuẩn so sánh XGBoost"));
 k.push(AD());
 k.push(mkTable(["Nhóm bị loại","AUC còn lại","Thay đổi"],ab.map(r=>[r.loai_nhom,f(r.AUC_test,4),fs_(r.delta_AUC,4)]),[3500,2700,2800]));
-k.push(cap("Bảng 0.3: Ablation theo nhóm biến (Bảng 4.8)"));
+k.push(cap("Bảng 0.3: Ablation theo nhóm biến (Bảng 4.11)"));
 k.push(p(`Ablation = loại từng nhóm biến và đo AUC giảm bao nhiêu → đóng góp của nhóm. Điểm then chốt: loại toàn bộ biến giá, AUC vẫn ${f(AB("Giá").AUC_test,4)} — yếu tố phi giá tự nó dự báo được kết quả. XGBoost (cây tăng cường gradient) đạt AUC ${f(B12.bt2_xgb.AUC_test,4)}, chỉ hơn logistic ${f((B12.bt2_xgb.AUC_test-m2.AUC_test)*1000,1)} phần nghìn — nằm trong KTC của logistic, nên không có quan hệ phi tuyến lớn bị bỏ sót; logistic được giữ vì diễn giải được và hiệu chuẩn tốt.`));
 
 k.push(h2("III.6. Liên hệ có điều kiện, nội sinh và kiểm tra độ vững"));
 k.push(LT());
 k.push(p("Hệ số hồi quy trên dữ liệu quan sát là liên hệ có điều kiện (conditional association): “trong số các hồ sơ giống nhau về các biến đã kiểm soát, hồ sơ có hàng đợi sâu hơn có xác suất thắng thấp hơn”. Nó trở thành hiệu ứng nhân quả chỉ khi không còn biến ẩn ảnh hưởng đồng thời đến cả biến độc lập và kết quả. Khi tồn tại biến ẩn như vậy, biến độc lập bị nội sinh (endogeneity) và hệ số bị chệch."));
 k.push(AD());
-k.push(p(`β_Queue = ${fs_(gQ.beta_z,4)} và β_TAT = ${fs_(gT.beta_z,4)}. Nguồn nội sinh hợp lý: độ phức tạp không quan sát được của hồ sơ có thể vừa làm chờ lâu, vừa làm khó thắng. Kiểm tra độ vững (Mục 4.2.1): trên trạng thái đơn hàng trước bước đối soát cuối kỳ (${f(RB.pct_changed,1)}% số dòng đổi kết quả, tập trung ở hàng đợi sâu), β_Queue = ${fs_(RB.coef_pre.Pricing_Queue_Depth.beta_z,4)} (p = ${f(RB.coef_pre.Pricing_Queue_Depth.p,3)}) và β_TAT = ${fs_(RB.coef_pre.TAT_pred.beta_z,4)} (p = ${f(RB.coef_pre.TAT_pred.p,3)}) — không còn ý nghĩa.`));
+k.push(p(`β_Queue = ${fs_(gQ.beta_z,4)} và β_TAT = ${fs_(gT.beta_z,4)}. Nguồn nội sinh hợp lý: độ phức tạp không quan sát được của hồ sơ có thể vừa làm chờ lâu, vừa làm khó thắng. Kiểm tra độ vững (Mục 4.3.4): trên trạng thái đơn hàng trước bước đối soát cuối kỳ (${f(RB.pct_changed,1)}% số dòng đổi kết quả, tập trung ở hàng đợi sâu), β_Queue = ${fs_(RB.coef_pre.Pricing_Queue_Depth.beta_z,4)} (p = ${f(RB.coef_pre.Pricing_Queue_Depth.p,3)}) và β_TAT = ${fs_(RB.coef_pre.TAT_pred.beta_z,4)} (p = ${f(RB.coef_pre.TAT_pred.p,3)}) — không còn ý nghĩa.`));
 k.push(YN());
-k.push(p("Đây là điểm yếu số một mà hội đồng có thể khai thác, và cách đứng vững là KHÔNG chối: thừa nhận hai hệ số này là liên hệ có điều kiện, nhạy với cách chốt biến kết quả, rồi chỉ ra luận văn đã thiết kế để không phụ thuộc vào chúng — mặt phẳng chuyển pha quét k từ 0 đến 3, và quy tắc G2 vẫn vượt giả dược ngay cả khi k = 0. Đề xuất thực nghiệm ngẫu nhiên hóa thứ tự xử lý (Hướng 3, Chương 6) để nhận dạng nhân quả."));
+k.push(p("Đây là điểm yếu số một mà hội đồng có thể khai thác, và cách đứng vững là KHÔNG chối: thừa nhận hai hệ số này là liên hệ có điều kiện, nhạy với cách chốt biến kết quả, rồi chỉ ra luận văn đã thiết kế để không phụ thuộc vào chúng — mặt phẳng chuyển pha quét k từ 0 đến 3, và quy tắc G2 vẫn vượt giả dược ngay cả khi k = 0. Đề xuất thực nghiệm ngẫu nhiên hóa thứ tự xử lý (Hướng 3, Chương 7) để nhận dạng nhân quả."));
 k.push(Q("Vì sao chọn logistic chứ không phải mô hình học máy mạnh hơn?",
   `Vì đầu ra của BT2 đi vào bài toán tối ưu: cần (1) hệ số diễn giải được để kiểm tra dấu kinh tế, (2) xác suất hiệu chuẩn tốt, và (3) một hàm trơn theo giá để lấy đạo hàm và giải điều kiện bậc nhất. XGBoost chỉ hơn ${f((B12.bt2_xgb.AUC_test-m2.AUC_test)*1000,1)} phần nghìn AUC nên không đáng đánh đổi.`));
 k.push(Q("AUC 0,78 có đủ tốt không?",
@@ -85,7 +85,7 @@ k.push(fx(["Từ BT2:  η(p) = α + γ·(T/p) + x'δ ,   P = 1/(1 + e^(−η)) ,
   "Bước 3:  đặt = 0 và chia cho P > 0  ⇒   γ·T·(p − c)·(1 − P(p)) = p²",
   "p xuất hiện cả hai vế và bên trong P(p) ⇒ không có nghiệm dạng đóng ⇒ giải số (dò lưới + Brent)"]));
 k.push(AD());
-k.push(p(`Hai cách giải độc lập (dò lưới 60.001 điểm và thuật toán Brent trên FOC) cho sai lệch tối đa ${f(Math.max(...FOC.kiem_chung.map(r=>r.lech)),4)} USD trên 6 dòng hàng (Bảng 4.10). Đạo hàm bậc hai đổi dấu (từ ${f(FOC.phi_tuyen.max_d2,4)} xuống ${f(FOC.phi_tuyen.min_d2,4)}): hàm lồi ở giá thấp, lõm quanh cực đại → cực đại nội suy duy nhất.`));
+k.push(p(`Hai cách giải độc lập (dò lưới 60.001 điểm và thuật toán Brent trên FOC) cho sai lệch tối đa ${f(Math.max(...FOC.kiem_chung.map(r=>r.lech)),4)} USD trên 6 dòng hàng (Bảng 5.1). Đạo hàm bậc hai đổi dấu (từ ${f(FOC.phi_tuyen.max_d2,4)} xuống ${f(FOC.phi_tuyen.min_d2,4)}): hàm lồi ở giá thấp, lõm quanh cực đại → cực đại nội suy duy nhất.`));
 k.push(YN());
 k.push(p("Trả lời câu hỏi “hàm mục tiêu tuyến tính hay phi tuyến?”: phi tuyến, vì là tích của một hàm tuyến tính và một hàm logistic của nghịch đảo giá. Nếu tuyến tính thì không có cực đại nội suy."));
 k.push(h2("IV.3. Dải kẹp [P5; P95] và CBPO Realistic"));
@@ -113,13 +113,13 @@ k.push(mkTable(["Đặc tả","Cận trên c̄","N","Kẹp","Uplift","Bản ch�
    ["B",`c(1+δ), δ = ${f(B3.delta_B,3)}`,"Hiệu chỉnh lai",pct(nB.clip,0),fp(nB.uplift_pct,1),"Biên δ/N quá nhỏ → kẹp sàn"],
    ["C","Market_Reserve_Bound (cận dự trữ dòng hàng)","Thực tế từ CRM",pct(nC.clip,0),fp(nC.uplift_pct,1),`Tỷ lệ với δ_C ≈ ${f(NC.delta_C_median,2)} → nội suy ở N ≥ 3`]],
   [700,2400,1300,900,1000,2700]));
-k.push(cap("Bảng 0.4: Ba đặc tả cân bằng (rút gọn từ Bảng 4.13 và 5.4)"));
+k.push(cap("Bảng 0.4: Ba đặc tả cân bằng (rút gọn từ Bảng 5.4 và 6.4)"));
 k.push(YN());
 k.push(p(`Bài học: thất bại của A, B không do số đối thủ (thay bằng N thực tế, A vẫn kẹp ${pct(B3.nashAB_EffN.A.clip,0)}, B ${pct(B3.nashAB_EffN.B.clip,0)}) mà do cận trên đo chi phí đối thủ, trong khi giá thực đạt được phản ánh mức sẵn lòng trả của khách hàng có tính lợi thế phi giá. C dùng cận từ phía cầu nên phục hồi. Nhưng phải nói đúng mức: C về cấu trúc là đặc tả tỷ lệ với δ lớn hơn B khoảng ${f(NC.delta_C_median/B3.delta_B,1)} lần; ở N = 2 vẫn kẹp ${pct(NC.clip_by_N["2"],0)}; và vẫn thấp hơn CBPO (dạng đóng thuần ${fp(nCf.uplift_pct,2)}, lai ${fp(nCh.uplift_pct,2)}).`));
 k.push(note("Tỷ lệ kẹp biên — chỉ báo chẩn đoán rẻ và mạnh",[
   "Nếu đa số khuyến nghị bị kẹp vào biên, đầu ra do ràng buộc kỹ thuật quyết định, không do công thức.",
   "Uplift khi đó chỉ là hiệu ứng “nâng giá đồng loạt về trần” — phải kiểm bằng giả dược.",
-  "Đây là bước 3 của “Cổng ba bước” (Bảng 6.1)."]));
+  "Đây là bước 3 của “Cổng ba bước” (Bảng 7.2)."]));
 
 k.push(h2("IV.6. Kiểm định H1 hai mặt và sai số chuẩn cụm"));
 k.push(LT());
@@ -130,7 +130,7 @@ k.push(AD());
 k.push(p(`(1) Lịch sử: b = ${fs_(HE.lich_su_lnMarkup.slope,4)} (p = ${f(HE.lich_su_lnMarkup.p_vs_0,3)}) — không khác 0, bác bỏ −1 → cost-plus. (2a) Giá tối ưu FOC: b = ${fs_(HE.FOC_lnMargin.slope,3)} — bác bỏ cả 0 lẫn −1 → mô hình phản ứng đúng chiều nhưng chỉ ~${f(Math.abs(HE.FOC_lnMargin.slope)*100,0)}% độ lớn lý thuyết. (2b) Đặc tả C: b = ${fs_(HE.NashC_lnMargin.slope,3)} — gần −1 THEO ĐỊNH NGHĨA vì ln(p*/c − 1) = ln δ − ln N.`));
 k.push(YN());
 k.push(p("Điều hội đồng đánh giá cao: anh tự chỉ ra dòng (2b) là đồng nhất thức, không phải bằng chứng. Nếu ai đó lấy giá do công thức 1/N sinh ra rồi hồi quy theo N, đương nhiên ra −1 — đó là lập luận vòng tròn. Sai số chuẩn cụm cần thiết vì 7.519 dòng hàng nằm trong 1.475 hồ sơ, sai số trong cùng hồ sơ tương quan; bỏ qua sẽ làm SE quá nhỏ."));
-k.push(img("FIG_4_6_H1_Placebo.png",576)); k.push(cap("Hình 0.4: H1 hai mặt (A) và giả dược tĩnh (B) — Hình 4.6"));
+k.push(img("FIG_4_6_H1_Placebo.png",576)); k.push(cap("Hình 0.4: H1 hai mặt (A) và giả dược tĩnh (B) — Hình 5.2"));
 
 k.push(h2("IV.7. Quản trị doanh thu: giá bóng và bid-price control"));
 k.push(LT());
@@ -150,17 +150,17 @@ k.push(p(`CBPO + λ(Q): ${fp(pl.cap_uplift,2)} — nhìn qua tưởng hơn CBPO 
 k.push(YN());
 k.push(p(`Không có giả dược, luận văn sẽ kết luận sai rằng thành phần năng lực tạo thêm lợi nhuận. Thêm nữa: trong đánh giá tĩnh, tỷ lệ vi phạm trên tập kiểm tra là ${pct(B3.static_breach.breach_rate_test,2)} dưới MỌI chính sách giá — vì giá quyết định SAU khi việc đã phát sinh. Đó là lý do cần mô phỏng liên kỳ.`));
 k.push(Q("Tại sao kết quả dương duy nhất bền vững là CBPO?",
-  `Vì CBPO không phụ thuộc tham số không nhận dạng được (N, họ phân phối F, cận chi phí, π_SLA). Đặc tả A đổi dấu khi N tầng thấp vượt khoảng ${f(B3.sensitivity.N_scale.find(r=>r.uplift<0).N_low-0.5,1)} hoặc đổi họ phân phối; đặc tả C đổi dấu khi N tăng 50%; chính sách có λ luôn bám giả dược. CBPO giữ ${fp(cb.uplift_pct,2)} qua mọi kịch bản (Bảng 4.15).`));
+  `Vì CBPO không phụ thuộc tham số không nhận dạng được (N, họ phân phối F, cận chi phí, π_SLA). Đặc tả A đổi dấu khi N tầng thấp vượt khoảng ${f(B3.sensitivity.N_scale.find(r=>r.uplift<0).N_low-0.5,1)} hoặc đổi họ phân phối; đặc tả C đổi dấu khi N tăng 50%; chính sách có λ luôn bám giả dược. CBPO giữ ${fp(cb.uplift_pct,2)} qua mọi kịch bản (Bảng 5.6).`));
 k.push(Q("Không quan sát được giá đối thủ, sao biết N?",
   "Không biết chính xác — đó là lý do luận văn hiệu chỉnh bằng bốn phương pháp và cho thấy chúng phân tán mạnh (N không được nhận dạng từ dữ liệu), rồi bổ sung N thực tế ghi trên CRM. Mọi kết luận phụ thuộc N đều có phân tích độ nhạy. Ước lượng cấu trúc (Guerre, Perrigne & Vuong, 2000) cần giá chào của tất cả bên — không có trong dữ liệu."));
 k.push(Q("Vì sao không dùng đấu giá chấm điểm (Che, 1993)?",
-  "Về lý thuyết đó là khung đúng cho cạnh tranh đa chiều, nhưng cần hàm điểm của khách hàng — không quan sát được trong ERP; ước lượng nó là một đề tài riêng. Luận văn đã khai báo loại trừ từ Mục 2.2.5 và đưa vào Hướng 1 của Chương 6. Đặc tả C có thể xem là một bước gần tinh thần đó, vì cận trên đến từ phía cầu."));
+  "Về lý thuyết đó là khung đúng cho cạnh tranh đa chiều, nhưng cần hàm điểm của khách hàng — không quan sát được trong ERP; ước lượng nó là một đề tài riêng. Luận văn đã khai báo loại trừ từ Mục 2.2.2 và đưa vào Hướng 1 của Chương 7. Đặc tả C có thể xem là một bước gần tinh thần đó, vì cận trên đến từ phía cầu."));
 k.push(Q("Tỷ lệ thắng 75% ở tầng cạnh tranh thấp nói lên điều gì?",
   "Trong cân bằng đối xứng, xác suất thắng là 1/N — tối đa 50% với N = 2. Tỷ lệ thắng quan sát vượt hẳn giới hạn đó, nên thị trường không đối xứng thuần giá: doanh nghiệp có lợi thế phi giá. Đây là bước 1 của Cổng ba bước."));
 k.push(h2("IV.9. Bổ sung bản 3.1: độ bất định, trọng số số lượng và giả định giá mục tiêu"));
 {const CI=D.CI,K=CI.CI95_bootstrap_ho_so,KQ=CI.trong_so_so_luong;
 k.push(p(`Bootstrap theo hồ sơ lấy mẫu lại 295 hồ sơ kiểm tra có hoàn lại, giữ nguyên các dòng hàng của mỗi hồ sơ (vì dòng hàng cùng hồ sơ tương quan). Kết quả: Nash C [${f(K["uplift.NashC_kep"][0],2)}; ${f(K["uplift.NashC_kep"][1],2)}]%; Nash C − CBPO ${fs_(CI.point.NashC_minus_CBPO_pp,2)} điểm [${f(K.NashC_minus_CBPO_pp[0],2)}; ${f(K.NashC_minus_CBPO_pp[1],2)}] – phần lợi nhuận của H1 bị bác bỏ có ý nghĩa thống kê.`));
 k.push(p(`Trọng số số lượng: giá tối ưu từng dòng không đổi vì hàm mục tiêu tách rời theo dòng; chỉ tổng thay đổi. Uplift có trọng số ${fp(KQ.uplift_CBPO,2)}, khoảng tin cậy [${f(KQ.CI95_CBPO[0],2)}; ${f(KQ.CI95_CBPO[1],2)}]% (số lượng rất lệch: trung vị ${n0(KQ.q_median)}, phân vị 90 bằng ${n0(KQ.q_p90)}); so với kỳ vọng mô hình ${fp(KQ.uplift_vs_model_CBPO,2)}.`));
-k.push(warn("Giả định cần xác nhận",["Biến giá T/p dùng giá mục tiêu của khách. Luận văn giả định giá này có trước khi chào giá (§1.6). Nếu chỉ ghi nhận sau, BT2 và BT3 phải ước lượng lại."]));}
+k.push(warn("Giả định cần xác nhận",["Biến giá T/p dùng giá mục tiêu của khách. Luận văn giả định giá này có trước khi chào giá (§1.5). Nếu chỉ ghi nhận sau, BT2 và BT3 phải ước lượng lại."]));}
 return k;
 };
