@@ -22,6 +22,6 @@ echo "== 8/12 Mo phong lien ky (Muc 4.4)";   python3 ch4_sim.py        > /dev/nu
 echo "== 9/12 Hinh 4.8-4.9";                python3 ch4_sim_figs.py   > /dev/null
 echo "== 10/12 Gia bong / hoa von";          python3 ch5_triage.py     > /dev/null
 echo "== 11/12 ICC + Phu luc A";             python3 ch4_icc_appx.py   > /dev/null
-echo "== 12/12 Hinh 1.1, 1.2, 3.1";          python3 figs_ch1_ch3.py   > /dev/null
+echo "== 12/12 Hinh 1.1, 1.2";          python3 figs_ch1_ch3.py   > /dev/null
 echo "== Bien soan luan van";                node build_all.js
 echo "== SoT";                         python3 make_sot.py       > /dev/null

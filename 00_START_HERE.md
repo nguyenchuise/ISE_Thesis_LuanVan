@@ -2,6 +2,9 @@
 
 *Cập nhật 15-10-2026 (v3.0 — bộ dữ liệu v3 có trường CRM/Sourcing và nhãn đã đối soát). Đọc file này trước, sau đó đọc `docs/BanGiao_v3.0_DuLieuV3.md` và `docs/SoT_v3_SoLieuChuan.md`.*
 
+
+> **Mã nguồn Python độc lập (28-11-2026):** thư mục `MaNguon_Python/` chứa hai tệp dữ liệu gốc, 13 script, `run_all.py` (một lệnh chạy hết, xuất hình + bảng CSV/Excel + SoT) và notebook `Colab_ChayLuanVan.ipynb`. Xem `MaNguon_Python/README.md`.
+
 ---
 
 ## 1. Trạng thái hiện tại
