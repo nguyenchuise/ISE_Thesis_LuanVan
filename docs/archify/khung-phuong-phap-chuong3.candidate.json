@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Chương 3 · Khung phương pháp: CRISP-DM cho BT1, BT2 nối với trục tối ưu giá BT3",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-crispdm-2truc-20261128-022744/khung-phuong-phap-chuong3.html",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Câu hỏi nghiệp vụ"
+        },
+        "database": {
+          "label": "Dữ liệu & đặc trưng"
+        },
+        "backend": {
+          "label": "Mô hình"
+        },
+        "security": {
+          "label": "Kiểm chứng (cổng quyết định)"
+        },
+        "cloud": {
+          "label": "Đầu ra chuyển giao"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "bt1",
+      "label": "Trục 1 · CRISP-DM · BT1 Thời gian xử lý (cấp hồ sơ)"
+    },
+    {
+      "id": "bt2",
+      "label": "Trục 1 · CRISP-DM · BT2 Thắng / thua (cấp dòng hàng)"
+    },
+    {
+      "id": "bt3",
+      "label": "Trục 2 · BT3 Tối ưu giá, kiểm định H1, H2 (ngoài CRISP-DM)"
+    },
+    {
+      "id": "sim",
+      "label": "Trục 2 · Đánh giá liên kỳ và thực nghiệm"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ph_bu",
+      "label": "1 · Business Understanding",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "ph_du",
+      "label": "2 · Data Understanding",
+      "fromCol": 1,
+      "toCol": 1
+    },
+    {
+      "id": "ph_dp",
+      "label": "3 · Data Preparation",
+      "fromCol": 2,
+      "toCol": 2
+    },
+    {
+      "id": "ph_mo",
+      "label": "4 · Modeling",
+      "fromCol": 3,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "ph_ev",
+      "label": "5 · Evaluation",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "security"
+    },
+    {
+      "id": "ph_de",
+      "label": "6 · Deployment",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "b1_bu",
+    "b1_du",
+    "b1_dp",
+    "b1_mod",
+    "b1_ev",
+    "b1_dep"
+  ],
+  "nodes": [
+    {
+      "id": "b1_bu",
+      "lane": "bt1",
+      "col": 0,
+      "type": "external",
+      "label": "Vì sao trễ SLA?",
+      "sublabel": "37,67% hồ sơ > 7 ngày"
+    },
+    {
+      "id": "b1_du",
+      "lane": "bt1",
+      "col": 1,
+      "type": "database",
+      "label": "HeadView 1.500 hồ sơ",
+      "sublabel": "TAT 4 khâu · CV · phương sai"
+    },
+    {
+      "id": "b1_dp",
+      "lane": "bt1",
+      "col": 2,
+      "type": "database",
+      "label": "Z-score 5 biến",
+      "sublabel": "VIF ≈ 1 · CV 5 lớp"
+    },
+    {
+      "id": "b1_mod",
+      "lane": "bt1",
+      "col": 3,
+      "type": "backend",
+      "label": "OLS theo khâu",
+      "sublabel": "4 khâu + TAT tổng"
+    },
+    {
+      "id": "b1_ev",
+      "lane": "bt1",
+      "col": 4,
+      "type": "security",
+      "label": "Chẩn đoán phần dư",
+      "sublabel": "bác bỏ log → gốc + HC3"
+    },
+    {
+      "id": "b1_dep",
+      "lane": "bt1",
+      "col": 5,
+      "type": "cloud",
+      "label": "TAT_pred (OOF)",
+      "sublabel": "MAE 0,84 ngày"
+    },
+    {
+      "id": "b2_bu",
+      "lane": "bt2",
+      "col": 0,
+      "type": "external",
+      "label": "Điều gì quyết định thắng?",
+      "sublabel": "giá so với phi giá"
+    },
+    {
+      "id": "b2_du",
+      "lane": "bt2",
+      "col": 1,
+      "type": "database",
+      "label": "ItemView 8.249 dòng",
+      "sublabel": "win 63,41% · markup bất động"
+    },
+    {
+      "id": "b2_dp",
+      "lane": "bt2",
+      "col": 2,
+      "type": "database",
+      "label": "Làm sạch, chia cụm",
+      "sublabel": "7.519 dòng · 80/20 theo hồ sơ"
+    },
+    {
+      "id": "b2_mod",
+      "lane": "bt2",
+      "col": 3,
+      "type": "backend",
+      "label": "Logistic 6 nhóm biến",
+      "sublabel": "+ TAT_pred · XGB đối chứng"
+    },
+    {
+      "id": "b2_ev",
+      "lane": "bt2",
+      "col": 4,
+      "type": "security",
+      "label": "Hiệu chuẩn, ngoài mẫu",
+      "sublabel": "AUC 0,781 · chọn T/p"
+    },
+    {
+      "id": "b2_dep",
+      "lane": "bt2",
+      "col": 5,
+      "type": "cloud",
+      "label": "P(Win | p, x)",
+      "sublabel": "+ hiệp phương sai Σβ"
+    },
+    {
+      "id": "b3_bu",
+      "lane": "bt3",
+      "col": 0,
+      "type": "external",
+      "label": "Giá nào tối đa lợi nhuận?",
+      "sublabel": "H1 cân bằng · H2 giá bóng"
+    },
+    {
+      "id": "b3_mod",
+      "lane": "bt3",
+      "col": 3,
+      "type": "backend",
+      "label": "CBPO · Nash A/B/C · λ(Q)",
+      "sublabel": "FOC · cân bằng · giá bóng"
+    },
+    {
+      "id": "b3_ev",
+      "lane": "bt3",
+      "col": 4,
+      "type": "security",
+      "label": "Giả dược · H1 hai mặt",
+      "sublabel": "CBPO +13,91% · λ −0,18 pp"
+    },
+    {
+      "id": "b3_dep",
+      "lane": "bt3",
+      "col": 5,
+      "type": "cloud",
+      "label": "Khung định giá",
+      "sublabel": "CBPO, neo Nash C khi N ≥ 3"
+    },
+    {
+      "id": "s_mod",
+      "lane": "sim",
+      "col": 3,
+      "type": "backend",
+      "label": "Mô phỏng liên kỳ",
+      "sublabel": "1.500 hồ sơ thật · C1/C2"
+    },
+    {
+      "id": "s_ev",
+      "lane": "sim",
+      "col": 4,
+      "type": "security",
+      "label": "P1–P7 · chuyển pha",
+      "sublabel": "G2 vượt giả dược 30/30 ô"
+    },
+    {
+      "id": "s_dep",
+      "lane": "sim",
+      "col": 5,
+      "type": "cloud",
+      "label": "A/B 3 nhánh + G2",
+      "sublabel": "ICC 0,20 · 7,5–12,3 tháng"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1a",
+      "from": "b1_bu",
+      "to": "b1_du"
+    },
+    {
+      "id": "e1b",
+      "from": "b1_du",
+      "to": "b1_dp"
+    },
+    {
+      "id": "e1c",
+      "from": "b1_dp",
+      "to": "b1_mod"
+    },
+    {
+      "id": "e1d",
+      "from": "b1_mod",
+      "to": "b1_ev"
+    },
+    {
+      "id": "e1e",
+      "from": "b1_ev",
+      "to": "b1_dep"
+    },
+    {
+      "id": "e2a",
+      "from": "b2_bu",
+      "to": "b2_du"
+    },
+    {
+      "id": "e2b",
+      "from": "b2_du",
+      "to": "b2_dp"
+    },
+    {
+      "id": "e2c",
+      "from": "b2_dp",
+      "to": "b2_mod"
+    },
+    {
+      "id": "e2d",
+      "from": "b2_mod",
+      "to": "b2_ev"
+    },
+    {
+      "id": "e2e",
+      "from": "b2_ev",
+      "to": "b2_dep"
+    },
+    {
+      "id": "e3q",
+      "from": "b3_bu",
+      "to": "b3_mod"
+    },
+    {
+      "id": "e3d",
+      "from": "b3_mod",
+      "to": "b3_ev"
+    },
+    {
+      "id": "e3e",
+      "from": "b3_ev",
+      "to": "b3_dep"
+    },
+    {
+      "id": "es1",
+      "from": "s_mod",
+      "to": "s_ev"
+    },
+    {
+      "id": "es2",
+      "from": "s_ev",
+      "to": "s_dep"
+    },
+    {
+      "id": "x12",
+      "from": "b1_dep",
+      "to": "b2_mod",
+      "label": "TAT_pred",
+      "variant": "emphasis",
+      "role": "return"
+    },
+    {
+      "id": "x23",
+      "from": "b2_dep",
+      "to": "b3_mod",
+      "label": "P(Win)",
+      "variant": "emphasis",
+      "role": "return"
+    },
+    {
+      "id": "x3s",
+      "from": "b3_ev",
+      "to": "s_mod",
+      "label": "điểm mù tĩnh",
+      "variant": "emphasis",
+      "role": "return"
+    },
+    {
+      "id": "xab",
+      "from": "b3_dep",
+      "to": "s_dep",
+      "label": "xác nhận",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Hai trục nối nhau qua đầu ra đã hiệu chuẩn",
+      "items": [
+        "Trục 1: sáu pha CRISP-DM cho hai bài toán dự báo BT1, BT2",
+        "TAT dự báo ngoài lớp nối BT1 → BT2; P(Win | p, x) đã hiệu chuẩn nối sang trục 2",
+        "Giả dược tĩnh âm mở vòng đánh giá liên kỳ bằng mô phỏng"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Quy tắc kiểm chứng xuyên suốt",
+      "items": [
+        "Trục 2 không thuộc pha nào của CRISP-DM (§2.3) nhưng dùng chung kỷ luật kiểm chứng",
+        "Chia tập, sai số chuẩn và ngẫu nhiên hóa đều theo cụm hồ sơ",
+        "Mọi chính sách so với nhánh giả dược; nhân quả cần A/B"
+      ]
+    }
+  ]
+}
