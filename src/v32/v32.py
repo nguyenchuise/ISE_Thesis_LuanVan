@@ -632,14 +632,44 @@ ppr = first_p.find(q('pPr'))
 ppr.addnext(bs)
 last_ref.append(be)
 
-# danh sach hinh / bang
+# danh sach hinh / bang: truong TOC that cua Word dua tren kieu doan cua chu thich
+STY = {'Hình': 'ChuThichHinh', 'Bảng': 'ChuThichBang'}
+sx = etree.fromstring(files['word/styles.xml'])
+for sid in STY.values():
+    if not any(x.get(q('styleId')) == sid for x in sx.findall(q('style'))):
+        stl = etree.SubElement(sx, q('style'))
+        stl.set(q('type'), 'paragraph'); stl.set(q('customStyle'), '1'); stl.set(q('styleId'), sid)
+        for tag, val in (('name', sid), ('basedOn', 'Normal'), ('qFormat', None)):
+            e = etree.SubElement(stl, q(tag))
+            if val: e.set(q('val'), val)
+files['word/styles.xml'] = etree.tostring(sx, xml_declaration=True, encoding='UTF-8', standalone=True)
+for p in body.findall(q('p')):
+    if is_caption(p):
+        kind = CAPRE.match(ptext(p)).group(1)
+        ppr = p.find(q('pPr'))
+        if ppr is None:
+            ppr = etree.Element(q('pPr')); p.insert(0, ppr)
+        for e in ppr.findall(q('pStyle')):
+            ppr.remove(e)
+        e = etree.Element(q('pStyle')); e.set(q('val'), STY[kind]); ppr_insert(ppr, e)
 for kind, slot in lof_slots.items():
     entries = []
-    for c in caps:
-        if c['kind'] != kind:
-            continue
+    main = [c for c in caps if c['kind'] == kind and not c['appx']]
+    appx = [c for c in caps if c['kind'] == kind and c['appx']]
+    for k, c in enumerate(main):
         p = toc_para('TOC1', ind=('1100', '1100'))
-        entry_body(p, c['text'], c['name'], str(PAGES.get(c['name'], '')), c['appx'])
+        if k == 0:
+            r_(p, child=fc('begin'))
+            r_(p, instr=' TOC \\h \\z \\t "%s,1" \\b _TocMain ' % STY[kind])
+            r_(p, child=fc('separate'))
+        entry_body(p, c['text'], c['name'], str(PAGES.get(c['name'], '')), False)
+        entries.append(p)
+    pend = etree.Element(q('p'))
+    r_(pend, child=fc('end'))
+    entries.append(pend)
+    for c in appx:   # phu luc: so trang dang A1, B1 (truong TOC khong hien duoc dang nay)
+        p = toc_para('TOC1', ind=('1100', '1100'))
+        entry_body(p, c['text'], c['name'], str(PAGES.get(c['name'], '')), True)
         entries.append(p)
     for e in entries:
         slot.addprevious(e)
