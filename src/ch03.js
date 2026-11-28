@@ -9,8 +9,8 @@ const k=[];
 k.push(h1("CHƯƠNG 3. PHƯƠNG PHÁP NGHIÊN CỨU"));
 k.push(p("Chương này trình bày phương pháp cho ba bài toán đã phát biểu ở mục 1.5. Mục 3.1 mô tả dữ liệu và quy trình chuẩn bị chung. Ba mục tiếp theo trình bày đặc tả toán học và quy trình phân tích của từng bài toán, theo đúng thứ tự phụ thuộc: đầu ra của BT1 là đầu vào của BT2, và đầu ra của BT2 là đầu vào của BT3. Mục 3.4 kết thúc bằng thiết kế nghiên cứu mô phỏng liên kỳ (Mục 3.4.6), phần phương pháp cho Mục 4.4. Mục 3.5 chốt bộ chỉ số đánh giá áp dụng thống nhất cho toàn luận văn; mục 3.6 trình bày thiết kế thực nghiệm kiểm chứng."));
 
-k.push(img("FIG_3_1_Methodology.png",640,0.5097));
-k.push(cap("Hình 3.1: Khung phương pháp — trục khai phá dữ liệu theo CRISP-DM cho BT1 và BT2, trục tối ưu giá và kiểm định giả thuyết cho BT3"));
+k.push(img("FIG_3_1_Methodology_CRISPDM.png",640,0.5457)); // vẽ bằng archify: docs/archify/khung-phuong-phap-chuong3.html
+k.push(cap("Hình 3.1: Khung phương pháp — trục 1 gồm sáu pha CRISP-DM cho BT1 và BT2, trục 2 tối ưu giá, kiểm định giả thuyết và đánh giá liên kỳ cho BT3"));
 /* ══════════ 3.1 ══════════ */
 k.push(h2("3.1. Dữ liệu và quy trình chuẩn bị"));
 
