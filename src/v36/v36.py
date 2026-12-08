@@ -132,6 +132,42 @@ note_after_table(2568, 'Ghi chú: Tên các tập lệnh giữ nguyên theo quy 
                        'tính tương thích khi chạy tự động.')
 LOG.append('A7 ghi chu duoi Bang C.1')
 
+# ================= LUOT 2: CHUONG 1-5 =================
+import edits_l2
+from dx import chars
+NUM2 = re.compile(r'\d+(?:[.,]\d+)*%?')
+REF2 = re.compile(r'(?:Mục|Bảng|Hình|Chương|H)\s?[0-9A-C]+(?:\.\d+)*|[A-Z][a-zà-ỹ]+(?: (?:&|và) (?:van )?[A-Z][a-zà-ỹ]+)?(?: et al\.)?,? \(?\d{4}\)?')
+
+
+def check_tokens(g, old, new):
+    for rx in (NUM2, REF2):
+        a, b = Counter(rx.findall(old)), Counter(rx.findall(new))
+        extra = {k: v for k, v in (b - a).items() if (g, k) not in edits_l2.ALLOW_NEW}
+        lost = {k: v for k, v in (a - b).items() if (g, k) not in edits_l2.ALLOW_LOST}
+        assert not extra and not lost, ('so lieu/trich dan thay doi', g, extra, lost)
+
+
+n2 = 0
+for g, old, new in edits_l2.E:
+    s = ptext(PS[g])
+    assert s.count(old) == 1, ('khong thay hoac trung', g, old[:70])
+    check_tokens(g, old, new)
+    replace(PS[g], old, new)
+    n2 += 1
+for g, old, new in edits_l2.LEAD:
+    p = PS[g]
+    cl = chars(p)
+    s = ''.join(c for c, _, _ in cl)
+    assert s.startswith(old), ('lead', g, s[:60])
+    check_tokens(g, old, new)
+    rest = cl[len(old):]
+    rp = next((r for c, r, _ in rest if r is None or r.find(q('b')) is None), None)
+    write_chars(p, [(c, rp, None) for c in new] + rest)
+    nb = [r for c, r, _ in [(c, rp, None) for c in new] + rest if r is not None and r.find(q('b')) is not None]
+    n2 += 1
+LOG.append('L2 Chuong 1-5: %d cum sua (%d doan), bo %d nhan dam dau doan' % (
+    n2, len({e[0] for e in edits_l2.E} | {e[0] for e in edits_l2.LEAD}), len(edits_l2.LEAD)))
+
 # ================= PHAN B =================
 OLD = {}
 for g in list(ch67.T) + list(range(2227, 2231)) + list(range(2259, 2264)):
