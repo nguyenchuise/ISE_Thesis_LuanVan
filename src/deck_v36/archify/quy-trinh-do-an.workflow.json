@@ -1,0 +1,276 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Quy trình đồ án: từ vấn đề báo giá đến kiến nghị",
+  "locale": "vi",
+  "quality_profile": "showcase",
+  "output": ".archify/workflow-quy-trinh-do-an-20261209-102118/quy-trinh-do-an.html",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Vấn đề thực tế"
+    },
+    "database": {
+     "label": "Dữ liệu"
+    },
+    "backend": {
+     "label": "Mô hình dự báo"
+    },
+    "frontend": {
+     "label": "Mô hình quyết định"
+    },
+    "security": {
+     "label": "Kiểm định giả thuyết"
+    },
+    "messagebus": {
+     "label": "Mô phỏng"
+    },
+    "cloud": {
+     "label": "Kiến nghị"
+    }
+   }
+  }
+ },
+ "lanes": [
+  {
+   "id": "dn",
+   "label": "Doanh nghiệp và dữ liệu"
+  },
+  {
+   "id": "dubao",
+   "label": "Dự báo (CRISP-DM)"
+  },
+  {
+   "id": "gia",
+   "label": "Quyết định giá"
+  },
+  {
+   "id": "kiemchung",
+   "label": "Kiểm chứng",
+   "variant": "exception"
+  },
+  {
+   "id": "ketqua",
+   "label": "Đầu ra cho doanh nghiệp"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p1",
+   "label": "1. Hiểu vấn đề",
+   "fromCol": 0,
+   "toCol": 1
+  },
+  {
+   "id": "p2",
+   "label": "2. Dự báo",
+   "fromCol": 2,
+   "toCol": 3,
+   "variant": "emphasis"
+  },
+  {
+   "id": "p3",
+   "label": "3. Quyết định và kiểm chứng",
+   "fromCol": 4,
+   "toCol": 5,
+   "variant": "dashed"
+  }
+ ],
+ "mainPath": [
+  "vande",
+  "dulieu",
+  "bt1",
+  "bt2",
+  "bt3",
+  "gt",
+  "mophong",
+  "kiennghi"
+ ],
+ "nodes": [
+  {
+   "id": "vande",
+   "lane": "dn",
+   "col": 0,
+   "type": "external",
+   "icon": "flag",
+   "label": "Vấn đề",
+   "sublabel": "37,67% trễ · giá đứng yên"
+  },
+  {
+   "id": "dulieu",
+   "lane": "dn",
+   "col": 1,
+   "type": "database",
+   "label": "Dữ liệu",
+   "sublabel": "1.500 hồ sơ · 8.249 dòng"
+  },
+  {
+   "id": "bt1",
+   "lane": "dubao",
+   "col": 2,
+   "type": "backend",
+   "icon": "clock",
+   "label": "BT1 Thời gian",
+   "sublabel": "hồi quy · MAE 0,84 ngày"
+  },
+  {
+   "id": "bt2",
+   "lane": "dubao",
+   "col": 3,
+   "type": "backend",
+   "label": "BT2 Xác suất thắng",
+   "sublabel": "logistic · AUC 0,781"
+  },
+  {
+   "id": "bt3",
+   "lane": "gia",
+   "col": 4,
+   "type": "frontend",
+   "label": "BT3 Chọn giá",
+   "sublabel": "CBPO · +13,91%"
+  },
+  {
+   "id": "gt",
+   "lane": "kiemchung",
+   "col": 4,
+   "type": "security",
+   "icon": "decision",
+   "label": "Kiểm định H1, H2",
+   "sublabel": "so với giả dược · bác bỏ"
+  },
+  {
+   "id": "mophong",
+   "lane": "kiemchung",
+   "col": 5,
+   "type": "messagebus",
+   "label": "Mô phỏng",
+   "sublabel": "xếp thứ tự · +1,91 đến +6,56"
+  },
+  {
+   "id": "kiennghi",
+   "lane": "ketqua",
+   "col": 5,
+   "type": "cloud",
+   "icon": "success",
+   "label": "Kiến nghị + A/B",
+   "sublabel": "4 việc · A/B 15 tháng"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "vande",
+   "to": "dulieu",
+   "label": "đo bằng dữ liệu",
+   "variant": "default"
+  },
+  {
+   "id": "e2",
+   "from": "dulieu",
+   "to": "bt1",
+   "label": "cấp hồ sơ",
+   "variant": "default"
+  },
+  {
+   "id": "e3",
+   "from": "bt1",
+   "to": "bt2",
+   "label": "thời gian dự báo",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "bt2",
+   "to": "bt3",
+   "label": "P(thắng)",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "bt3",
+   "to": "gt",
+   "label": "chính sách giá",
+   "variant": "default"
+  },
+  {
+   "id": "e6",
+   "from": "gt",
+   "to": "mophong",
+   "label": "đổi chỗ dùng giá bóng",
+   "variant": "security"
+  },
+  {
+   "id": "e7",
+   "from": "mophong",
+   "to": "kiennghi",
+   "label": "cần xác nhận",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "slate",
+   "title": "1. Vấn đề + dữ liệu",
+   "items": [
+    "Vào: quy trình 4 khâu, 1.500 hồ sơ, 8.249 dòng hàng",
+    "Ra: hai triệu chứng đo được (37,67% trễ; tỷ lệ thắng −22,10 điểm %, markup gần như không đổi)",
+    "Ý nghĩa: biết phải giải cả thời gian lẫn giá"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "2. BT1 thời gian xử lý",
+   "items": [
+    "Vào: thời gian từng khâu, đặc điểm hồ sơ",
+    "Ra: thời gian dự báo; Sales dao động nhất (CV 0,760); 47,4% biến động là chung",
+    "Ý nghĩa: hồ sơ phức tạp làm mọi khâu cùng chậm, nguyên nhân lớn nhất là làm rõ bản vẽ"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "3. BT2 xác suất thắng",
+   "items": [
+    "Vào: giá, nhà cung cấp, khách hàng, cạnh tranh, hàng đợi, thời gian từ BT1",
+    "Ra: xác suất thắng từng dòng, AUC 0,781, Brier 0,181",
+    "Ý nghĩa: biết thắng thua phụ thuộc gì; bỏ biến giá vẫn còn AUC 0,719"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "4. BT3 chọn giá",
+   "items": [
+    "Vào: giá vốn + xác suất thắng từ BT2",
+    "Ra: giá cho lợi nhuận kỳ vọng cao nhất (CBPO), +13,91% so với giá cũ",
+    "Ý nghĩa: dư địa nằm ở định giá theo khả năng thắng, không ở chỉnh markup"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "5. Kiểm định H1, H2",
+   "items": [
+    "Vào: chính sách giá + nhánh giả dược nâng giá đồng loạt",
+    "Ra: H1 (giá cân bằng) bác bỏ; H2 (cộng giá bóng vào giá) −0,18 điểm, bác bỏ",
+    "Ý nghĩa: lúc ra giá thì việc đã phát sinh, giá không điều tiết được hàng đợi"
+   ]
+  },
+  {
+   "dot": "orange",
+   "title": "6. Mô phỏng",
+   "items": [
+    "Vào: phát lại 1.500 hồ sơ thực, 200 lần lặp, kịch bản C1 và C2",
+    "Ra: dùng giá bóng để xếp thứ tự: +1,91 đến +6,56 điểm %, trễ còn 36,0% và 32,2%",
+    "Ý nghĩa: giá bóng đặt đúng chỗ là ở khâu xếp hàng"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "7. Kiến nghị + A/B",
+   "items": [
+    "Vào: toàn bộ kết quả trên",
+    "Ra: 4 việc làm; thử nghiệm A/B 3 nhánh, 382 hồ sơ/nhánh, khoảng 15 tháng",
+    "Ý nghĩa: biến số liệu mô hình thành bằng chứng thực tế"
+   ]
+  }
+ ]
+}
