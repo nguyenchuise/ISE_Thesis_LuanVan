@@ -9,9 +9,8 @@ import statsmodels.api as sm
 from scipy import stats
 RED,DRED,BLUE,CYAN,GREEN,YELLOW="#CC0000","#90112C","#004774","#0093DD","#008448","#FDC300"
 INK,BODY,MUTE,BORDER="#262626","#4D4D4D","#737373","#BFBFBF"
-mpl.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"axes.titleweight":"bold","axes.titlesize":11,
- "axes.labelcolor":BODY,"axes.edgecolor":BORDER,"xtick.color":MUTE,"ytick.color":MUTE,"axes.spines.top":False,
- "axes.spines.right":False,"savefig.dpi":300,"savefig.bbox":"tight","figure.facecolor":"#FFFFFF","axes.grid":True,"grid.color":"#EDEDED"})
+import bw_style as bw  # ban 3.7: hinh den trang, chu dung co in
+bw.apply()
 RS=42; rng=np.random.default_rng(RS); OUT={}
 s=pd.read_pickle("bt2_scored.pkl"); M=json.load(open("bt2_model.json"))
 h=pd.read_csv("HeadView_Workload.csv")
@@ -259,63 +258,79 @@ OUT["ab_design"]=ab
 
 json.dump(OUT,open("ch4_bt3.json","w"),indent=2)
 
-# ── HINH ──
+# ── HINH ── (ban 3.7: den trang; moi chinh sach giu mot kieu to tren moi hinh)
+import matplotlib.ticker as mt
+vn=lambda v,d: f"{v:.{d}f}".replace(".",",")
+PST={"Thực tế":(bw.WH,None),"Cost-Plus":(bw.XL,None),"CBPO":(bw.D,None),"Nash A":(bw.WH,"////"),
+     "Nash B":(bw.WH,"xxxx"),"Nash C":(bw.L,"\\\\\\\\"),"CBPO+Cap":(bw.M,None),"Giả dược":(bw.WH,"....")}
 # FIG 4.5 policies
 names=["Thực tế (thực nhận)","Cost-Plus (markup trung vị)","CBPO Realistic (kẹp P5–P95)","Nash A — miền tuyệt đối (kẹp)",
        "Nash B — miền tỷ lệ (kẹp)","Nash C — cận dòng hàng, N thực tế (kẹp)","CBPO + Capacity λ(Q)","Giả dược — λ hằng số"]
 short=["Thực tế","Cost-Plus","CBPO","Nash A","Nash B","Nash C","CBPO+Cap","Giả dược"]
 up=[pol[n]["uplift_pct"] for n in names]; cl=[pol[n]["clip"] for n in names]
-cols=[MUTE,BODY,GREEN,RED,DRED,YELLOW,BLUE,CYAN]
-fig,ax=plt.subplots(1,2,figsize=(12,4.4))
-bars=ax[0].bar(short,up,color=cols,alpha=.88)
+fig,ax=plt.subplots(2,1,figsize=(bw.FIGW,5.6))
+bars=ax[0].bar(short,up,width=.66)
+for b_,nm in zip(bars,short): b_.set(**bw.bar_style(nm,PST))
 for b_,v,cr in zip(bars,up,cl):
     xx=b_.get_x()+b_.get_width()/2
-    ax[0].text(xx,v+(1.0 if v>=0 else -2.6),f"{v:+.1f}%".replace(".",","),ha="center",fontsize=8.2,color=INK)
-    if cr>0: ax[0].text(xx,v+(4.2 if v>=0 else -5.6),f"kẹp {cr*100:.0f}%",ha="center",fontsize=7.3,color=DRED if cr>.5 else BODY,fontweight="bold")
-ax[0].set_ylim(min(up)-8,max(up)+9)
-ax[0].axhline(0,color=INK,lw=1); ax[0].set_ylabel("Uplift so với thực nhận (%)"); ax[0].set_title("(A) Lợi nhuận kỳ vọng và tỷ lệ kẹp biên")
-ax[0].tick_params(axis="x",labelsize=8)
+    ax[0].text(xx,v+(1.0 if v>=0 else -1.0),f"{v:+.1f}%".replace(".",","),ha="center",va="bottom" if v>=0 else "top",fontsize=9)
+    if cr>0: ax[0].text(xx,v+(5.0 if v>=0 else -5.4),f"kẹp {cr*100:.0f}%",ha="center",va="bottom" if v>=0 else "top",fontsize=9,fontweight="bold",fontstyle="italic")
+ax[0].set_ylim(min(up)-12,max(up)+12)
+ax[0].axhline(0,color=bw.K,lw=.9); ax[0].set_ylabel("Uplift so với thực nhận (%)"); ax[0].set_title("(A) Lợi nhuận kỳ vọng và tỷ lệ kẹp biên")
 pw=[pol[n]["Pwin"] for n in names]
-ax[1].bar(short,pw,color=cols,alpha=.88); ax[1].axhline(pol[names[0]]["Pwin"],color=RED,ls="--",lw=1.2,label="Tỷ lệ thắng thực tế")
-ax[1].set_ylabel("Xác suất thắng trung bình"); ax[1].set_ylim(0,.9); ax[1].legend(fontsize=8); ax[1].tick_params(axis="x",labelsize=8)
+bars=ax[1].bar(short,pw,width=.66)
+for b_,nm in zip(bars,short): b_.set(**bw.bar_style(nm,PST))
+ax[1].axhline(pol[names[0]]["Pwin"],color=bw.K,ls="--",lw=1.2,label="Tỷ lệ thắng thực tế")
+ax[1].set_ylabel("Xác suất thắng trung bình"); ax[1].set_ylim(0,.9); ax[1].legend(loc="upper right")
 ax[1].set_title("(B) Đánh đổi giữa biên lợi nhuận và tỷ lệ thắng")
-plt.tight_layout(); plt.savefig("FIG_4_5_Policies.png"); plt.close()
+plt.tight_layout(h_pad=1.2); plt.savefig("FIG_4_5_Policies.png"); plt.close()
 
 # FIG 4.6 H1 hai mat + placebo
-fig,ax=plt.subplots(1,2,figsize=(12,4.4))
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,3.5),gridspec_kw=dict(width_ratios=[1.3,1]))
 mb=H1E["median_by_N"]; Ns=np.array(sorted(int(k) for k in mb))
 obs=np.array([mb[str(n)]["mk_obs"]-1 for n in Ns]); foc=np.array([mb[str(n)]["mk_foc"]-1 for n in Ns]); nc=np.array([mb[str(n)]["mk_nashC"]-1 for n in Ns])
-ax[0].plot(Ns,obs,"o-",color=RED,lw=2,ms=7,label=f"Lịch sử: b = {H1E['lich_su_lnMargin']['slope']:+.3f}".replace(".",","))
-ax[0].plot(Ns,foc,"s-",color=GREEN,lw=2,ms=6,label=f"Tối ưu FOC: b = {H1E['FOC_lnMargin']['slope']:+.3f}".replace(".",","))
-ax[0].plot(Ns,nc,"^-",color=YELLOW,lw=2,ms=6,label=f"Nash C: b = {H1E['NashC_lnMargin']['slope']:+.3f}".replace(".",","))
-ax[0].plot(Ns,nc[0]*Ns[0]/Ns,"--",color=BLUE,lw=1.4,label="Tham chiếu ∝ 1/N (b = −1)")
+ax[0].plot(Ns,obs,"o-",color=bw.K,lw=1.6,ms=5.5,label=f"Lịch sử: b = {H1E['lich_su_lnMargin']['slope']:+.3f}".replace(".",","))
+ax[0].plot(Ns,foc,"s--",color=bw.K,lw=1.4,ms=5,mfc=bw.WH,label=f"Tối ưu FOC: b = {H1E['FOC_lnMargin']['slope']:+.3f}".replace(".",","))
+ax[0].plot(Ns,nc,"^-.",color=bw.D,lw=1.4,ms=5.5,mfc=bw.M,label=f"Nash C: b = {H1E['NashC_lnMargin']['slope']:+.3f}".replace(".",","))
+ax[0].plot(Ns,nc[0]*Ns[0]/Ns,":",color=bw.M,lw=1.6,label="Tham chiếu ∝ 1/N (b = −1)")
 ax[0].set_xscale("log"); ax[0].set_yscale("log"); ax[0].set_xticks(Ns); ax[0].set_xticklabels([str(n) for n in Ns])
-ax[0].set_xlabel("Số đối thủ thực tế N (thang log)"); ax[0].set_ylabel("Biên tương đối p/c − 1 (trung vị, thang log)"); ax[0].legend(fontsize=7.8)
-ax[0].set_title("(A) Kiểm định H1 đối chiếu hai mặt")
+ax[0].xaxis.set_minor_formatter(mt.NullFormatter())
+yt=[.2,.3,.4,.5]; ax[0].set_yticks(yt); ax[0].set_yticklabels([vn(v,1) for v in yt]); ax[0].yaxis.set_minor_formatter(mt.NullFormatter())
+ax[0].set_xlabel("Số đối thủ thực tế N (thang log)"); ax[0].set_ylabel("Biên tương đối p/c − 1\n(trung vị, thang log)")
+ax[0].legend(loc="upper center",bbox_to_anchor=(.5,-.25),ncol=2,fontsize=8.5,columnspacing=.8,handlelength=2.0,handletextpad=.5)
+ax[0].set_title("(A) Kiểm định H1 đối chiếu hai mặt\n")
 lab2=["CBPO","CBPO+λ(Q)","Giả dược","CBPO+λ(Q)·U","Giả dược U"]
+st2=[(bw.D,None),(bw.M,None),(bw.WH,"...."),(bw.M,"////"),(bw.L,"....")]
 v2=[pol["CBPO Realistic (kẹp P5–P95)"]["uplift_pct"],pol["CBPO + Capacity λ(Q)"]["uplift_pct"],pol["Giả dược — λ hằng số"]["uplift_pct"],
     pol["CBPO + Capacity λ(Q)·U (trọng số SLA)"]["uplift_pct"],pol["Giả dược — λ hằng số (bản trọng số SLA)"]["uplift_pct"]]
-bars=ax[1].bar(lab2,v2,color=[GREEN,BLUE,CYAN,DRED,"#E8A0A0"],alpha=.88)
-for b_,v in zip(bars,v2): ax[1].text(b_.get_x()+b_.get_width()/2,v+.3,f"{v:+.2f}%".replace(".",","),ha="center",fontsize=8.5,color=INK)
-ax[1].set_ylabel("Uplift (%)"); ax[1].tick_params(axis="x",labelsize=8.2); ax[1].set_ylim(0,max(v2)*1.18)
-ax[1].set_title(f"(B) Giả dược tĩnh: λ(Q) {OUT['placebo']['dong_gop_dieu_tiet_pp']:+.2f} pp; λ(Q)·U {OUT['placebo']['dong_gop_dieu_tiet_U_pp']:+.2f} pp".replace(".",","),fontsize=10)
-plt.tight_layout(); plt.savefig("FIG_4_6_H1_Placebo.png"); plt.close()
+yy=np.arange(len(v2))[::-1]
+bars=ax[1].barh(yy,v2,height=.62)
+for b_,i in zip(bars,range(len(v2))): b_.set(**bw.bar_style(i,dict(enumerate(st2))))
+for y_,v in zip(yy,v2): ax[1].text(v+.3,y_,f"{v:+.2f}%".replace(".",","),va="center",fontsize=9)
+ax[1].set_yticks(yy); ax[1].set_yticklabels(lab2); ax[1].grid(axis="y",visible=False)
+ax[1].set_xlabel("Uplift (%)"); ax[1].set_xlim(0,max(v2)*1.36)
+ax[1].set_title(f"(B) Giả dược tĩnh:\nλ(Q) {OUT['placebo']['dong_gop_dieu_tiet_pp']:+.2f} pp; λ(Q)·U {OUT['placebo']['dong_gop_dieu_tiet_U_pp']:+.2f} pp".replace(".",","))
+plt.tight_layout(w_pad=1.5); plt.savefig("FIG_4_6_H1_Placebo.png"); plt.close()
 
 # FIG 4.7 do nhay
-fig,ax=plt.subplots(1,2,figsize=(12,4.4))
-ns=pd.DataFrame(sens["N_scale"]); ax[0].plot(ns.factor,ns.uplift,"o-",color=RED,lw=2,ms=6,label="Nash A (N lai × hệ số)")
-nsc=pd.DataFrame(sens["N_scale_C"]); ax[0].plot(nsc.factor,nsc.uplift,"^-",color=YELLOW,lw=2,ms=6,label="Nash C kẹp (N thực tế × hệ số)")
-ax[0].plot(nsc.factor,nsc.uplift_free,"^--",color="#B08800",lw=1.4,ms=5,label="Nash C không kẹp")
-ax[0].axhline(0,color=INK,lw=1); ax[0].axhline(pol["CBPO Realistic (kẹp P5–P95)"]["uplift_pct"],color=GREEN,ls="--",lw=1.4,label="CBPO (không phụ thuộc N)")
-ax[0].set_xlabel("Hệ số nhân lên số đối thủ N"); ax[0].set_ylabel("Uplift (%)"); ax[0].legend(fontsize=7.8)
-ax[0].set_title("(A) Độ nhạy theo số đối thủ")
-ps=pd.DataFrame(sens["pi_SLA"]); ax[1].plot(ps.pi_mult,ps.cap_uplift,"o-",color=BLUE,lw=2,ms=6,label="CBPO + λ(Q)")
-ax[1].plot(ps.pi_mult,ps.placebo_uplift,"s--",color=CYAN,lw=1.6,ms=5,label="Giả dược")
-pu=pd.DataFrame(sens["pi_SLA_U"]); ax[1].plot(pu.pi_mult,pu.cap_uplift,"o-",color=DRED,lw=2,ms=6,label="CBPO + λ(Q)·U")
-ax[1].plot(pu.pi_mult,pu.placebo_uplift,"s--",color="#E8A0A0",lw=1.6,ms=5,label="Giả dược U")
-ax[1].set_xscale("log"); ax[1].set_xlabel("π_SLA (bội số biên lợi nhuận trung bình)"); ax[1].set_ylabel("Uplift (%)"); ax[1].legend(fontsize=7.8)
-ax[1].set_title("(B) Độ nhạy theo π_SLA — đánh giá tĩnh một kỳ")
-plt.tight_layout(); plt.savefig("FIG_4_7_Sensitivity.png"); plt.close()
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,3.6))
+ns=pd.DataFrame(sens["N_scale"]); ax[0].plot(ns.factor,ns.uplift,"o-",color=bw.K,lw=1.6,ms=5,label="Nash A (N lai × hệ số)")
+nsc=pd.DataFrame(sens["N_scale_C"]); ax[0].plot(nsc.factor,nsc.uplift,"^-.",color=bw.D,lw=1.4,ms=5.5,mfc=bw.M,label="Nash C kẹp (N thực tế × hệ số)")
+ax[0].plot(nsc.factor,nsc.uplift_free,"^:",color=bw.M,lw=1.6,ms=5.5,mfc=bw.WH,mec=bw.D,label="Nash C không kẹp")
+ax[0].axhline(0,color=bw.K,lw=.8); ax[0].axhline(pol["CBPO Realistic (kẹp P5–P95)"]["uplift_pct"],color=bw.K,ls="--",lw=1.2,label="CBPO (không phụ thuộc N)")
+ax[0].set_xlabel("Hệ số nhân lên số đối thủ N"); ax[0].set_ylabel("Uplift (%)")
+ax[0].legend(loc="upper center",bbox_to_anchor=(.5,-.24),ncol=1,fontsize=8.5,handlelength=2.6)
+ax[0].set_title("(A) Độ nhạy theo số đối thủ\n")
+ps=pd.DataFrame(sens["pi_SLA"]); ax[1].plot(ps.pi_mult,ps.cap_uplift,"o-",color=bw.K,lw=1.6,ms=5,label="CBPO + λ(Q)")
+ax[1].plot(ps.pi_mult,ps.placebo_uplift,"s--",color=bw.K,lw=1.3,ms=4.5,mfc=bw.WH,label="Giả dược")
+pu=pd.DataFrame(sens["pi_SLA_U"]); ax[1].plot(pu.pi_mult,pu.cap_uplift,"o-",color=bw.M,lw=1.6,ms=5,label="CBPO + λ(Q)·U")
+ax[1].plot(pu.pi_mult,pu.placebo_uplift,"s--",color=bw.M,lw=1.3,ms=4.5,mfc=bw.WH,mec=bw.M,label="Giả dược U")
+ax[1].set_xscale("log"); xt=[.25,.5,1,2,5]; ax[1].set_xticks(xt); ax[1].set_xticklabels([f"{v:g}".replace(".",",") for v in xt])
+ax[1].xaxis.set_minor_formatter(mt.NullFormatter())
+ax[1].set_xlabel("π_SLA (bội số biên lợi nhuận trung bình)"); ax[1].set_ylabel("Uplift (%)")
+ax[1].legend(loc="upper center",bbox_to_anchor=(.5,-.24),ncol=2,fontsize=8.5,columnspacing=.8,handlelength=2.4,handletextpad=.5)
+ax[1].set_title("(B) Độ nhạy theo π_SLA -\nđánh giá tĩnh một kỳ")
+plt.tight_layout(w_pad=1.5); plt.savefig("FIG_4_7_Sensitivity.png"); plt.close()
 
 print("HIEU CHUAN:",{k:round(v,2) for k,v in OUT["hieu_chuan_tong_hop"].items()})
 print("DAI MARKUP:",{k:round(v,4) if isinstance(v,float) else v for k,v in OUT["dai_markup"].items()})

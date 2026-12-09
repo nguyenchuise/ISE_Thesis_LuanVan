@@ -14,10 +14,8 @@ from xgboost import XGBClassifier
 
 RED,DRED,BLUE,CYAN,GREEN,YELLOW="#CC0000","#90112C","#004774","#0093DD","#008448","#FDC300"
 INK,BODY,MUTE,BORDER="#262626","#4D4D4D","#737373","#BFBFBF"
-mpl.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"axes.titleweight":"bold",
- "axes.titlesize":11,"axes.labelcolor":BODY,"axes.edgecolor":BORDER,"xtick.color":MUTE,
- "ytick.color":MUTE,"axes.spines.top":False,"axes.spines.right":False,"savefig.dpi":300,
- "savefig.bbox":"tight","figure.facecolor":"#FFFFFF","axes.grid":True,"grid.color":"#EDEDED"})
+import bw_style as bw  # ban 3.7: hinh den trang, chu dung co in
+bw.apply()
 RS=42; rng=np.random.default_rng(RS); OUT={}
 h=pd.read_csv("HeadView_Workload.csv"); it=pd.read_csv("ItemView_Workload.csv")
 ST=["Sales_Days","WBS_Days","SC_Days","Pricing_Days"]; SN=["Sales","WBS","SC","Pricing"]
@@ -27,45 +25,49 @@ b1=json.load(open("bt1_pertask.json")); b1m=json.load(open("bt1_models.json"))
 
 # ═════════ BT1 — HINH ═════════
 # FIG 4.1: boxplot theo khau + CV
-fig,ax=plt.subplots(1,2,figsize=(11,4.2))
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,2.8))
 bp=ax[0].boxplot([h[s] for s in ST],labels=SN,patch_artist=True,widths=.55,
-   medianprops=dict(color=INK,lw=1.6),flierprops=dict(marker=".",ms=3,alpha=.35,color=MUTE))
-for b,c in zip(bp["boxes"],[CYAN,BLUE,GREEN,RED]): b.set(facecolor=c,alpha=.55,edgecolor=c)
-ax[0].set_ylabel("Ngày"); ax[0].set_title("(A) Phân phối thời gian xử lý từng khâu")
+   medianprops=dict(color=bw.K,lw=1.6),whiskerprops=dict(color=bw.K,lw=.8),capprops=dict(color=bw.K,lw=.8),
+   flierprops=dict(marker=".",ms=2.5,alpha=.5,markerfacecolor=bw.M,markeredgecolor=bw.M))
+for b_,nm in zip(bp["boxes"],SN): b_.set(**bw.bar_style(nm))
+ax[0].set_ylabel("Ngày"); ax[0].set_title(bw.wrap("(A) Phân phối thời gian xử lý từng khâu",30))
 eda=pd.DataFrame(b1["eda"]); cv=eda["CV"].values
-bars=ax[1].bar(SN,cv,color=[CYAN,BLUE,GREEN,RED],alpha=.85)
-for b,v in zip(bars,cv): ax[1].text(b.get_x()+b.get_width()/2,v+.012,f"{v:.3f}".replace(".",","),ha="center",fontsize=9,color=INK)
+bars=ax[1].bar(SN,cv,width=.62)
+for b_,nm in zip(bars,SN): b_.set(**bw.bar_style(nm))
+for b_,v in zip(bars,cv): ax[1].text(b_.get_x()+b_.get_width()/2,v+.012,f"{v:.3f}".replace(".",","),ha="center",fontsize=9)
 ax[1].set_ylabel("Hệ số biến thiên (SD / Mean)"); ax[1].set_ylim(0,.9)
-ax[1].set_title("(B) Biến động tương đối — Sales cao nhất")
+ax[1].set_title(bw.wrap("(B) Biến động tương đối - Sales cao nhất",30))
 plt.tight_layout(); plt.savefig("FIG_4_1_Stage_Variation.png"); plt.close()
 
 # FIG 4.2: phan du thang goc vs log
 X=sm.add_constant(h[PRED].fillna(0).astype(float)); y=h["Turnaround time"].astype(float)
 m_raw=sm.OLS(y,X).fit(); m_log=sm.OLS(np.log(y.clip(lower=.1)),X).fit()
-fig,ax=plt.subplots(1,2,figsize=(11,4.2))
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,2.8))
 bp_raw=sm.stats.diagnostic.het_breuschpagan(m_raw.resid,X.values)[1]; bp_log=sm.stats.diagnostic.het_breuschpagan(m_log.resid,X.values)[1]
 fmt_p=lambda q:("< 0,001" if q<1e-3 else ("= "+f"{q:.3f}".replace(".",",")))
-for a,(m,t,c) in zip(ax,[(m_raw,f"(A) Thang đo gốc — BP p {fmt_p(bp_raw)}"+(", phương sai đều" if bp_raw>.05 else ""),BLUE),
-                          (m_log,f"(B) Sau log-transform — BP p {fmt_p(bp_log)}"+(", phương sai THAY ĐỔI" if bp_log<.05 else ""),RED)]):
-    a.scatter(m.fittedvalues,m.resid,s=7,alpha=.35,color=c)
-    a.axhline(0,color=INK,lw=1); a.set_xlabel("Giá trị dự báo"); a.set_ylabel("Phần dư"); a.set_title(t,fontsize=10)
+for a,(m,t,sty) in zip(ax,[(m_raw,f"(A) Thang đo gốc - BP p {fmt_p(bp_raw)}"+(",\nphương sai đều" if bp_raw>.05 else ""),dict(s=5,alpha=.45,color=bw.D,linewidths=0)),
+                          (m_log,f"(B) Sau log-transform - BP p {fmt_p(bp_log)}"+(",\nphương sai THAY ĐỔI" if bp_log<.05 else ""),dict(s=7,facecolors="none",edgecolors=bw.K,linewidths=.35,alpha=.6))]):
+    a.scatter(m.fittedvalues,m.resid,**sty)
+    a.axhline(0,color=bw.K,lw=1); a.set_xlabel("Giá trị dự báo"); a.set_ylabel("Phần dư"); a.set_title(t)
 plt.tight_layout(); plt.savefig("FIG_4_2_Residuals.png"); plt.close()
 
 # FIG 4.3: tuong quan + phan ra phuong sai
-fig,ax=plt.subplots(1,2,figsize=(11,4.2))
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,2.8),gridspec_kw=dict(width_ratios=[1,1.25]))
 cm=h[ST].corr().values
-im=ax[0].imshow(cm,cmap="RdBu_r",vmin=-1,vmax=1)
+im=ax[0].imshow(cm,cmap="Greys",vmin=0,vmax=1)
 ax[0].set_xticks(range(4)); ax[0].set_yticks(range(4)); ax[0].set_xticklabels(SN); ax[0].set_yticklabels(SN); ax[0].grid(False)
+for sp_ in ax[0].spines.values(): sp_.set_visible(True)
 for i in range(4):
     for j in range(4): ax[0].text(j,i,f"{cm[i,j]:.3f}".replace(".",","),ha="center",va="center",fontsize=9,
-        color="white" if abs(cm[i,j])>.5 else INK)
-ax[0].set_title("(A) Tương quan thời gian giữa các khâu")
+        color="white" if cm[i,j]>.55 else bw.K)
+ax[0].set_title(bw.wrap("(A) Tương quan thời gian giữa các khâu",28))
 dg=b1["phan_ra_phuong_sai"]["dong_gop_%"]; parts=[dg[s] for s in SN]+[b1["phan_ra_phuong_sai"]["hiep_phuong_sai_%"]]
-lab=SN+["Hiệp phương sai"]; cols=[CYAN,BLUE,GREEN,RED,YELLOW]
-bars=ax[1].barh(lab,parts,color=cols,alpha=.85)
-for b,v in zip(bars,parts): ax[1].text(v+.6,b.get_y()+b.get_height()/2,f"{v:.1f}%".replace(".",","),va="center",fontsize=9)
-ax[1].set_xlabel("% phương sai của TAT tổng"); ax[1].set_xlim(0,58); ax[1].invert_yaxis()
-ax[1].set_title("(B) Phân rã phương sai — hiệp phương sai chiếm gần một nửa")
+lab=SN+["Hiệp phương sai"]
+bars=ax[1].barh(lab,parts,height=.62)
+for b_,nm in zip(bars,lab): b_.set(**(bw.bar_style(nm) if nm in bw.STAGE else dict(facecolor=bw.WH,hatch="xxxx",**bw.EDGE)))
+for b_,v in zip(bars,parts): ax[1].text(v+.8,b_.get_y()+b_.get_height()/2,f"{v:.1f}%".replace(".",","),va="center",fontsize=9)
+ax[1].set_xlabel("% phương sai của TAT tổng"); ax[1].set_xlim(0,60); ax[1].invert_yaxis()
+ax[1].set_title(bw.wrap("(B) Phân rã phương sai - hiệp phương sai chiếm gần một nửa",34))
 plt.tight_layout(); plt.savefig("FIG_4_3_Corr_Decomp.png"); plt.close()
 print("BT1 figures OK")
 
@@ -135,14 +137,14 @@ OUT["bt2_metrics"]["AUC_test_CI"]=[float(np.quantile(aucs,.025)),float(np.quanti
 OUT["bt2_calib"]={"expected_wins_test":float(pte.sum()),"actual_wins_test":int(yt.sum()),
    "deviation_pct":float((pte.sum()/yt.sum()-1)*100)}
 fr,mp=calibration_curve(yt,pt,n_bins=10,strategy="quantile")
-fig,ax=plt.subplots(1,2,figsize=(11,4.2))
-ax[0].plot([0,1],[0,1],"--",color=MUTE,lw=1); ax[0].plot(mp,fr,"o-",color=RED,lw=1.8,ms=5)
+fig,ax=plt.subplots(1,2,figsize=(bw.FIGW,2.8))
+ax[0].plot([0,1],[0,1],"--",color=bw.M,lw=1); ax[0].plot(mp,fr,"o-",color=bw.K,lw=1.5,ms=4.5)
 ax[0].set_xlabel("Xác suất dự báo (trung bình nhóm)"); ax[0].set_ylabel("Tỷ lệ thắng thực tế")
-ax[0].set_title(f"(A) Đường cong hiệu chuẩn — Brier {OUT['bt2_metrics']['Brier_test']:.3f}".replace(".",","))
-fpr,tpr,_=roc_curve(yt,pt); ax[1].plot(fpr,tpr,color=BLUE,lw=1.8); ax[1].plot([0,1],[0,1],"--",color=MUTE,lw=1)
-ax[1].fill_between(fpr,tpr,alpha=.08,color=BLUE)
+ax[0].set_title(bw.wrap(f"(A) Đường cong hiệu chuẩn - Brier {OUT['bt2_metrics']['Brier_test']:.3f}".replace(".",","),32))
+fpr,tpr,_=roc_curve(yt,pt); ax[1].plot(fpr,tpr,color=bw.K,lw=1.5); ax[1].plot([0,1],[0,1],"--",color=bw.M,lw=1)
+ax[1].fill_between(fpr,tpr,color=bw.XL,alpha=.6,lw=0)
 ax[1].set_xlabel("Tỷ lệ dương giả"); ax[1].set_ylabel("Tỷ lệ dương thật")
-ax[1].set_title(f"(B) ROC ngoài mẫu — AUC {OUT['bt2_metrics']['AUC_test']:.4f}".replace(".",","))
+ax[1].set_title(bw.wrap(f"(B) ROC ngoài mẫu - AUC {OUT['bt2_metrics']['AUC_test']:.4f}".replace(".",","),32))
 plt.tight_layout(); plt.savefig("FIG_4_4_Calibration_ROC.png"); plt.close()
 
 # ablation theo nhom

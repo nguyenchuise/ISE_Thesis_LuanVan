@@ -19,8 +19,7 @@ Chạy trên Google Colab: mở `Colab_ChayLuanVan.ipynb` (hướng dẫn ở cu
 | `data/HeadView_Workload.csv` | Bảng cấp hồ sơ RFQ: 1.500 dòng × 31 cột (thời gian 4 khâu, khách hàng, cạnh tranh, hàng đợi, trường CRM) |
 | `data/ItemView_Workload.csv` | Bảng cấp dòng hàng: 8.249 dòng × 23 cột (giá vốn, giá chào, giá mục tiêu, nhà cung cấp, thắng/thua) |
 | `data/ItemView_TrangThaiTruocDoiSoat.csv` | Nhãn thắng/thua trước đối soát cuối kỳ; chỉ dùng cho kiểm tra độ vững §4.3.4 |
-| `scripts/` | 15 script tính toán, chạy theo thứ tự bên dưới, và `vn_format.py` (dấu phẩy thập phân trên trục hình) |
-| `figures_static/` | Hình 2.1 (khung phương pháp, vẽ bằng Archify; bản động ở `docs/archify/`) |
+| `scripts/` | 15 script tính toán, chạy theo thứ tự bên dưới, cùng `vn_format.py` (dấu phẩy thập phân trên trục hình) và `bw_style.py` (kiểu hình đen trắng, cỡ chữ in của bản 3.7) |
 | `run_all.py` | Chạy 15 bước theo đúng thứ tự, gom kết quả vào `outputs/` |
 | `export_tables.py` | Chuyển kết quả JSON thành bảng CSV và tệp Excel `TongHop_BangSo.xlsx` |
 | `Colab_ChayLuanVan.ipynb` | Notebook chạy trọn bộ trên Google Colab |
@@ -44,7 +43,7 @@ Thứ tự là bắt buộc: các bước sau `ch4_bt12.py` đọc mô hình BT2
 | 9 | `ch4_sim_figs.py` | Hình mô phỏng | Hình 5.4–5.5 |
 | 10 | `ch5_triage.py` | Độ lớn giá bóng, ngưỡng hòa vốn | §6.3.4, §7.3 |
 | 11 | `ch4_icc_appx.py` | ICC, hiệu ứng thiết kế | Phụ lục A.1, B.2 |
-| 12 | `figs_ch1_ch3.py` | Hình chương 3 | Hình 3.1, 3.2 |
+| 12 | `figs_ch1_ch3.py` | Hình khung phương pháp và hình chương 3 (bản tương tác của Hình 2.1 ở `docs/archify/`) | Hình 2.1, 3.1, 3.2 |
 | 13 | `make_sot.py` | Bảng tóm tắt số liệu chuẩn | toàn luận văn |
 
 ## Kết quả trong `outputs/`

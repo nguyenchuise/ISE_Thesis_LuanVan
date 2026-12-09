@@ -38,7 +38,7 @@ STEPS = [
     ("ch4_sim_figs.py",   "Hình mô phỏng",                                "§5.3; Hình 5.4–5.5"),
     ("ch5_triage.py",     "Giá bóng và ngưỡng hòa vốn",                   "§6.3.4, §7.3"),
     ("ch4_icc_appx.py",   "ICC, hiệu ứng thiết kế",                       "Phụ lục A.1, B.2"),
-    ("figs_ch1_ch3.py",   "Hình chương 3",                                "Hình 3.1, 3.2"),
+    ("figs_ch1_ch3.py",   "Hình khung phương pháp và hình chương 3",      "Hình 2.1, 3.1, 3.2"),
     ("make_sot.py",       "Bảng tóm tắt số liệu chuẩn",                   "toàn luận văn"),
 ]
 INPUTS = ["HeadView_Workload.csv", "ItemView_Workload.csv", "ItemView_TrangThaiTruocDoiSoat.csv"]
@@ -75,8 +75,6 @@ def main():
     for sub in ("figures", "results"):
         (OUT / sub).mkdir(exist_ok=True)
     for p in WORK.glob("FIG_*.png"):
-        shutil.copy2(p, OUT / "figures" / p.name)
-    for p in (ROOT / "figures_static").glob("*.png"):
         shutil.copy2(p, OUT / "figures" / p.name)
     for p in WORK.glob("*.json"):
         shutil.copy2(p, OUT / "results" / p.name)
