@@ -26,6 +26,8 @@ Sau khi xử lý, toàn bộ nhận xét được gỡ khỏi tệp (mốc trong
 
 - 27 khung chuyển sang phương trình Word (OMML), viết từ LaTeX qua pandoc 3.1.3 rồi chuẩn hóa (`eqbox.py`).
   Phân số dùng dạng tử/mẫu; giữ nền xanh nhạt và viền trái của khung cũ.
+- Mỗi khung là một bảng 1 ô (viền trái xanh đậm, nền xanh nhạt, rộng đúng vùng chữ). Bản trước dùng viền
+  đoạn văn; Word vẽ viền theo từng đoạn nên dòng công thức và dòng chữ bị lệch mép. Bảng 1 ô vẽ một khối nên mép thẳng.
 - Chữ tiếng Việt trong khung giữ nguyên từng từ (đã đối chiếu tự động 27/27 khung).
 - Dấu trừ trong biểu thức là dấu trừ toán học (−) như Word tự đổi khi gõ phương trình;
   dấu "-" trong chữ (Gauss-Markov, Z-score, các nhãn "... - ...") giữ nguyên.

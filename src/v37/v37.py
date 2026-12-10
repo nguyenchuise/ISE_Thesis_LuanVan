@@ -182,8 +182,10 @@ for g, key, lines in eqbox.BOXES:
     p = PS[g]
     t = ''.join(x.text or '' for x in p.iter() if x.tag in (q('t'), eqbox.mq('t')))
     assert t.startswith(key), (g, key, t[:40])
-    for np_ in eqbox.build_box(p, lines, omml):
-        p.addprevious(np_)
+    tbl = eqbox.wrap_table(eqbox.build_box(p, lines, omml))
+    nb = [p.getprevious(), p.getnext()]
+    assert all(x is None or x.tag != q('tbl') for x in nb), ('khung sat bang khac', g)
+    p.addprevious(tbl)
     p.getparent().remove(p)
 LOG.append(('công thức', len(eqbox.BOXES), 'khung', ''))
 

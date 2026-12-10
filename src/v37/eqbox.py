@@ -595,3 +595,50 @@ def plain_of_lines(lines):
         if ln[0] in ('L', 'I'):
             words.append(INLINE.sub(' ', ln[1]))
     return ' '.join(words)
+
+
+# ---------------------------------------------------------------------------
+# Khung = bang 1 o (ban 3.7, sau phan hoi): Word ve vien doan van theo tung doan, nen doan chua
+# phuong trinh hien thi va doan chu bi lech mep. Bang 1 o ve mot khoi, mep thang.
+# ---------------------------------------------------------------------------
+BOX_W = 9072          # do rong vung chu (twip) = 11905 - 1700 - 1133
+
+
+def _bdr(parent, side, sz, color):
+    e = etree.SubElement(parent, q(side))
+    e.set(q('val'), 'single'); e.set(q('sz'), str(sz)); e.set(q('space'), '0'); e.set(q('color'), color)
+
+
+def wrap_table(paras):
+    """Dua cac doan cua khung vao bang 1 o: vien trai xanh dam, vien manh xam xanh, nen F2F6F9."""
+    tbl = etree.Element(q('tbl'))
+    tp = etree.SubElement(tbl, q('tblPr'))
+    w = etree.SubElement(tp, q('tblW')); w.set(q('w'), str(BOX_W)); w.set(q('type'), 'dxa')
+    ti = etree.SubElement(tp, q('tblInd')); ti.set(q('w'), '0'); ti.set(q('type'), 'dxa')
+    b = etree.SubElement(tp, q('tblBorders'))
+    _bdr(b, 'top', 2, 'DCE6EE'); _bdr(b, 'left', 14, '004774'); _bdr(b, 'bottom', 2, 'DCE6EE'); _bdr(b, 'right', 2, 'DCE6EE')
+    for side in ('insideH', 'insideV'):
+        etree.SubElement(b, q(side)).set(q('val'), 'nil')
+    etree.SubElement(tp, q('tblLayout')).set(q('type'), 'fixed')
+    cm = etree.SubElement(tp, q('tblCellMar'))
+    for side, v in (('top', 0), ('left', 140), ('bottom', 0), ('right', 100)):
+        e = etree.SubElement(cm, q(side)); e.set(q('w'), str(v)); e.set(q('type'), 'dxa')
+    lk = etree.SubElement(tp, q('tblLook')); lk.set(q('val'), '0000')
+    for a in ('firstRow', 'lastRow', 'firstColumn', 'lastColumn', 'noHBand', 'noVBand'):
+        lk.set(q(a), '0' if a.startswith(('first', 'last')) else '1')
+    gc = etree.SubElement(etree.SubElement(tbl, q('tblGrid')), q('gridCol')); gc.set(q('w'), str(BOX_W))
+    tr = etree.SubElement(tbl, q('tr'))
+    etree.SubElement(etree.SubElement(tr, q('trPr')), q('cantSplit'))
+    tc = etree.SubElement(tr, q('tc'))
+    tcp = etree.SubElement(tc, q('tcPr'))
+    cw = etree.SubElement(tcp, q('tcW')); cw.set(q('w'), str(BOX_W)); cw.set(q('type'), 'dxa')
+    sh = etree.SubElement(tcp, q('shd')); sh.set(q('val'), 'clear'); sh.set(q('color'), 'auto'); sh.set(q('fill'), 'F2F6F9')
+    for p in paras:
+        ppr = p.find(q('pPr'))
+        for tag in ('keepNext', 'pBdr', 'shd', 'ind'):
+            for e in ppr.findall(q(tag)):
+                ppr.remove(e)
+        ind = etree.Element(q('ind')); ind.set(q('left'), '0'); ind.set(q('right'), '0')
+        ppr.find(q('rPr')).addprevious(ind)
+        tc.append(p)
+    return tbl
