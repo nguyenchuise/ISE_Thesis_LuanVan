@@ -10,6 +10,7 @@ Các mục G chưa trả lời được xử lý theo mặc định ghi ở Pha 
 |---|---|---|---|
 | `video/out/ShortV_raw.mp4` | 1080×1920, 30 fps | 60 s | Bản câm, phụ đề đã in. Dùng cho TikTok và YouTube Shorts |
 | `video/out/YouTubeH_raw.mp4` | 1920×1080, 30 fps | 120 s | Bản câm, có thêm đoạn "bản đầu làm sai" |
+| `video/out/*_preview_cam.mp4` | như trên | — | Bản câm đã qua `export.py` (yuv420p, BT.709), xem được trên điện thoại |
 | `video/post/ShortV.srt`, `YouTubeH.srt` | — | — | Phụ đề rời để tải lên nền tảng |
 | `video/scripts/run_log_2026-12-16.tsv` | — | — | Log thật của `python run_all.py`, nguồn của cảnh S05 |
 
@@ -64,6 +65,8 @@ Toàn bộ nằm trong `video/post/post.sh`:
 6. `look.py` xuất contact sheet và ảnh vùng an toàn để soát.
 
 Kết quả `check.py` trên bản câm: duration, khổ, fps, codec đều PASS. Có 1 FAIL là pixel format `yuvj420p`; `export.py` sẽ mã hoá lại sang `yuv420p` BT.709. WARN "không có audio" sẽ hết khi ghép giọng.
+
+Đã chạy thử toàn bộ `post.sh` với một file giọng giả (tiếng sine, 57 s và 124 s; đã xoá sau khi thử). Bản tiktok, shorts và youtube đều PASS ở mọi mục bắt buộc: −13,9 LUFS, true peak ≤ −6,9 dBTP, `yuv420p`, BT.709. Chỉ còn WARN tuỳ chọn "chưa có track phụ đề"; tải `post/*.srt` lên nền tảng là đủ.
 
 ## 5. Việc của anh
 
