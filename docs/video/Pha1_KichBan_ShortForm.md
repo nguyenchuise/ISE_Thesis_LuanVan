@@ -261,7 +261,7 @@ Danh sách cảnh S01–S12 giữ như bản 1.0, có bốn thay đổi:
 | G-14 | Gửi file quay thô R1–R5 | — |
 | **G-15 (mới)** | Thứ tự khâu: DA37 tr.45 (và LV3 tr.12) ghi Pricing trước Supply Chain, SL2 ghi ngược lại kèm ghi chú đổi chỗ. Có cần sửa đồ án cho khớp không? | Clip theo SL2 |
 | **G-16 (mới)** | Tên gọi: DA37 và SL gọi là "đồ án tốt nghiệp", ngành Kỹ thuật Công nghiệp, Khoa Quản lý Công nghiệp; repo và bản v3.0 gọi là "luận văn thạc sĩ", Khoa Cơ khí. Clip dùng "đồ án"? | "đồ án" |
-| **G-17 (mới)** | **Repo đang public.** Bản Pha 1 (kể cả bảng [ẨN], nhận định rủi ro học thuật) đã lên nhánh public; CSV dữ liệu cũng public (DA37 Phụ lục C dẫn link repo). Có muốn tôi chuyển tài liệu video ra khỏi repo, hay anh đổi repo sang private? | Chưa làm gì |
+| **G-17 (mới)** | **Repo đang public.** Bản Pha 1 (kể cả bảng [ẨN], nhận định rủi ro học thuật) đã lên nhánh public; CSV dữ liệu cũng public (DA37 Phụ lục C dẫn link repo). Có muốn tôi chuyển tài liệu video ra khỏi repo, hay anh đổi repo sang private? | **Đã chốt (16/12):** giữ public. Pha 2 xem [`Pha2_SanXuat.md`](Pha2_SanXuat.md) |
 
 ### [ẨN]
 
