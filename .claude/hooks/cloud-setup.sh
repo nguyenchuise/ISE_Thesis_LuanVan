@@ -33,6 +33,14 @@ if have python3; then
     || log "yt-dlp install failed"
 fi
 
+# Python libraries the docx/pptx document skills use to read Word and slide files
+if have python3 && ! python3 -c "import docx, pptx, markitdown" >/dev/null 2>&1; then
+  log "installing document-skill python libraries"
+  python3 -m pip install -q --user python-docx python-pptx "markitdown[docx,pptx]" >/dev/null 2>&1 \
+    || python3 -m pip install -q --user --break-system-packages python-docx python-pptx "markitdown[docx,pptx]" >/dev/null 2>&1 \
+    || log "document-skill python libraries install failed"
+fi
+
 # Deno (yt-dlp uses it to solve YouTube's JavaScript challenges)
 if ! have deno; then
   log "installing deno"
