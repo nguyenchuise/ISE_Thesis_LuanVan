@@ -75,5 +75,5 @@ Kết quả `check.py` trên bản câm: duration, khổ, fps, codec đều PASS
    cd video && VO_SHORT=vo_short.wav VO_YT=vo_yt.wav bash post/post.sh
    ```
    Nếu đọc lệch nhịp nhiều, có thể sửa mốc trong `src/Videos.tsx` và `src/script.ts` rồi render lại.
-2. **Bản đồ án v3.7 anh tải lên đã bỏ một câu** ở Tóm tắt/Abstract so với bản trên nhánh `gracious-faraday`. Câu đó nói kết quả dựa trên ước lượng mô hình, và mô phỏng chưa phải quan sát thực nghiệm. Clip vẫn ghi "MÔ PHỎNG" và "chưa chạy thật" như cũ. Nếu bỏ câu đó là ngoài ý muốn, nên thêm lại vào đồ án.
+2. **Bản đồ án v3.7 anh tải lên đã bỏ một câu** ở Tóm tắt/Abstract so với bản trên nhánh `gracious-faraday`. Câu đó nói kết quả dựa trên ước lượng mô hình, và mô phỏng chưa phải quan sát thực nghiệm. Clip vẫn ghi "MÔ PHỎNG" và "chưa chạy thật" như cũ. **Đã chốt (17/12):** giữ nguyên bản tải lên, không thêm lại câu này.
 3. Các mục G còn mở (G-3, G-7, G-8, G-15) vẫn chạy theo mặc định. Đổi mục nào thì chỉ cần sửa `script.ts` hoặc `data.ts`.
