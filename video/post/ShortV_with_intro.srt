@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,385
+Ít hay nhiều đối thủ, giá báo vẫn gần như y hệt.
+
+2
+00:00:04,985 --> 00:00:09,479
+Đây là một doanh nghiệp phân phối công nghiệp B2B. Mỗi báo giá đi qua bốn khâu.
+
+3
+00:00:09,479 --> 00:00:14,562
+Gần 4 trên 10 hồ sơ trễ hạn 7 ngày. Khâu chậm nhất là Pricing, khâu tính giá.
+
+4
+00:00:14,562 --> 00:00:19,562
+Ý tưởng ban đầu của tôi chỉ có một dòng: chậm thì mất đơn, giá thì không nhìn đối thủ.
+
+5
+00:00:19,562 --> 00:00:25,691
+Tôi ngờ hai chuyện này dính nhau, vì người tính giá cũng là nút thắt thời gian. Lúc đó chưa có con số nào.
+
+6
+00:00:25,691 --> 00:00:32,691
+Bước một, đặt bài toán: chẻ ba. Dự báo thời gian, dự báo thắng thua, tối ưu giá. Luật cho AI: không bịa dữ liệu.
+
+7
+00:00:32,691 --> 00:00:38,324
+Bước hai, AI hỗ trợ viết code. Một lệnh, dưới hai mươi phút, mọi con số tính lại từ dữ liệu.
+
+8
+00:00:38,324 --> 00:00:43,192
+Bước ba, kiểm chứng. Mô hình tăng giá theo độ dài hàng đợi trông lời hơn một điểm.
+
+9
+00:00:43,192 --> 00:00:47,192
+Tôi đặt nó cạnh một giả dược tăng giá đồng loạt. Giả dược còn nhỉnh hơn.
+
+10
+00:00:47,192 --> 00:00:51,192
+Vậy đòn bẩy không nằm ở giá. Nó nằm ở thứ tự xử lý hồ sơ.
+
+11
+00:00:51,192 --> 00:00:57,890
+Trong mô phỏng, ưu tiên hồ sơ còn kịp hạn thì lời hơn giả dược tới 6,6 điểm, hồ sơ trễ giảm tới 14%.
+
+12
+00:00:57,890 --> 00:01:01,360
+Đây là mô phỏng. Thiết kế A/B đã có, chưa chạy thật.
+
+13
+00:01:01,360 --> 00:01:07,360
+AI viết code nhanh. Còn chuyện lúc ra giá thì hồ sơ đã nằm trong hàng đợi, phải người trong quy trình mới thấy.
+
+14
+00:01:07,360 --> 00:01:09,428
+Comment MODEL để xem cách đặt bài toán.
