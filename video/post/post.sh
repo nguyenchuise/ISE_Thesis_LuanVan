@@ -2,7 +2,7 @@
 # Hậu kỳ Pha 2: ghép voiceover, chuẩn hoá loudness, xuất theo nền tảng, kiểm tra trước khi đăng.
 # Dùng ffmpeg-skill (.claude/skills/ffmpeg-skill/scripts). Chạy từ thư mục video/:
 #   bash post/post.sh                 # chỉ kiểm tra bản render câm (QA)
-#   VO_SHORT=vo_short.wav VO_YT=vo_yt.wav bash post/post.sh   # có voiceover tự thu
+#   VO_SHORT=vo_short.wav VO_YT=vo_yt.wav bash post/post.sh   # có voiceover (tự thu hoặc out/vo/ của tts_gemini.py)
 #
 # Đầu vào:
 #   out/ShortV_raw.mp4, out/YouTubeH_raw.mp4   (npx remotion render ...; xem README.md)
@@ -31,26 +31,27 @@ mkdir -p "$OUT"
 #      python3 $FF/cut.py rec/R1_prompt.mov --start 3.0 --end 7.5 --accurate -o rec/R1_part.mp4
 # ---------------------------------------------------------------------------
 
-mux () {  # $1 video câm, $2 VO, $3 thời lượng (s), $4 đầu ra
+mux () {  # $1 video câm, $2 VO, $3 đầu ra (thời lượng lấy theo video)
+  local len; len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1")
   local norm="$OUT/$(basename "${2%.*}")_-14LUFS.m4a"
   python3 $FF/loudness.py "$2" -I -14 --tp -1 -o "$norm" --overwrite
   # VO dài/ngắn hơn khung hình tối đa 15%: kéo giãn giữ cao độ; lệch hơn thì thu lại.
   local d; d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$norm")
-  local tempo; tempo=$(python3 -c "print(round($d/$3,4))")
+  local tempo; tempo=$(python3 -c "print(round($d/$len,4))")
   python3 -c "import sys; t=$tempo; sys.exit(0 if 0.87<=t<=1.15 else 'VO lệch thời lượng quá 15% (tỷ lệ '+str(t)+'): thu lại cho khớp mốc trong script.ts')"
   ffmpeg -y -v error -i "$1" -i "$norm" -map 0:v -map 1:a -c:v copy \
-    -af "atempo=$tempo,apad" -t "$3" -c:a aac -b:a 192k -ar 48000 "$4"
+    -af "atempo=$tempo,apad" -t "$len" -c:a aac -b:a 192k -ar 48000 "$3"
 }
 
 if [[ -n "${VO_SHORT:-}" ]]; then
-  mux "$OUT/ShortV_raw.mp4" "$VO_SHORT" 60 "$OUT/ShortV_vo.mp4"
+  mux "$OUT/ShortV_raw.mp4" "$VO_SHORT" "$OUT/ShortV_vo.mp4"
   python3 $FF/export.py "$OUT/ShortV_vo.mp4" --preset tiktok -o "$OUT/ShortV_tiktok.mp4" --overwrite
   python3 $FF/export.py "$OUT/ShortV_vo.mp4" --preset shorts -o "$OUT/ShortV_shorts.mp4" --overwrite
   python3 $FF/check.py "$OUT/ShortV_tiktok.mp4" --platform tiktok
   python3 $FF/check.py "$OUT/ShortV_shorts.mp4" --platform shorts
 fi
 if [[ -n "${VO_YT:-}" ]]; then
-  mux "$OUT/YouTubeH_raw.mp4" "$VO_YT" 120 "$OUT/YouTubeH_vo.mp4"
+  mux "$OUT/YouTubeH_raw.mp4" "$VO_YT" "$OUT/YouTubeH_vo.mp4"
   python3 $FF/export.py "$OUT/YouTubeH_vo.mp4" --preset youtube -o "$OUT/YouTubeH_youtube.mp4" --overwrite
   python3 $FF/check.py "$OUT/YouTubeH_youtube.mp4" --platform youtube
 fi

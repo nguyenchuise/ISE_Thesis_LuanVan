@@ -1,6 +1,6 @@
 # Pha 2: Sản xuất (Remotion + ffmpeg-skill)
 
-Bản 1.0, 16/12/2026. Kịch bản gốc: [`Pha1_KichBan_ShortForm.md`](Pha1_KichBan_ShortForm.md) v1.1. Nguồn số liệu: `ChuThaiNguyen_DoAnTotNghiep_v3.7.docx` (bản anh tải lên ngày 16/12, đã đưa vào gốc repo) và Slide_BaoVe v3.7.
+Bản 1.1, 17/12/2026 (thêm giọng AI, Mục 6). Kịch bản gốc: [`Pha1_KichBan_ShortForm.md`](Pha1_KichBan_ShortForm.md) v1.1. Nguồn số liệu: `ChuThaiNguyen_DoAnTotNghiep_v3.7.docx` (bản anh tải lên ngày 16/12, đã đưa vào gốc repo) và Slide_BaoVe v3.7.
 
 Các mục G chưa trả lời được xử lý theo mặc định ghi ở Pha 1, Mục G. Riêng G-17 đã chốt: repo để public.
 
@@ -8,8 +8,10 @@ Các mục G chưa trả lời được xử lý theo mặc định ghi ở Pha 
 
 | File | Khổ | Thời lượng | Ghi chú |
 |---|---|---|---|
-| `video/out/ShortV_raw.mp4` | 1080×1920, 30 fps | 60 s | Bản câm, phụ đề đã in. Dùng cho TikTok và YouTube Shorts |
-| `video/out/YouTubeH_raw.mp4` | 1920×1080, 30 fps | 120 s | Bản câm, có thêm đoạn "bản đầu làm sai" |
+| `video/out/ShortV_raw.mp4` | 1080×1920, 30 fps | 67,8 s | Bản câm, phụ đề đã in, nhịp theo giọng AI (Mục 6). Dùng cho TikTok và YouTube Shorts |
+| `video/out/YouTubeH_raw.mp4` | 1920×1080, 30 fps | 140,3 s | Bản câm, có thêm đoạn "bản đầu làm sai" |
+| `video/out/ShortV_tiktok.mp4`, `ShortV_shorts.mp4`, `YouTubeH_youtube.mp4` | như trên | như trên | Bản hoàn chỉnh có giọng AI, −14 LUFS |
+| `video/out/vo/` | WAV 24 kHz | — | Giọng AI: bản gốc từ API, từng câu, và hai file đã ghép |
 | `video/out/*_preview_cam.mp4` | như trên | — | Bản câm đã qua `export.py` (yuv420p, BT.709), xem được trên điện thoại |
 | `video/post/ShortV.srt`, `YouTubeH.srt` | — | — | Phụ đề rời để tải lên nền tảng |
 | `video/scripts/run_log_2026-12-16.tsv` | — | — | Log thật của `python run_all.py`, nguồn của cảnh S05 |
@@ -33,7 +35,7 @@ Các mục G chưa trả lời được xử lý theo mặc định ghi ở Pha 
 
 ## 3. Danh sách cảnh
 
-Mốc thời gian (giây) khớp Pha 1, Mục B và C. Mọi số lấy từ `video/src/data.ts`; mỗi khối số trong file có chú thích trang đồ án hoặc số slide.
+Mốc thời gian (giây) khớp Pha 1, Mục B và C. Đây là mốc kịch bản; bản có giọng AI kéo giãn từng câu theo `src/voTiming.ts` (Mục 6). Mọi số lấy từ `video/src/data.ts`; mỗi khối số trong file có chú thích trang đồ án hoặc số slide.
 
 | Cảnh | Shorts | YouTube | Nội dung | Nguồn in trên màn hình |
 |---|---|---|---|---|
@@ -77,3 +79,28 @@ Kết quả `check.py` trên bản câm: duration, khổ, fps, codec đều PASS
    Nếu đọc lệch nhịp nhiều, có thể sửa mốc trong `src/Videos.tsx` và `src/script.ts` rồi render lại.
 2. **Bản đồ án v3.7 anh tải lên đã bỏ một câu** ở Tóm tắt/Abstract so với bản trên nhánh `gracious-faraday`. Câu đó nói kết quả dựa trên ước lượng mô hình, và mô phỏng chưa phải quan sát thực nghiệm. Clip vẫn ghi "MÔ PHỎNG" và "chưa chạy thật" như cũ. **Đã chốt (17/12):** giữ nguyên bản tải lên, không thêm lại câu này.
 3. Các mục G còn mở (G-3, G-7, G-8, G-15) vẫn chạy theo mặc định. Đổi mục nào thì chỉ cần sửa `script.ts` hoặc `data.ts`.
+
+## 6. Giọng đọc AI (Gemini TTS, 17/12)
+
+Anh yêu cầu giọng "hứng khởi" từ Google AI Studio. Key lưu trong network secret của environment; script không đọc key từ file nào và không in key ra.
+
+1. **Model và giọng:** `gemini-3.8-flash-lite-tts`, giọng Puck (Google mô tả là "Upbeat"). Gói miễn phí chỉ cho 10 lần gọi mỗi ngày mỗi model, và model `gemini-3.8-flash-tts` đã hết lượt trong ngày. Vì vậy tôi gom lời thành 2 lần gọi (V1–V14, Y1–Y12) rồi tách từng câu bằng `scripts/tts_batch.py`.
+2. **Không dùng câu chỉ dẫn phong cách.** Khi gửi kèm chỉ dẫn kiểu "đọc thật hào hứng", model đọc to cả câu chỉ dẫn hoặc tự thêm chữ không có trong kịch bản ("Cạnh tranh khốc liệt"). Chỉ dẫn hệ thống thì API từ chối. Gửi đúng lời kịch bản thì model đọc nguyên văn, giọng Puck vẫn tươi.
+3. **Kiểm tra lời:** gửi 26 đoạn audio cho `gemini-3.1-flash-lite` chép lại, rồi so với `script.ts`. 24/26 đoạn khớp ≥ 0,88. Hai đoạn điểm thấp:
+   - Y11 (0,80): chỉ khác cách viết ("AB", "7" so với "A/B", "bảy").
+   - **Y9 (0,83): bản chép ghi "đáng giá ngất" thay cho "đáng giá nhất".** Có thể giọng AI đọc sai, anh nghe lại bản YouTube đoạn 1:47–1:53.
+4. **Nhịp:** giọng AI đọc khoảng 3,4 âm tiết/giây, chậm hơn mốc kịch bản. Tôi tăng tốc đều ×1,25 (`atempo`, giữ cao độ) cho mọi câu, rồi kéo giãn khung hình theo từng câu chứ không cắt lời:
+   - Câu nào vẫn dài hơn khung thì khung được nới thêm, cộng 0,25 s nghỉ. Cảnh, hiệu ứng và phụ đề dời theo cùng một hàm (`useWarp` trong `src/Videos.tsx`, `make_srt.py`).
+   - Kết quả: **Shorts 67,8 s** (mục tiêu 60 s), **YouTube 140,3 s** (mục tiêu 120 s). Vẫn dưới giới hạn 3 phút của Shorts và TikTok.
+   - Nếu muốn về đúng 60/120 s thì cần rút lời trong `script.ts` rồi tạo lại giọng.
+5. **Chạy lại từ đầu:**
+   ```bash
+   cd video
+   python3 scripts/tts_batch.py gen --group V && python3 scripts/tts_batch.py gen --group Y
+   python3 scripts/tts_batch.py split --group V && python3 scripts/tts_batch.py split --group Y
+   python3 scripts/tts_batch.py verify --group V --model gemini-3.1-flash-lite
+   python3 scripts/tts_gemini.py --segments out/vo/batch --retime 1.25
+   python3 scripts/make_srt.py
+   ```
+   Sau đó render hai bản theo `video/README.md`, rồi `VO_SHORT=out/vo/vo_short.wav VO_YT=out/vo/vo_yt.wav bash post/post.sh`.
+6. **Khi đăng:** giọng AI xưng "tôi", nên bật nhãn nội dung do AI tạo (TikTok: "AI-generated content"; YouTube: mục "Altered or synthetic content").
