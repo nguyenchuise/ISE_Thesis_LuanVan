@@ -19,12 +19,13 @@ FF=../.claude/skills/ffmpeg-skill/scripts
 OUT=out
 SFX=assets/audio/intro
 X=0.2           # thời lượng mỗi chuyển cảnh trắng
-SFX_GAIN=-9     # mức SFX so với giọng (dB) trước khi chuẩn loudness chung
+SFX_REL=-6      # SFX nằm dưới giọng bao nhiêu LU (đo bằng ebur128, không phụ thuộc mức file gốc)
 T=$(python3 -c "
 import json; t=open('src/voTiming.ts').read(); d=json.loads(t[t.index('{'):t.rindex('}')+1])
 print(d['shortLines'][1][1])")
 
 dur () { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
+lufs () { ffmpeg -nostats -i "$1" -af ebur128 -f null - 2>&1 | awk '/^ +I:/{v=$2} END{print v}'; }
 
 build () {  # $1 bản chính câm, $2 VO, $3 intro, $4 SFX, $5 tên đầu ra (không đuôi), $6 SRT gốc
   local main=$1 vo=$2 intro=$3 sfx=$4 name=$5 srt=$6
@@ -47,6 +48,9 @@ build () {  # $1 bản chính câm, $2 VO, $3 intro, $4 SFX, $5 tên đầu ra (
 
   # Tiếng: giọng cắt ở T − X (câu hook đã dứt trước đó), chèn khoảng lặng, rồi phần còn lại từ T.
   local gap; gap=$(python3 -c "print(round($D-$X,3))")
+  local gain; gain=$(python3 -c "print(round(($(lufs "$vo")) + $SFX_REL - ($(lufs "$sfx")),2))")
+  local fo; fo=$(python3 -c "print(round($D-0.4,3))")
+  echo "   SFX chỉnh ${gain} dB, cắt ở $D s (fade 0,4 s)"
   local d_ms; d_ms=$(python3 -c "print(int(round(($T-$X)*1000)))")
   ffmpeg -y -v error -i "$vo" -i "$sfx" -filter_complex "
     [0:a]aresample=48000,aformat=channel_layouts=mono,asplit=2[v1][v2];
@@ -54,7 +58,7 @@ build () {  # $1 bản chính câm, $2 VO, $3 intro, $4 SFX, $5 tên đầu ra (
     [v2]atrim=start=$T,asetpts=PTS-STARTPTS[p2];
     anullsrc=r=48000:cl=mono,atrim=0:$gap[g];
     [p1][g][p2]concat=n=3:v=0:a=1,asplit=2[voice][key];
-    [1:a]aresample=48000,aformat=channel_layouts=mono,volume=${SFX_GAIN}dB,adelay=$d_ms:all=1,apad[s];
+    [1:a]aresample=48000,aformat=channel_layouts=mono,atrim=0:$D,afade=t=out:st=$fo:d=0.4,volume=${gain}dB,adelay=$d_ms:all=1,apad[s];
     [s][key]sidechaincompress=threshold=0.015:ratio=10:attack=5:release=300:makeup=1[sd];
     [voice][sd]amix=inputs=2:normalize=0:duration=first[out]" \
     -map "[out]" -ar 48000 -ac 1 "$OUT/vo/${name}_vo.wav"

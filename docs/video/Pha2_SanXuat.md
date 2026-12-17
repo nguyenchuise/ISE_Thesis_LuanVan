@@ -104,3 +104,12 @@ Anh yêu cầu giọng "hứng khởi" từ Google AI Studio. Key lưu trong net
    ```
    Sau đó render hai bản theo `video/README.md`, rồi `VO_SHORT=out/vo/vo_short.wav VO_YT=out/vo/vo_yt.wav bash post/post.sh`.
 6. **Khi đăng:** giọng AI xưng "tôi", nên bật nhãn nội dung do AI tạo (TikTok: "AI-generated content"; YouTube: mục "Altered or synthetic content").
+
+## 7. Intro cá nhân (17/12)
+
+- Ảnh nhân vật: anh tạo trên ElevenLabs (Image, `gpt-image-2.5-sunburst`) từ ảnh chân dung. Ảnh gốc và ảnh nhân vật không đưa lên repo vì repo public.
+- SFX: anh tạo trên ElevenLabs Sound Effects theo prompt Pha 2, lưu ở `video/assets/audio/intro/`. Hai file lệch nhau 11 dB (−14 và −25,4 LUFS), nên `intro.sh` đo rồi đặt SFX dưới giọng 6 LU, cắt theo độ dài intro, fade 0,4 s, tự hạ khi có giọng.
+- Gói free của ElevenLabs qua MCP báo quá tải ba lần liền (02:25, 02:38, 02:54 UTC), không trừ credit.
+- Chữ: tag "Systems Engineering × AI", tên "Chu Thái **Nguyên**", tagline "Hiểu quy trình trước, để AI nâng tầm sau". Các bộ chữ khác soạn từ CV của anh, không nêu tên công ty hay số liệu nội bộ, nằm trong `video/src/brand.ts`.
+- Chèn sau câu hook (3,385 s), hai chuyển cảnh trắng 0,2 s. Kết quả: Shorts/TikTok 69,4 s, YouTube 143,1 s. `check.py` PASS cả ba bản: −15,0 / −15,0 / −15,6 LUFS, true peak ≤ −1,1 dBTP.
+- Điều khoản ElevenLabs gói free thường yêu cầu ghi nguồn và không dùng thương mại; kiểm tra lại trước khi đăng lên kênh có kiếm tiền.

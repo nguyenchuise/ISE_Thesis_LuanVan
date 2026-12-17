@@ -14,13 +14,6 @@ export type PersonalIntroProps = {
   tagline: string;
 };
 
-export const introDefaults: PersonalIntroProps = {
-  src: 'intro/character.png',
-  tag: 'Systems Engineering × AI',
-  nameLead: 'Chu Thái',
-  nameAccent: 'Nguyên',
-  tagline: 'Từ bài toán quy trình đến mô hình kiểm chứng',
-};
 
 export const PersonalIntro: React.FC<PersonalIntroProps> = ({src, tag, nameLead, nameAccent, tagline}) => {
   const frame = useCurrentFrame();
@@ -61,7 +54,7 @@ export const PersonalIntro: React.FC<PersonalIntroProps> = ({src, tag, nameLead,
       style={{
         position: 'absolute',
         bottom: 0,
-        ...(vertical ? {left: '50%', height: 1040, transform: `translateX(-50%) scale(${zoom})`} : {left: 110, height: 1020, transform: `scale(${zoom})`}),
+        ...(vertical ? {left: '50%', height: 1220, transform: `translateX(-50%) scale(${zoom})`} : {left: 110, height: 1020, transform: `scale(${zoom})`}),
         transformOrigin: 'bottom center',
         opacity: imgIn,
       }}

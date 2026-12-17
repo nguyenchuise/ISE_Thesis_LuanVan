@@ -32,3 +32,23 @@ Trong môi trường không tải được Chrome Headless Shell, thêm `--brows
 ```bash
 python3 scripts/make_srt.py
 ```
+
+## Intro cá nhân (dùng lại cho clip sau)
+
+- `src/PersonalIntro.tsx`: component, hai composition `IntroH` (16:9, 3,2 s) và `IntroV` (9:16, 2,0 s).
+- `src/brand.ts`: tên và các bộ chữ định vị (`slogan`, `ba`, `research`, `operations`). Đổi `defaultPreset` hoặc thêm preset mới.
+- Ảnh nhân vật: `public/intro/character.png` (nền trắng, nửa người, tỉ lệ 3:4). Thư mục này **không lên git** vì repo public; máy mới phải tự đặt ảnh vào.
+- SFX: `assets/audio/intro/intro_sfx_16x9.mp3`, `intro_sfx_9x16.mp3` (ElevenLabs Sound Effects, đã lưu sẵn, không cần gọi lại API).
+- `post/intro.sh`: chèn intro sau câu hook của clip, chuyển cảnh trắng 0,2 s, SFX tự đặt dưới giọng 6 LU và tự hạ khi có giọng, xuất `*_with_intro.mp4` và SRT đã dời mốc.
+
+Clip mới: render bản chính và giọng như trên, rồi
+
+```bash
+npx remotion render IntroH out/IntroH.mp4 --props='{"src":"intro/character.png","tag":"Business Analyst · Automation & AI","nameLead":"Chu Thái","nameAccent":"Nguyên","tagline":"Từ yêu cầu nghiệp vụ đến giải pháp chạy thật"}'
+```
+
+```bash
+bash post/intro.sh
+```
+
+Điểm chèn mặc định lấy từ `src/voTiming.ts` (cuối câu đầu tiên). Muốn chèn ở 00:00, sửa biến `T` trong `post/intro.sh` thành `0.2`.
