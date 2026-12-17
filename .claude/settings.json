@@ -1,0 +1,35 @@
+{
+  "extraKnownMarketplaces": {
+    "hyperframes": {
+      "source": { "source": "github", "repo": "heygen-com/hyperframes" }
+    },
+    "claude-video": {
+      "source": { "source": "github", "repo": "bradautomates/claude-video" }
+    },
+    "humanizer": {
+      "source": { "source": "github", "repo": "blader/humanizer" }
+    },
+    "anthropic-agent-skills": {
+      "source": { "source": "github", "repo": "anthropics/skills" }
+    }
+  },
+  "enabledPlugins": {
+    "hyperframes@hyperframes": true,
+    "watch@claude-video": true,
+    "humanizer@humanizer": true,
+    "document-skills@anthropic-agent-skills": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/cloud-setup.sh\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:03,385
+Ít hay nhiều đối thủ, giá báo vẫn gần như y hệt.
+
+2
+00:00:06,185 --> 00:00:10,679
+Đây là một doanh nghiệp phân phối công nghiệp B2B. Mỗi báo giá đi qua bốn khâu.
+
+3
+00:00:10,679 --> 00:00:15,762
+Gần 4 trên 10 hồ sơ trễ hạn 7 ngày. Khâu chậm nhất là Pricing, khâu tính giá.
+
+4
+00:00:15,762 --> 00:00:20,042
+Đội định giá ra hàng chục quyết định mỗi ngày. Từng cái thì nhỏ, cộng lại thì lớn.
+
+5
+00:00:20,042 --> 00:00:24,783
+Ý tưởng ban đầu của tôi chỉ có một dòng: chậm thì mất đơn, giá thì không nhìn đối thủ.
+
+6
+00:00:24,783 --> 00:00:30,912
+Tôi ngờ hai chuyện này dính nhau, vì người tính giá cũng là nút thắt thời gian. Lúc đó chưa có con số nào.
+
+7
+00:00:30,912 --> 00:00:36,168
+Đề tài kế thừa phần nghiên cứu trước đó của tôi trên cùng bộ dữ liệu. Lần này tôi muốn trả lời bằng kiểm định.
+
+8
+00:00:36,168 --> 00:00:43,013
+Bước một, đặt bài toán: chẻ ba. Dự báo thời gian, dự báo thắng thua, tối ưu giá. Luật cho AI: không bịa dữ liệu.
+
+9
+00:00:43,013 --> 00:00:48,646
+Bước hai, AI hỗ trợ viết code. Một lệnh, dưới hai mươi phút, mọi con số tính lại từ dữ liệu.
+
+10
+00:00:48,646 --> 00:00:58,204
+Mô hình thắng thua đạt AUC 0,78 ngoài mẫu. Bỏ hẳn biến giá, nó vẫn còn 0,72. Hàng đợi dài thì xác suất thắng thấp hơn, nhưng đó mới là liên hệ, chưa phải nhân quả.
+
+11
+00:00:58,204 --> 00:01:03,072
+Bước ba, kiểm chứng. Mô hình tăng giá theo độ dài hàng đợi trông lời hơn một điểm.
+
+12
+00:01:03,072 --> 00:01:07,046
+Tôi đặt nó cạnh một giả dược tăng giá đồng loạt. Giả dược còn nhỉnh hơn.
+
+13
+00:01:07,046 --> 00:01:12,046
+Có một chỗ bản đầu tiên làm sai, và đó là đoạn tôi học được nhiều nhất.
+
+14
+00:01:12,046 --> 00:01:20,046
+Để xếp thứ tự hồ sơ, bản đầu lấy nguyên quy tắc bid-price trong sách revenue management: giá trị thấp hơn giá bóng thì cho xuống làn chậm.
+
+15
+00:01:20,046 --> 00:01:27,046
+Quy tắc đó viết cho chuyện nhận hay từ chối. Ở đây không ai từ chối báo giá. Hồ sơ bị hoãn vẫn phải làm, và vẫn trễ.
+
+16
+00:01:27,046 --> 00:01:32,046
+Khi phạt trễ hạn nặng lên, quy tắc này đổi dấu ở 15 trên 30 ô tham số.
+
+17
+00:01:32,046 --> 00:01:39,046
+Bản sau tính luôn chi phí trễ của chính hồ sơ đó, và dương ở cả 30 trên 30 ô. Bản sai vẫn nằm trong đồ án, không giấu.
+
+18
+00:01:39,046 --> 00:01:43,046
+Vậy đòn bẩy không nằm ở giá. Nó nằm ở thứ tự xử lý hồ sơ.
+
+19
+00:01:43,046 --> 00:01:49,744
+Trong mô phỏng, ưu tiên hồ sơ còn kịp hạn thì lời hơn giả dược tới 6,6 điểm, hồ sơ trễ giảm tới 14%.
+
+20
+00:01:49,744 --> 00:01:55,909
+Một phần tư hồ sơ đáng giá nhất được chờ ít hơn, từ một phần tư ngày tới gần một ngày. Đổi lại, hồ sơ giá trị thấp phải chờ lâu hơn.
+
+21
+00:01:55,909 --> 00:02:02,860
+Muốn giảm trễ sâu hơn thì phải giảm việc, như số lần làm rõ bản vẽ. Mỗi lần như vậy, riêng khâu Pricing mất thêm khoảng 0,6 ngày.
+
+22
+00:02:02,860 --> 00:02:08,914
+Đây là mô phỏng. Thiết kế A/B đã có, chưa chạy thật. Riêng A/B ba nhánh đã cần khoảng bảy tháng rưỡi.
+
+23
+00:02:08,914 --> 00:02:14,113
+AI viết code nhanh. Còn chuyện lúc ra giá thì hồ sơ đã nằm trong hàng đợi, phải người trong quy trình mới thấy.
+
+24
+00:02:14,113 --> 00:02:19,113
+Mô hình chỉ thấy những gì có trong dữ liệu. Chuyện hồ sơ bị hoãn vẫn phải làm thì không cột nào ghi.
+
+25
+00:02:19,113 --> 00:02:23,113
+Comment MODEL để xem cách đặt bài toán.
