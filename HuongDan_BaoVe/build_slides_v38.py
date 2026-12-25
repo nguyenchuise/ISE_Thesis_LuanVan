@@ -72,7 +72,7 @@ VARS = dict(navy=NAVY, cyan=CYAN, blue=BLUE, red=RED, yel=YEL, green=GREEN, ink=
             g40=G40, g25=G25, tint=TINT, surf=SURF, hair=HAIR, track=TRACK, white=WHITE, soft=SOFT, dim=DIM)
 VAR_OF = {v: k for k, v in VARS.items()}
 
-FOOTER = "Chu Thái Nguyên · Đồ án tốt nghiệp · 12/2026"
+FOOTER = "Chu Thái Nguyên · Đồ án tốt nghiệp · 01/2027"
 
 
 # ================================================================ mô hình nội dung
@@ -342,7 +342,7 @@ def s01(n, rfq):
     s.text(M, 336, CW, 40, "tại doanh nghiệp phân phối vật tư công nghiệp B2B", size=28, color=SOFT, nw=True)
     for x, lab, val in [(M, "HỌC VIÊN", "Chu Thái Nguyên · 2470590"),
                         (M + 400, "GIẢNG VIÊN HƯỚNG DẪN", "TS. Nguyễn Vạng Phúc Nguyên"),
-                        (M + 860, "THỜI GIAN", "Tháng 12/2026")]:
+                        (M + 860, "THỜI GIAN", "Tháng 01/2027")]:
         s.text(x, 428, 380, 22, lab, size=16, bold=True, color=SOFT, ls=1.4, nw=True)
         s.text(x, 452, 400, 32, val, size=24, color=WHITE, nw=True)
     s.text(M, 540, CW, 26, "Mỗi chấm là một hồ sơ báo giá thực, xếp theo ngày tiếp nhận. Chấm vàng: trễ cam kết 7 ngày.",
