@@ -3,14 +3,15 @@
 """
 Dựng bộ slide bảo vệ v4.0 từ MỘT nguồn nội dung, xuất ba bản đồng bộ:
 
-  Slide_BaoVe_v4.0.pptx   python-pptx: hình, bảng, biểu đồ gốc PowerPoint; hiệu ứng theo từng lần bấm.
-  Slide_BaoVe_v4.0.html   một tệp tự chạy offline: CSS/JS nội tuyến, ảnh và phông nhúng base64.
+  DATN_ChuThaiNguyen_Slide_v4.0.pptx   python-pptx: hình, bảng, biểu đồ gốc PowerPoint; hiệu ứng theo từng lần bấm.
+  DATN_ChuThaiNguyen_Slide_v4.0.html   một tệp tự chạy offline: CSS/JS nội tuyến, ảnh và phông nhúng base64.
   --artifact THƯ_MỤC      tệp nguồn cho bản slide mở online (deck.json, deck.css, slides/*.html).
 
 So với v3.9: viết lại toàn bộ ghi chú thuyết trình (dễ hiểu, góc nhìn kinh doanh, tối đa 15 phút) và thêm vòng
-CRISP-DM sáu pha vào slide phương pháp (theo Hình 2.1 của quyển). Các slide khác giữ nguyên.
+CRISP-DM sáu pha vào slide phương pháp (theo Hình 2.1 của quyển). Phần cuối chỉ còn Kết luận và
+Kiến nghị; Đối chiếu mục tiêu, Lộ trình, Giới hạn chuyển xuống dự phòng D6 đến D8. Số liệu giữ nguyên.
 
-Số liệu giữ nguyên như bản Word v3.7. Mỗi chấm trên slide 1, 3, 16 là một hồ sơ thật, đọc từ
+Số liệu giữ nguyên như bản Word v3.7. Mỗi chấm trên slide 1, 3, 13 là một hồ sơ thật, đọc từ
 MaNguon_Python/data/HeadView_Workload.csv. Hình minh họa cơ chế có ghi chữ "Minh họa" và không gắn số.
 Ghi chú thuyết trình nằm ngay trong tệp này (MAIN_NOTES, BACKUP_NOTES).
 
@@ -45,8 +46,8 @@ from pptx.util import Emu, Pt
 HERE = Path(__file__).resolve().parent
 SRC_IMG = HERE / "Slide_BaoVe_v3.6.pptx"        # logo trường
 SRC_RFQ = HERE.parent / "MaNguon_Python" / "data" / "HeadView_Workload.csv"
-NAME = "Slide_BaoVe_v4.0"
-DECK_TITLE = "Bảo vệ đồ án tốt nghiệp v4.0"
+NAME = "DATN_ChuThaiNguyen_Slide_v4.0"
+DECK_TITLE = NAME
 
 # ---------------------------------------------------------------- khung vẽ chung
 W, H = 1280, 720            # đơn vị thiết kế; 1 px = 9525 EMU, tức 13,333 x 7,5 in (16:9)
@@ -827,7 +828,7 @@ def s10(n, _):
 
 
 def s11(n, _):
-    s = Slide("muc-tieu", "content", "Đối chiếu mục tiêu", "Ba mục tiêu đạt, hai mục tiêu đạt có điều kiện", n)
+    s = Slide("muc-tieu", "backup", "Dự phòng · D6 đối chiếu mục tiêu", "Ba mục tiêu đạt, hai mục tiêu đạt có điều kiện", n)
     rows = [("MT1", "Dự báo thời gian, tìm khâu gây biến động", "MAE 0,84 ngày; Sales CV 0,760;\n47,4% phương sai là hiệp phương sai", "Đạt", GREEN),
             ("MT2", "Xác suất thắng có hiệu chuẩn", "AUC 0,781, vượt ngưỡng 0,70;\n10/13 hệ số có ý nghĩa, tất cả đúng dấu", "Đạt", GREEN),
             ("MT3", "Tối ưu giá,\nkiểm định H1", "+13,91% [9,05; 18,99];\nH1 bị bác bỏ", "Đạt phần giá", AMBER),
@@ -882,7 +883,7 @@ def s12(n, _):
 
 
 def s13(n, _):
-    s = Slide("lo-trinh", "content", "Kế hoạch thực hiện", "Lộ trình khoảng 15 tháng, có nhánh đối chứng", n)
+    s = Slide("lo-trinh", "backup", "Dự phòng · D7 kế hoạch thực hiện", "Lộ trình khoảng 15 tháng, có nhánh đối chứng", n)
     X = lambda m: M + m * 72
     s.box(M, 166, CW, 1, G25, name="Trục tháng")
     for m in (0, 3, 6, 9, 12, 15):
@@ -926,7 +927,7 @@ def s13(n, _):
 
 
 def s14(n, _):
-    s = Slide("gioi-han", "content", "Giới hạn", "Bốn giới hạn quyết định phạm vi của kết luận", n)
+    s = Slide("gioi-han", "backup", "Dự phòng · D8 giới hạn", "Bốn giới hạn quyết định phạm vi của kết luận", n)
     s.text(M + 52, 132, 440, 24, "GIỚI HẠN", size=18, bold=True, color=MUTED, ls=1.4, nw=True)
     s.text(M + 580, 132, 560, 24, "CÁCH ĐỌC KẾT QUẢ", size=18, bold=True, color=MUTED, ls=1.4, nw=True)
     rows = [("Một doanh nghiệp, 299 ngày, dữ liệu ẩn danh có tiêm nhiễu", "Kết luận định tính bền hơn từng con số."),
@@ -1086,8 +1087,8 @@ def d5(n, _):
     return s
 
 
-MAIN = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16]
-BACKUP = [d1, d2, d3, d4, d5]
+MAIN = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s15, s12, s16]
+BACKUP = [d1, d2, d3, d4, d5, s11, s13, s14]
 
 
 def build_slides(notes, rfq):
@@ -1110,7 +1111,7 @@ def build_slides(notes, rfq):
 MAIN_NOTES = [
     # 1 bìa
     (30, """Kính thưa Quý Thầy Cô trong Hội đồng. Em là Chu Thái Nguyên, học viên ngành Kỹ thuật Công nghiệp.
-Đề tài của em bắt đầu từ một chuyện hằng ngày ở doanh nghiệp phân phối vật tư công nghiệp: khi khách hàng hỏi giá, làm sao trả lời kịp hẹn, và chào mức giá nào để vừa có cơ hội thắng, vừa còn lời. Em xin trình bày trong khoảng mười bốn phút."""),
+Đề tài của em bắt đầu từ một chuyện hằng ngày ở doanh nghiệp phân phối vật tư công nghiệp: khi khách hàng hỏi giá, làm sao trả lời kịp hẹn, và chào mức giá nào để vừa có cơ hội thắng, vừa còn lời. Em xin trình bày trong khoảng mười hai phút."""),
     # 2 bối cảnh
     (55, """Đây là đường đi của một yêu cầu báo giá. Sales tiếp nhận, WBS bóc tách kỹ thuật, Supply Chain tìm nguồn cung, rồi Pricing tính giá. Pricing mất nhiều thời gian nhất, khoảng 2,1 ngày. [Nếu còn giờ: Khi hàng có sẵn trong kho, Pricing có thể ra giá trước, còn Supply Chain làm thủ tục sau.]
 [bấm] Doanh nghiệp cam kết trả lời khách trong bảy ngày.
@@ -1152,25 +1153,17 @@ Giả thuyết một. Theo lý thuyết, càng nhiều đối thủ thì mức l
 [bấm] Hàng dưới là cách mới: hồ sơ còn kịp hẹn và có giá trị cao được làm trước. Hồ sơ chắc chắn trễ thì làm sau, và chủ động báo cho khách.
 [bấm] Có hai kịch bản: C1 thận trọng, C2 là cận trên, tức dư địa điều phối lớn nhất. Sau khi trừ chi phí trễ, lợi nhuận hơn giả dược 1,91 điểm ở C1 và 6,56 điểm ở C2. Phần lợi đến từ việc xếp thứ tự; riêng việc cộng giá bóng vào giá vẫn âm 0,41 điểm.
 [bấm] Tỷ lệ trễ cũng giảm, từ 37,67 phần trăm xuống 36,0 ở C1 và 32,2 ở C2. Cùng năng lực, chỉ khác thứ tự làm. Đây là mô phỏng, cần thử nghiệm thực tế để xác nhận."""),
-    # 11 mục tiêu
-    (30, """Đối chiếu với năm mục tiêu ban đầu. Ba mục tiêu đạt: dự báo thời gian, dự báo khả năng thắng, và bản thiết kế thử nghiệm. Hai mục tiêu đạt một phần. Phần chọn giá đạt, nhưng giả thuyết một bị bác bỏ. Giá bóng không giúp được khi nằm trong giá, nhưng có ích khi xếp thứ tự, theo mô phỏng. Phần nào chưa đạt, em cũng báo cáo đủ."""),
+    # 11 kết luận
+    (60, """Từ các kết quả trên, nếu chỉ giữ lại một ý, em xin tóm lại: giá quyết định mình lời bao nhiêu, còn thứ tự làm việc quyết định mình có kịp hẹn hay không. Không nên bắt giá làm thay việc của điều phối. Hai đòn bẩy này cần chạy cùng nhau.
+[bấm] Doanh nghiệp có ba thứ dùng được: cách chào giá theo khả năng thắng, bộ lọc xếp thứ tự hồ sơ, và bản thiết kế thử nghiệm. Về học thuật, đồ án chỉ ra khi nào thì mô hình lý thuyết trò chơi thuần giá dùng được trên một danh mục hàng đa dạng, và khi nào thì không. Em xin nói rõ: các mức cải thiện hiện là ước lượng và mô phỏng, trên dữ liệu của một doanh nghiệp trong 299 ngày, đã ẩn danh và thêm nhiễu. Vì vậy chiều hướng của kết luận đáng tin hơn từng con số lẻ."""),
     # 12 kiến nghị
-    (60, """Vậy doanh nghiệp nên làm gì? Em đề xuất bốn việc, theo đường đi của hồ sơ. Việc một, ngay lúc tiếp nhận: chuẩn hóa yêu cầu kỹ thuật để bớt số lần làm rõ bản vẽ. Đây là việc duy nhất cắt được khối lượng công việc.
+    (80, """Vậy doanh nghiệp nên làm gì? Em đề xuất bốn việc, theo đường đi của hồ sơ. Việc một, ngay lúc tiếp nhận: chuẩn hóa yêu cầu kỹ thuật để bớt số lần làm rõ bản vẽ. Đây là việc duy nhất cắt được khối lượng công việc.
 [bấm] Việc hai: đặt một bộ lọc trước hàng đợi, xếp hồ sơ nào làm trước, hồ sơ nào làm sau. Bộ lọc chỉ xếp thứ tự, chưa từ chối khách nào.
 [bấm] Việc ba: không dùng giá để xử lý chuyện quá tải.
 [bấm] Việc bốn: với hồ sơ đã xếp lịch, chào giá theo khả năng thắng, thay cho mức cộng lời gần như cố định. Bộ lọc đo bằng tỷ lệ trễ, cách chào giá đo bằng biên lợi nhuận.
-[bấm] Và một con số cần đo ngay: một lần trễ hẹn thực sự tốn bao nhiêu tiền. Chỉ khi con số đó vượt khoảng 149 đô la thì mới nên cân nhắc từ chối bớt hồ sơ."""),
-    # 13 lộ trình
-    (55, """Để đi từ giấy ra thực tế, em đề xuất lộ trình khoảng 15 tháng. Tháng đầu, chuẩn bị dữ liệu và thống nhất cách đo. Hai tháng tiếp theo, chạy thử bộ lọc và đo chi phí thật của một lần trễ.
-[bấm] Sau đó là thử nghiệm giá. Hồ sơ được chia ngẫu nhiên thành ba nhóm: một nhóm giữ cách cũ, một nhóm dùng cách chào giá mới, và một nhóm chỉ nâng giá đồng loạt. Nhóm thứ ba để trả lời câu mà người quản lý nào cũng sẽ hỏi: lời hơn là nhờ mô hình, hay chỉ vì mình tăng giá?
-Mỗi nhóm cần khoảng 382 hồ sơ. Sau 7,5 tháng thì kết luận được về lợi nhuận, sau 12,3 tháng thì kết luận được về tỷ lệ thắng. Cách nào thắng mới triển khai rộng."""),
-    # 14 giới hạn
-    (55, """Em xin nêu rõ bốn giới hạn. Một, dữ liệu từ một doanh nghiệp trong 299 ngày, đã ẩn danh và thêm nhiễu để bảo mật, nên chiều hướng của kết luận đáng tin hơn từng con số lẻ. Hai, em không quan sát được giá của đối thủ. Ba, hàng đợi dài và trả lời chậm đi kèm với thua, nhưng em chưa chứng minh được đó là nguyên nhân, nên lợi ích của việc xếp thứ tự có thể đang được đánh giá cao hơn thực tế. Bốn, mô phỏng mới có một tầng, nên C1 và C2 là một khoảng để định hướng, không phải con số dự báo chính xác.
-[bấm] Bước tiếp theo là đổi ngẫu nhiên thứ tự xử lý, để đo trực tiếp xem khách hàng nhạy đến mức nào với chuyện trả lời chậm."""),
-    # 15 kết luận
-    (50, """Nếu chỉ giữ lại một ý, em xin tóm lại: giá quyết định mình lời bao nhiêu, còn thứ tự làm việc quyết định mình có kịp hẹn hay không. Không nên bắt giá làm thay việc của điều phối. Hai đòn bẩy này cần chạy cùng nhau.
-[bấm] Doanh nghiệp có ba thứ dùng được: cách chào giá theo khả năng thắng, bộ lọc xếp thứ tự hồ sơ, và bản thiết kế thử nghiệm. Về học thuật, đồ án chỉ ra khi nào thì mô hình lý thuyết trò chơi thuần giá dùng được trên một danh mục hàng đa dạng, và khi nào thì không. Các mức cải thiện hiện là ước lượng và mô phỏng; thử nghiệm ba nhóm là bước kiểm chứng ngoài thực tế."""),
-    # 16 cảm ơn
+[bấm] Và một con số cần đo ngay: một lần trễ hẹn thực sự tốn bao nhiêu tiền. Chỉ khi con số đó vượt khoảng 149 đô la thì mới nên cân nhắc từ chối bớt hồ sơ.
+Trước khi triển khai rộng, em đề xuất lộ trình khoảng 15 tháng, trong đó có thử nghiệm chia ngẫu nhiên hồ sơ thành ba nhóm: cách cũ, cách mới, và nhóm chỉ nâng giá đồng loạt. Nhờ vậy doanh nghiệp biết lời hơn là nhờ mô hình, hay chỉ vì tăng giá."""),
+    # 13 cảm ơn
     (15, """Em xin cảm ơn Quý Thầy Cô đã lắng nghe, và rất mong nhận được câu hỏi, góp ý của Hội đồng. [Nếu còn giờ: Dải chấm này vẫn là 1.500 hồ sơ ban đầu, chỉ xếp lại theo thời gian xử lý, chưa phải kết quả cải tiến.]"""),
 ]
 BACKUP_NOTES = [
@@ -1189,6 +1182,16 @@ Lưu ý: nếu mức tăng thật chỉ là 5 phần trăm thì cần tới 59 t
     """Dùng khi bị hỏi: sao không từ chối bớt hồ sơ kém lời cho đỡ tải?
 Trả lời ngắn: Vì từ chối gần như không giúp gì. Giá bóng chỉ bằng 11,8 phần trăm lợi nhuận của một hồ sơ trung vị, nên chỉ có 3,1 phần trăm hồ sơ đáng xét từ chối, và bỏ hết số đó cũng chỉ giảm 0,81 phần trăm khối lượng việc. Dùng giá bóng để xếp thứ tự thì hợp lý hơn.
 Lưu ý: chỉ khi một lần trễ tốn hơn khoảng 149 đô la thì mới nên xét lại, và con số này cần kế toán của doanh nghiệp xác nhận.""",
+    """Dùng khi bị hỏi: đồ án đạt được những mục tiêu nào?
+Trả lời ngắn: Ba mục tiêu đạt: dự báo thời gian, dự báo khả năng thắng, và bản thiết kế thử nghiệm. Hai mục tiêu đạt một phần. Phần chọn giá đạt, nhưng giả thuyết một bị bác bỏ. Giá bóng không giúp được khi nằm trong giá, nhưng có ích khi xếp thứ tự, theo mô phỏng.
+Lưu ý: mục tiêu thử nghiệm mới đạt ở mức thiết kế, chưa chạy ngoài thực tế.""",
+    """Dùng khi bị hỏi: đưa vào thực tế ra sao, mất bao lâu?
+Trả lời ngắn: Lộ trình khoảng 15 tháng. Tháng đầu, chuẩn bị dữ liệu và thống nhất cách đo. Hai tháng tiếp theo, chạy thử bộ lọc và đo chi phí thật của một lần trễ.
+[bấm] Sau đó là thử nghiệm giá. Hồ sơ được chia ngẫu nhiên thành ba nhóm: một nhóm giữ cách cũ, một nhóm dùng cách chào giá mới, và một nhóm chỉ nâng giá đồng loạt. Nhóm thứ ba để trả lời câu mà người quản lý nào cũng sẽ hỏi: lời hơn là nhờ mô hình, hay chỉ vì mình tăng giá?
+Mỗi nhóm cần khoảng 382 hồ sơ. Sau 7,5 tháng thì kết luận được về lợi nhuận, sau 12,3 tháng thì kết luận được về tỷ lệ thắng. Cách nào thắng mới triển khai rộng.""",
+    """Dùng khi bị hỏi: kết quả này có những giới hạn gì?
+Trả lời ngắn: Có bốn giới hạn. Một, dữ liệu từ một doanh nghiệp trong 299 ngày, đã ẩn danh và thêm nhiễu để bảo mật, nên chiều hướng của kết luận đáng tin hơn từng con số lẻ. Hai, em không quan sát được giá của đối thủ. Ba, hàng đợi dài và trả lời chậm đi kèm với thua, nhưng em chưa chứng minh được đó là nguyên nhân, nên lợi ích của việc xếp thứ tự có thể đang được đánh giá cao hơn thực tế. Bốn, mô phỏng mới có một tầng, nên C1 và C2 là một khoảng để định hướng, không phải con số dự báo chính xác.
+[bấm] Bước tiếp theo là đổi ngẫu nhiên thứ tự xử lý, để đo trực tiếp xem khách hàng nhạy đến mức nào với chuyện trả lời chậm.""",
 ]
 LIMIT = 15 * 60                                   # giờ tối đa của phần trình bày
 
@@ -1815,6 +1818,8 @@ def write_theme(prs):
         for c in list(slot):
             slot.remove(c)
         sub(slot, "a:srgbClr", val=val)
+    for fnt in root.findall(".//a:fontScheme/*/a:font[@script='Viet']", ns):      # mặc định là Arial / Times New Roman
+        fnt.set("typeface", "Calibri")
     for fnt in root.findall(".//a:fontScheme/*/a:latin", ns):
         fnt.set("typeface", "Calibri")
     for es in root.findall(".//a:effectStyleLst/a:effectStyle", ns):        # phong cách phẳng, không bóng đổ
@@ -1846,8 +1851,23 @@ def add_sections(prs, groups):
 
 SECTIONS = [("Mở đầu", 5, "Vì sao hồ sơ trễ và giá không đổi, đặt ba bài toán và hai giả thuyết"),
             ("Kết quả", 5, "Ba bài toán, hai giả thuyết bị bác bỏ và mô phỏng liên kỳ"),
-            ("Ứng dụng và kết luận", 6, "Đối chiếu mục tiêu, kiến nghị, lộ trình, giới hạn và kết luận"),
-            ("Dự phòng", 5, "Slide mở khi Hội đồng hỏi sâu")]
+            ("Kết luận và kiến nghị", 3, "Hai đòn bẩy chạy đồng bộ và bốn việc doanh nghiệp nên làm"),
+            ("Dự phòng", 8, "Slide mở khi Hội đồng hỏi sâu")]
+
+
+def keep_negative_fill(prs):
+    """Mỗi c:dPt phải tự khai invertIfNegative=0; thiếu thẻ này PowerPoint tô trắng cột có giá trị âm."""
+    for sl in prs.slides:
+        for sh in sl.shapes:
+            if not sh.has_chart:
+                continue
+            for dpt in sh.chart._chartSpace.iter(qn("c:dPt")):
+                old = dpt.find(qn("c:invertIfNegative"))
+                if old is not None:
+                    dpt.remove(old)
+                el = etree.Element(qn("c:invertIfNegative"))
+                el.set("val", "0")
+                dpt.find(qn("c:idx")).addnext(el)
 
 
 def build_pptx(slides, imgs, out):
@@ -1861,6 +1881,7 @@ def build_pptx(slides, imgs, out):
         sl.background.fill.fore_color.rgb = RGB(s.bg)
         px_slide(sl, s)
         sl.notes_slide.notes_text_frame.text = s.notes
+    keep_negative_fill(prs)
     write_theme(prs)
     add_sections(prs, [(n, c) for n, c, _ in SECTIONS])
     cp = prs.core_properties
@@ -2430,7 +2451,7 @@ function prev(){if(st>0) step(-1);else if(i>0) arrive(i-1,true);}
 
 function sync(){
   const a=info[i];
-  $('#ui .pos').innerHTML=(a.label.startsWith('D')?a.label:a.label+' / 16')+(a.steps?'<small>bước '+st+' / '+a.steps+'</small>':'');
+  $('#ui .pos').innerHTML=(a.label.startsWith('D')?a.label:a.label+' / '+info.filter(o=>o.label[0]!=='D').length)+(a.steps?'<small>bước '+st+' / '+a.steps+'</small>':'');
   $('#notes .nh').textContent='Ghi chú · '+a.label+' · '+a.title;
   noteParts(document,$('#notes .nb'));
   if(location.hash!=='#'+a.label) history.replaceState(null,'','#'+a.label);
@@ -2520,14 +2541,14 @@ function key(e){
   if(k==='Escape'){if(body.classList.contains('help')) body.classList.remove('help');else if(body.classList.contains('black')) body.classList.remove('black');else if(grid) setGrid(false);typed='';return;}
   if(/^\d$/.test(k)||(l==='d'&&!typed)){
     typed+=k.toUpperCase();clearTimeout(typedT);typedT=setTimeout(()=>{typed='';},2500);
-    if(/^D\d$/.test(typed)){const t=typed;typed='';toast('Tới slide '+t);jump(t);}else{const a=info.find(o=>o.label===typed);toast(typed==='D'?'Slide dự phòng: gõ tiếp 1 đến 5':a?'Slide '+typed+' · '+a.title+' · nhấn Enter':'Không có slide '+typed,2500);}
+    if(/^D\d$/.test(typed)){const t=typed;typed='';toast('Tới slide '+t);jump(t);}else{const a=info.find(o=>o.label===typed);toast(typed==='D'?'Slide dự phòng: gõ tiếp 1 đến 8':a?'Slide '+typed+' · '+a.title+' · nhấn Enter':'Không có slide '+typed,2500);}
     stop();return;}
   if(k==='Enter'&&typed){const t=typed;typed='';jump(t);stop();return;}
   if(grid&&k==='Enter'){setGrid(false);stop();return;}
   if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k==='Enter'||(k===' '&&!e.shiftKey)){if(grid){arrive(i+1,true);cells[i].scrollIntoView({block:'nearest'});}else next();stop();}
   else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'||(k===' '&&e.shiftKey)){if(grid){arrive(i-1,true);cells[i].scrollIntoView({block:'nearest'});}else prev();stop();}
   else if(k==='Home'){arrive(0,false);stop();}
-  else if(k==='End'){arrive(info.findIndex(a=>a.label==='16'),true);stop();}
+  else if(k==='End'){arrive(info.findIndex(a=>a.label[0]==='D')-1,true);stop();}
   else if(l==='f') full();
   else if(l==='o') setGrid(!grid);
   else if(l==='n') setNotes(!notes);
@@ -2568,13 +2589,14 @@ ICONS = {
 HELP = [("→  Space  Enter", "Bước kế tiếp (nhấp chuột vào slide cũng được)"), ("←  Backspace", "Lùi một bước"),
         ("P", "Màn hình diễn giả: ghi chú, bước kế tiếp, đồng hồ"), ("F", "Toàn màn hình"), ("O", "Lưới tổng quan"),
         ("N", "Ghi chú ngay trên màn hình này"), ("L", "Con trỏ laser"), ("B", "Tắt hình tạm thời"),
-        ("Gõ số rồi Enter", "Tới slide theo thứ tự, ví dụ 8 Enter"), ("D rồi 1 đến 5", "Mở slide dự phòng D1 đến D5"),
+        ("Gõ số rồi Enter", "Tới slide theo thứ tự, ví dụ 8 Enter"), ("D rồi 1 đến 8", "Mở slide dự phòng D1 đến D8"),
         ("Ctrl + P", "In hoặc lưu PDF 16:9")]
 
 
 def build_html(slides, imgs, out, barlow=BARLOW):
     web = Web({k: data_uri(v) for k, v in imgs.items()}, runtime=True)
-    cells, labels = [], [str(i) for i in range(1, 17)] + [f"D{i}" for i in range(1, 6)]
+    cells, labels = [], [str(i) for i in range(1, len(MAIN) + 1)] + [f"D{i}" for i in range(1, len(BACKUP) + 1)]
+    assert len(labels) == len(slides)
     for s, lab in zip(slides, labels):
         cells.append(f'<div class="cell" data-label="{lab}" data-title="{esc(s.title)}"><div class="stage">\n{web.section(s)}</div></div>')
     body = "\n".join(cells)
@@ -2622,7 +2644,7 @@ def main():
     ap.add_argument("--out", default=str(HERE), help="thư mục xuất PPTX và HTML")
     a = ap.parse_args()
     slides, imgs, out = build_slides(load_notes(), load_rfq()), load_images(), Path(a.out)
-    assert len(slides) == 21
+    assert len(slides) == len(MAIN) + len(BACKUP) == sum(c for _, c, _ in SECTIONS)
     build_pptx(slides, imgs, out / f"{NAME}.pptx")
     miss = build_html(slides, imgs, out / f"{NAME}.html", a.barlow)
     for ext in ("pptx", "html"):
